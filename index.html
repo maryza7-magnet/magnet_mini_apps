@@ -80,7 +80,12 @@
       --fs-nav: 12px;
     }
 
-    * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
 
     body {
       font-family: -apple-system, BlinkMacSystemFont, "Inter", "SF Pro Display", "Segoe UI", Roboto, sans-serif;
@@ -93,7 +98,7 @@
       overflow-x: hidden;
     }
 
-    /* ================= ЗАСТАВКА (переписана с нуля) ================= */
+    /* Современная минималистичная заставка: тонкая дуга горизонта и логотип */
     .splash-overlay {
       position: fixed;
       inset: 0;
@@ -103,13 +108,18 @@
       justify-content: center;
       background: #05060A;
       overflow: hidden;
-      transition: opacity 0.45s cubic-bezier(0.22, 1, 0.36, 1), visibility 0.45s;
+      transition: opacity 0.35s ease, visibility 0.35s ease;
       cursor: pointer;
       will-change: opacity;
     }
-    .splash-overlay.hidden { opacity: 0; visibility: hidden; pointer-events: none; }
 
-    .splash-stage {
+    .splash-overlay.hidden {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+    }
+
+    .horizon-scene {
       position: relative;
       width: 100%;
       height: 100%;
@@ -119,136 +129,61 @@
       justify-content: center;
     }
 
-    /* Мягкое дышащее свечение фона */
-    .splash-ambient {
+    .horizon-arc {
       position: absolute;
-      inset: 0;
-      background:
-        radial-gradient(circle at 50% 58%, rgba(34, 211, 238, 0.18) 0%, transparent 55%),
-        radial-gradient(circle at 50% 62%, rgba(168, 85, 247, 0.14) 0%, transparent 60%);
+      left: 50%;
+      top: 56%;
+      width: 680px;
+      height: 680px;
+      border-radius: 50%;
+      transform: translate3d(-50%, 6%, 0) scale(0.95);
+      border-top: 1.5px solid rgba(103, 232, 249, 0.78);
+      background: radial-gradient(ellipse 60% 18% at 50% 0%, rgba(168, 85, 247, 0.16) 0%, rgba(34, 211, 238, 0.08) 45%, transparent 75%);
+      -webkit-mask-image: linear-gradient(90deg, transparent 10%, rgba(0, 0, 0, 0.5) 28%, #000 50%, rgba(0, 0, 0, 0.5) 72%, transparent 90%);
+      mask-image: linear-gradient(90deg, transparent 10%, rgba(0, 0, 0, 0.5) 28%, #000 50%, rgba(0, 0, 0, 0.5) 72%, transparent 90%);
       opacity: 0;
-      animation: ambientIn 2.2s cubic-bezier(0.22, 1, 0.36, 1) forwards;
-    }
-    @keyframes ambientIn {
-      0% { opacity: 0; }
-      100% { opacity: 1; }
+      will-change: transform, opacity;
+      animation: minimalArcIn 2.2s cubic-bezier(0.22, 1, 0.36, 1) forwards;
     }
 
-    /* Сцена: планета + искра + логотип */
-    .splash-scene {
-      position: relative;
-      width: min(86vw, 420px);
-      aspect-ratio: 1 / 1;
-      display: flex;
-      align-items: center;
-      justify-content: center;
+    @keyframes minimalArcIn {
+      0% {
+        opacity: 0;
+        transform: translate3d(-50%, 14%, 0) scale(0.90);
+      }
+      45% {
+        opacity: 0.9;
+        transform: translate3d(-50%, 2%, 0) scale(0.98);
+      }
+      100% {
+        opacity: 0.65;
+        transform: translate3d(-50%, -4%, 0) scale(1.03);
+      }
     }
 
-    .splash-svg {
-      position: absolute;
-      inset: 0;
-      width: 100%;
-      height: 100%;
-      overflow: visible;
-    }
-
-    /* Дуга горизонта — рисуется через dashoffset */
-    .arc-path {
-      fill: none;
-      stroke: #67E8F9;
-      stroke-width: 1.5;
-      stroke-linecap: round;
-      opacity: 0.75;
-      stroke-dasharray: 620;
-      stroke-dashoffset: 620;
-      animation: drawArc 1.0s cubic-bezier(0.22, 1, 0.36, 1) 0.15s forwards;
-    }
-    @keyframes drawArc { to { stroke-dashoffset: 0; } }
-
-    /* Планета — круг, который проявляется после того, как искра его осветит */
-    .planet-body {
-      fill: url(#planetGrad);
-      opacity: 0;
-      transform-origin: 210px 300px;
-      transform: scale(0.96);
-      animation: planetReveal 1.1s cubic-bezier(0.22, 1, 0.36, 1) 0.55s forwards;
-    }
-    @keyframes planetReveal {
-      0%   { opacity: 0; transform: scale(0.96); }
-      100% { opacity: 1; transform: scale(1); }
-    }
-
-    .planet-ring {
-      fill: none;
-      stroke: rgba(103, 232, 249, 0.55);
-      stroke-width: 1;
-      opacity: 0;
-      animation: ringReveal 1.0s cubic-bezier(0.22, 1, 0.36, 1) 0.7s forwards;
-    }
-    @keyframes ringReveal { to { opacity: 1; } }
-
-    /* Крестик-искра: четыре луча, появляется постепенно и вспыхивает */
-    .spark {
-      transform-origin: 210px 150px;
-      opacity: 0;
-      animation: sparkAppear 1.2s cubic-bezier(0.22, 1, 0.36, 1) 0.1s forwards;
-    }
-    @keyframes sparkAppear {
-      0%   { opacity: 0; transform: scale(0.4) rotate(-25deg); }
-      60%  { opacity: 1; transform: scale(1.05) rotate(0deg); }
-      100% { opacity: 1; transform: scale(1) rotate(0deg); }
-    }
-    .spark-line {
-      stroke: #E6FBFF;
-      stroke-width: 2;
-      stroke-linecap: round;
-      stroke-dasharray: 24;
-      stroke-dashoffset: 24;
-      animation: sparkDraw 0.7s cubic-bezier(0.22, 1, 0.36, 1) 0.15s forwards;
-    }
-    .spark-line.delay { animation-delay: 0.28s; }
-    @keyframes sparkDraw { to { stroke-dashoffset: 0; } }
-
-    /* Ореол вспышки искры — «освещает» планету */
-    .spark-glow {
-      fill: url(#sparkGlowGrad);
-      opacity: 0;
-      transform-origin: 210px 150px;
-      animation: glowFlash 1.2s cubic-bezier(0.22, 1, 0.36, 1) 0.55s forwards;
-    }
-    @keyframes glowFlash {
-      0%   { opacity: 0; transform: scale(0.3); }
-      45%  { opacity: 0.85; transform: scale(1.05); }
-      100% { opacity: 0.35; transform: scale(1.35); }
-    }
-
-    /* Логотип — появляется вместе с полным появлением искры */
     .splash-logo-final {
       position: relative;
       z-index: 6;
-      height: 44px;
+      height: 48px;
       width: auto;
-      max-width: 200px;
+      max-width: 210px;
       object-fit: contain;
       opacity: 0;
-      filter: blur(10px);
-      transform: translate3d(0, -8px, 0) scale(1.03);
-      will-change: transform, opacity, filter;
-      animation: logoIn 0.6s cubic-bezier(0.22, 1, 0.36, 1) 1.15s forwards;
-    }
-    @keyframes logoIn {
-      0%   { opacity: 0; filter: blur(10px); transform: translate3d(0, -8px, 0) scale(1.03); }
-      100% { opacity: 1; filter: blur(0);   transform: translate3d(0, 0, 0)  scale(1); }
+      transform: translate3d(0, 8px, 0) scale(0.97);
+      will-change: transform, opacity;
+      animation: minimalLogoIn 2.2s cubic-bezier(0.22, 1, 0.36, 1) forwards;
     }
 
-    @media (prefers-reduced-motion: reduce) {
-      .splash-ambient, .arc-path, .planet-body, .planet-ring,
-      .spark, .spark-line, .spark-glow, .splash-logo-final {
-        animation-duration: 0.01s !important;
-        animation-delay: 0s !important;
+    @keyframes minimalLogoIn {
+      0%, 35% {
+        opacity: 0;
+        transform: translate3d(0, 10px, 0) scale(0.97);
+      }
+      85%, 100% {
+        opacity: 1;
+        transform: translate3d(0, 0, 0) scale(1);
       }
     }
-    /* ================= /ЗАСТАВКА ================= */
 
     .tma-shell {
       width: 100%;
@@ -257,360 +192,1184 @@
       padding: calc(8px + var(--safe-top)) 12px calc(var(--nav-height) + 16px + var(--safe-bottom));
     }
 
-    .app-topbar { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 8px; min-height: 32px; }
-    .topbar-right { display: flex; align-items: center; gap: 6px; margin-left: auto; }
+    .app-topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 8px;
+      min-height: 32px;
+    }
+
+    .topbar-right {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      margin-left: auto;
+    }
 
     .back-app-btn {
-      display: none; align-items: center; gap: 4px; padding: 6px 12px; border-radius: 999px;
-      background: var(--purple-soft); border: 1px solid var(--border-purple); color: var(--text-main);
-      font-size: 12px; font-weight: 700; cursor: pointer;
+      display: none;
+      align-items: center;
+      gap: 4px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: var(--purple-soft);
+      border: 1px solid var(--border-purple);
+      color: var(--text-main);
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
     }
-    .back-app-btn.visible { display: inline-flex; }
+
+    .back-app-btn.visible {
+      display: inline-flex;
+    }
 
     .ctrl-pill {
-      display: inline-flex; align-items: center; gap: 5px; padding: 6px 11px; border-radius: 999px;
-      background: var(--surface-1); border: 1px solid var(--border-subtle); color: var(--text-main);
-      font-size: 12px; font-weight: 700; cursor: pointer; white-space: nowrap;
-    }
-
-    .hero-box { text-align: center; margin-top: 2px; margin-bottom: 8px; }
-    .hero-box.home-spaced { margin-bottom: 14px; }
-    .hero-logo-link { display: inline-flex; align-items: center; justify-content: center; text-decoration: none; min-height: 36px; }
-    .hero-box.home-spaced .hero-logo-link { margin-bottom: 10px; }
-    .hero-logo-img { height: 36px; width: auto; max-width: 210px; object-fit: contain; display: block; filter: var(--logo-filter); }
-    .hero-logo-fallback {
-      display: inline-flex; align-items: center; gap: 6px; font-size: 20px; font-weight: 900; letter-spacing: 0.05em;
-      background: linear-gradient(90deg, #67E8F9 0%, #C084FC 100%);
-      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
-    }
-
-    .home-only-intro { display: none; }
-    .home-only-intro.visible { display: block; }
-    .hero-intro-title {
-      font-size: 15px; font-weight: 750; line-height: 1.38; margin-bottom: 5px;
-      background: var(--title-grad); -webkit-background-clip: text; -webkit-text-fill-color: transparent;
-    }
-    .hero-intro-sub { font-size: 13.5px; font-weight: 600; line-height: 1.38; color: var(--text-muted); }
-
-    .screen { display: none; }
-    .screen.active { display: block; }
-
-    /* Экран выбора роли */
-    .role-box {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 6px 11px;
+      border-radius: 999px;
       background: var(--surface-1);
-      border: 1px solid var(--border-purple);
-      border-radius: 22px;
-      padding: 18px 16px;
-      box-shadow: var(--glow-purple);
+      border: 1px solid var(--border-subtle);
+      color: var(--text-main);
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
     }
-    .role-title {
-      font-size: 22px; font-weight: 850; line-height: 1.2; margin-bottom: 6px; text-align: center;
-      background: var(--title-grad); -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+
+    .hero-box {
+      text-align: center;
+      margin-top: 2px;
+      margin-bottom: 8px;
     }
-    .role-sub { font-size: 13.5px; line-height: 1.4; color: var(--text-muted); text-align: center; margin-bottom: 16px; }
-    .role-card {
-      display: flex; flex-direction: column; gap: 4px; width: 100%; text-align: left;
-      padding: 14px; margin-bottom: 10px; border-radius: 16px; cursor: pointer;
-      background: var(--surface-2); border: 1px solid var(--border-subtle); color: var(--text-main);
-      font-family: inherit;
+
+    .hero-box.home-spaced {
+      margin-bottom: 14px;
     }
-    .role-card.primary { background: var(--card-partner-grad); border-color: var(--border-cyan); box-shadow: var(--glow-cyan); }
-    .role-card-title { font-size: 15px; font-weight: 800; }
-    .role-card-sub { font-size: 12.5px; line-height: 1.35; color: var(--text-dim); }
-    .role-hint { font-size: 11.5px; color: var(--text-dim); text-align: center; margin-top: 4px; }
+
+    .hero-logo-link {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      text-decoration: none;
+      min-height: 36px;
+    }
+
+    .hero-box.home-spaced .hero-logo-link {
+      margin-bottom: 10px;
+    }
+
+    .hero-logo-img {
+      height: 36px;
+      width: auto;
+      max-width: 210px;
+      object-fit: contain;
+      display: block;
+      filter: var(--logo-filter);
+    }
+
+    .hero-logo-fallback {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 20px;
+      font-weight: 900;
+      letter-spacing: 0.05em;
+      background: linear-gradient(90deg, #67E8F9 0%, #C084FC 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .home-only-intro {
+      display: none;
+    }
+
+    .home-only-intro.visible {
+      display: block;
+    }
+
+    .hero-intro-title {
+      font-size: 15px;
+      font-weight: 750;
+      line-height: 1.38;
+      margin-bottom: 5px;
+      background: var(--title-grad);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .hero-intro-sub {
+      font-size: 13.5px;
+      font-weight: 600;
+      line-height: 1.38;
+      color: var(--text-muted);
+    }
+
+    .screen {
+      display: none;
+    }
+
+    .screen.active {
+      display: block;
+    }
 
     .registration-group-box {
-      background: var(--surface-1); border: 1px solid var(--border-purple);
-      border-radius: 20px; padding: 12px; box-shadow: var(--glow-purple);
+      background: var(--surface-1);
+      border: 1px solid var(--border-purple);
+      border-radius: 20px;
+      padding: 12px;
+      box-shadow: var(--glow-purple);
     }
+
     .registration-group-title {
-      text-align: center; font-size: 14px; font-weight: 900; letter-spacing: 0.14em; text-transform: uppercase;
-      margin-bottom: 10px; background: var(--title-grad);
-      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+      text-align: center;
+      font-size: 14px;
+      font-weight: 900;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      margin-bottom: 10px;
+      background: var(--title-grad);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
     }
 
-    .main-cards-stack { display: flex; flex-direction: column; gap: 11px; }
+    .main-cards-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 11px;
+    }
 
-    .start-card { position: relative; border-radius: 16px; padding: 13px 14px; border: 1px solid var(--border-subtle); overflow: hidden; }
-    .start-card.cyan-card { background: var(--surface-2); border-color: var(--border-cyan); box-shadow: var(--glow-cyan); }
-    .start-card.purple-card { background: var(--card-partner-grad); border-color: var(--border-purple); box-shadow: var(--glow-purple); }
+    .start-card {
+      position: relative;
+      border-radius: 16px;
+      padding: 13px 14px;
+      border: 1px solid var(--border-subtle);
+      overflow: hidden;
+    }
 
-    .step-top-row { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 6px; margin-bottom: 6px; }
-    .step-label { font-size: 11.5px; font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase; color: var(--text-dim); }
-    .tag-chip { display: inline-flex; align-items: center; padding: 3px 9px; border-radius: 999px; font-size: 11px; font-weight: 700; }
-    .tag-chip.cyan { background: var(--cyan-soft); border: 1px solid var(--border-cyan); color: var(--cyan-light); }
-    .tag-chip.purple { background: var(--purple-soft); border: 1px solid var(--border-purple); color: var(--purple-light); }
+    .start-card.cyan-card {
+      background: var(--surface-2);
+      border-color: var(--border-cyan);
+      box-shadow: var(--glow-cyan);
+    }
 
-    .card-h2 { font-size: var(--fs-card-title); font-weight: 800; line-height: 1.2; margin-bottom: 5px; }
-    .beam-row { display: flex; align-items: center; gap: 7px; margin-bottom: 10px; }
-    .beacon-dot { width: 7px; height: 7px; border-radius: 50%; flex: 0 0 auto; }
-    .beacon-dot.cyan { background: var(--cyan); }
-    .beacon-dot.purple { background: var(--fuchsia); }
+    .start-card.purple-card {
+      background: var(--card-partner-grad);
+      border-color: var(--border-purple);
+      box-shadow: var(--glow-purple);
+    }
+
+    .step-top-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 6px;
+    }
+
+    .step-label {
+      font-size: 11.5px;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--text-dim);
+    }
+
+    .tag-chip {
+      display: inline-flex;
+      align-items: center;
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 700;
+    }
+
+    .tag-chip.cyan {
+      background: var(--cyan-soft);
+      border: 1px solid var(--border-cyan);
+      color: var(--cyan-light);
+    }
+
+    .tag-chip.purple {
+      background: var(--purple-soft);
+      border: 1px solid var(--border-purple);
+      color: var(--purple-light);
+    }
+
+    .card-h2 {
+      font-size: var(--fs-card-title);
+      font-weight: 800;
+      line-height: 1.2;
+      margin-bottom: 5px;
+    }
+
+    .beam-row {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      margin-bottom: 10px;
+    }
+
+    .beacon-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      flex: 0 0 auto;
+    }
+
+    .beacon-dot.cyan {
+      background: var(--cyan);
+    }
+
+    .beacon-dot.purple {
+      background: var(--fuchsia);
+    }
+
     .start-call-beam.cyan {
-      font-size: var(--fs-sub); font-weight: 400;
+      font-size: var(--fs-sub);
+      font-weight: 400;
       background: linear-gradient(90deg, #67E8F9 0%, #22D3EE 55%, #A5F3FC 100%);
-      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
     }
+
     .start-call-beam.purple {
-      font-size: var(--fs-sub); font-weight: 400;
+      font-size: var(--fs-sub);
+      font-weight: 400;
       background: linear-gradient(90deg, #C084FC 0%, #D8B4FE 50%, #F0ABFC 100%);
-      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
     }
 
-    .card-actions-row { display: grid; grid-template-columns: 1.25fr 0.85fr; gap: 8px; }
-    @media (max-width: 360px) { .card-actions-row { grid-template-columns: 1fr; } }
-
-    .btn-cyan, .btn-purple, .btn-more {
-      display: flex; align-items: center; justify-content: center; width: 100%;
-      padding: 9px 12px; border-radius: 10px; text-decoration: none;
-      font-size: var(--fs-btn); font-weight: 750; cursor: pointer;
+    .card-actions-row {
+      display: grid;
+      grid-template-columns: 1.25fr 0.85fr;
+      gap: 8px;
     }
-    .btn-cyan { background: linear-gradient(90deg, #22D3EE 0%, #67E8F9 100%); color: var(--cyan-ink); border: none; }
-    .btn-purple { background: linear-gradient(90deg, #A78BFA 0%, #C084FC 55%, #F0ABFC 100%); color: #12081F; border: none; }
-    .btn-more { background: var(--surface-chip); border: 1px solid var(--border-subtle); color: var(--text-main); font-weight: 650; }
-    .btn-more:hover { border-color: var(--border-purple); }
+
+    @media (max-width: 360px) {
+      .card-actions-row {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .btn-cyan {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 100%;
+      padding: 9px 12px;
+      border-radius: 10px;
+      text-decoration: none;
+      font-size: var(--fs-btn);
+      font-weight: 750;
+      background: linear-gradient(90deg, #22D3EE 0%, #67E8F9 100%);
+      color: var(--cyan-ink);
+      border: none;
+      cursor: pointer;
+    }
+
+    .btn-purple {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 100%;
+      padding: 9px 12px;
+      border-radius: 10px;
+      text-decoration: none;
+      font-size: var(--fs-btn);
+      font-weight: 750;
+      background: linear-gradient(90deg, #A78BFA 0%, #C084FC 55%, #F0ABFC 100%);
+      color: #12081F;
+      border: none;
+      cursor: pointer;
+    }
+
+    .btn-more {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 100%;
+      padding: 9px 12px;
+      border-radius: 10px;
+      background: var(--surface-chip);
+      border: 1px solid var(--border-subtle);
+      color: var(--text-main);
+      font-size: var(--fs-btn);
+      font-weight: 650;
+      cursor: pointer;
+    }
+
+    .btn-more:hover {
+      border-color: var(--border-purple);
+    }
 
     .detail-screen-card {
-      background: var(--surface-1); border: 1px solid var(--border-purple); border-radius: 16px;
-      padding: 13px; box-shadow: var(--glow-purple); font-size: var(--fs-body);
+      background: var(--surface-1);
+      border: 1px solid var(--border-purple);
+      border-radius: 16px;
+      padding: 13px;
+      box-shadow: var(--glow-purple);
+      font-size: var(--fs-body);
     }
-    .detail-screen-card.cyan-mode { border-color: var(--border-cyan); box-shadow: var(--glow-cyan); }
-    .detail-screen-card.partner-compact { padding: 11px 12px; font-size: 12px; line-height: 1.32; }
-    .detail-screen-card.partner-compact .detail-title { font-size: 16px; margin-bottom: 5px; }
-    .detail-screen-card.partner-compact .detail-lead { font-size: 12px; margin-bottom: 5px; }
-    .detail-screen-card.partner-compact .detail-list-box { padding: 7px 9px; margin-bottom: 7px; }
-    .detail-screen-card.partner-compact .detail-points { font-size: 11.5px; line-height: 1.32; }
-    .detail-screen-card.partner-compact .detail-points li { margin-bottom: 3px; }
-    .detail-screen-card.partner-compact .anchor-box { padding: 6px 9px; margin-bottom: 7px; font-size: 11px; line-height: 1.3; }
+
+    .detail-screen-card.cyan-mode {
+      border-color: var(--border-cyan);
+      box-shadow: var(--glow-cyan);
+    }
+
+    .detail-screen-card.partner-compact {
+      padding: 11px 12px;
+      font-size: 12px;
+      line-height: 1.32;
+    }
+
+    .detail-screen-card.partner-compact .detail-title {
+      font-size: 16px;
+      margin-bottom: 5px;
+    }
+
+    .detail-screen-card.partner-compact .detail-lead {
+      font-size: 12px;
+      margin-bottom: 5px;
+    }
+
+    .detail-screen-card.partner-compact .detail-list-box {
+      padding: 7px 9px;
+      margin-bottom: 7px;
+    }
+
+    .detail-screen-card.partner-compact .detail-points {
+      font-size: 11.5px;
+      line-height: 1.32;
+    }
+
+    .detail-screen-card.partner-compact .detail-points li {
+      margin-bottom: 3px;
+    }
+
+    .detail-screen-card.partner-compact .anchor-box {
+      padding: 6px 9px;
+      margin-bottom: 7px;
+      font-size: 11px;
+      line-height: 1.3;
+    }
+
     .detail-screen-card.partner-compact .btn-purple,
-    .detail-screen-card.partner-compact .btn-more { padding: 7px 10px; font-size: 12px; }
+    .detail-screen-card.partner-compact .btn-more {
+      padding: 7px 10px;
+      font-size: 12px;
+    }
 
-    .detail-kicker { font-size: 11px; font-weight: 800; letter-spacing: 0.07em; text-transform: uppercase; color: var(--purple-light); margin-bottom: 3px; }
-    .detail-screen-card.cyan-mode .detail-kicker { color: var(--cyan); }
-    .detail-title { font-size: 18px; font-weight: 800; margin-bottom: 8px; }
-    .detail-lead { font-size: var(--fs-body); line-height: 1.38; color: var(--text-main); margin-bottom: 8px; }
+    .detail-kicker {
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 0.07em;
+      text-transform: uppercase;
+      color: var(--purple-light);
+      margin-bottom: 3px;
+    }
 
-    .detail-list-box { background: var(--surface-chip); border: 1px solid var(--border-subtle); border-radius: 12px; padding: 9px 11px; margin-bottom: 10px; }
-    .detail-points { padding-left: 16px; font-size: 13.5px; line-height: 1.4; color: var(--text-muted); }
-    .detail-points li { margin-bottom: 5px; }
-    .detail-points li:last-child { margin-bottom: 0; }
+    .detail-screen-card.cyan-mode .detail-kicker {
+      color: var(--cyan);
+    }
+
+    .detail-title {
+      font-size: 18px;
+      font-weight: 800;
+      margin-bottom: 8px;
+    }
+
+    .detail-lead {
+      font-size: var(--fs-body);
+      line-height: 1.38;
+      color: var(--text-main);
+      margin-bottom: 8px;
+    }
+
+    .detail-list-box {
+      background: var(--surface-chip);
+      border: 1px solid var(--border-subtle);
+      border-radius: 12px;
+      padding: 9px 11px;
+      margin-bottom: 10px;
+    }
+
+    .detail-points {
+      padding-left: 16px;
+      font-size: 13.5px;
+      line-height: 1.4;
+      color: var(--text-muted);
+    }
+
+    .detail-points li {
+      margin-bottom: 5px;
+    }
+
+    .detail-points li:last-child {
+      margin-bottom: 0;
+    }
 
     .stat-highlight {
-      display: inline-block; padding: 0 5px; border-radius: 5px; font-weight: 800; color: #FFFFFF;
-      background: rgba(192, 132, 252, 0.30); border: 1px solid rgba(216, 180, 254, 0.58);
+      display: inline-block;
+      padding: 0 5px;
+      border-radius: 5px;
+      font-weight: 800;
+      color: #FFFFFF;
+      background: rgba(192, 132, 252, 0.30);
+      border: 1px solid rgba(216, 180, 254, 0.58);
     }
-    :root[data-theme="light"] .stat-highlight { color: #4C1D95; background: rgba(124, 58, 237, 0.14); border-color: rgba(124, 58, 237, 0.35); }
+
+    :root[data-theme="light"] .stat-highlight {
+      color: #4C1D95;
+      background: rgba(124, 58, 237, 0.14);
+      border-color: rgba(124, 58, 237, 0.35);
+    }
 
     .anchor-box {
-      background: var(--surface-chip); border: 1px dashed var(--border-subtle); border-radius: 10px;
-      padding: 8px 11px; margin-bottom: 10px; font-size: 12.5px; line-height: 1.38; color: var(--text-dim); word-break: break-word;
+      background: var(--surface-chip);
+      border: 1px dashed var(--border-subtle);
+      border-radius: 10px;
+      padding: 8px 11px;
+      margin-bottom: 10px;
+      font-size: 12.5px;
+      line-height: 1.38;
+      color: var(--text-dim);
+      word-break: break-word;
     }
-    .anchor-box strong { color: var(--text-main); }
 
-    .detail-actions-col { display: grid; grid-template-columns: 1fr 1fr; gap: 7px; }
-    .detail-actions-col .full-span { grid-column: 1 / -1; }
+    .anchor-box strong {
+      color: var(--text-main);
+    }
 
-    .guide-queue-list { display: flex; flex-direction: column; gap: 8px; margin-bottom: 10px; }
+    .detail-actions-col {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 7px;
+    }
+
+    .detail-actions-col .full-span {
+      grid-column: 1 / -1;
+    }
+
+    .guide-queue-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
     .guide-queue-item {
-      display: flex; align-items: center; justify-content: space-between; gap: 8px;
-      padding: 9px 11px; border-radius: 11px; background: var(--surface-chip); border: 1px solid var(--border-subtle);
-    }
-    .guide-queue-title { font-size: 13.5px; font-weight: 700; color: var(--text-main); }
-    .guide-queue-badge {
-      flex: 0 0 auto; font-size: 11px; font-weight: 700; padding: 3px 8px; border-radius: 999px;
-      background: var(--surface-2); border: 1px solid var(--border-subtle); color: var(--text-dim);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 9px 11px;
+      border-radius: 11px;
+      background: var(--surface-chip);
+      border: 1px solid var(--border-subtle);
     }
 
-    .search-box { position: relative; margin-bottom: 8px; }
-    .search-box svg { position: absolute; left: 11px; top: 50%; transform: translateY(-50%); width: 15px; height: 15px; color: var(--text-dim); pointer-events: none; }
-    .search-field {
-      width: 100%; padding: 9px 12px 9px 35px; border-radius: 11px; background: var(--surface-2);
-      border: 1px solid var(--border-subtle); color: var(--text-main); font-size: 14px; outline: none;
+    .guide-queue-title {
+      font-size: 13.5px;
+      font-weight: 700;
+      color: var(--text-main);
     }
-    .search-field:focus { border-color: var(--cyan); }
+
+    .guide-queue-badge {
+      flex: 0 0 auto;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 3px 8px;
+      border-radius: 999px;
+      background: var(--surface-2);
+      border: 1px solid var(--border-subtle);
+      color: var(--text-dim);
+    }
+
+    .kb-controls-card {
+      background: var(--surface-1);
+      border: 1px solid var(--border-subtle);
+      border-radius: 16px;
+      padding: 12px;
+      margin-bottom: 10px;
+    }
+
+    .search-box {
+      position: relative;
+      margin-bottom: 8px;
+    }
+
+    .search-box svg {
+      position: absolute;
+      left: 11px;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 15px;
+      height: 15px;
+      color: var(--text-dim);
+      pointer-events: none;
+    }
+
+    .search-field {
+      width: 100%;
+      padding: 9px 12px 9px 35px;
+      border-radius: 11px;
+      background: var(--surface-2);
+      border: 1px solid var(--border-subtle);
+      color: var(--text-main);
+      font-size: 14px;
+      outline: none;
+    }
+
+    .search-field:focus {
+      border-color: var(--cyan);
+    }
+
+    .topic-select-wrap {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .topic-select-label {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--text-dim);
+    }
+
+    .topic-select {
+      width: 100%;
+      padding: 9px 12px;
+      border-radius: 11px;
+      background: var(--surface-2);
+      border: 1px solid var(--border-subtle);
+      color: var(--text-main);
+      font-size: 13.5px;
+      font-weight: 650;
+      outline: none;
+    }
+
+    .topic-select:focus {
+      border-color: var(--purple);
+    }
 
     .topic-group-header {
-      display: flex; align-items: center; justify-content: space-between; margin: 12px 2px 6px;
-      font-size: 12.5px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.04em; color: var(--purple-light);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin: 12px 2px 6px;
+      font-size: 12.5px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--purple-light);
     }
-    .topic-group-count { font-size: 12px; color: var(--text-dim); }
 
-    .kb-cards-list { display: flex; flex-direction: column; gap: 7px; }
-    .kb-item-card { background: var(--surface-1); border: 1px solid var(--border-subtle); border-radius: 13px; padding: 10px 12px; }
-    .kb-item-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
-    .kb-item-title { font-size: 14px; font-weight: 700; flex: 1 1 auto; line-height: 1.32; }
+    .topic-group-count {
+      font-size: 12px;
+      color: var(--text-dim);
+    }
+
+    .kb-cards-list {
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+    }
+
+    .kb-item-card {
+      background: var(--surface-1);
+      border: 1px solid var(--border-subtle);
+      border-radius: 13px;
+      padding: 10px 12px;
+    }
+
+    .kb-item-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .kb-item-title {
+      font-size: 14px;
+      font-weight: 700;
+      flex: 1 1 auto;
+    }
+
     .kb-open-btn {
-      flex: 0 0 auto; padding: 6px 11px; border-radius: 9px; background: var(--cyan-soft);
-      border: 1px solid var(--border-cyan); color: var(--text-main); font-size: 12px; font-weight: 700; cursor: pointer;
+      flex: 0 0 auto;
+      padding: 6px 11px;
+      border-radius: 9px;
+      background: var(--cyan-soft);
+      border: 1px solid var(--border-cyan);
+      color: var(--text-main);
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
     }
 
-    .detail-block { background: var(--surface-chip); border: 1px solid var(--border-subtle); border-radius: 11px; padding: 10px 12px; margin-bottom: 8px; }
-    .detail-block-label { font-size: 11px; font-weight: 750; text-transform: uppercase; color: var(--purple-light); margin-bottom: 3px; }
-    .detail-block-text { font-size: 13.5px; color: var(--text-main); }
+    .detail-block {
+      background: var(--surface-chip);
+      border: 1px solid var(--border-subtle);
+      border-radius: 11px;
+      padding: 10px 12px;
+      margin-bottom: 8px;
+    }
 
-    .detail-links-col { display: flex; flex-direction: column; gap: 8px; margin-top: 8px; }
+    .detail-block-label {
+      font-size: 11px;
+      font-weight: 750;
+      text-transform: uppercase;
+      color: var(--purple-light);
+      margin-bottom: 3px;
+    }
+
+    .detail-block-text {
+      font-size: 13.5px;
+      color: var(--text-main);
+    }
+
+    .detail-links-col {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin-top: 8px;
+    }
+
     .channel-link-btn {
-      display: flex; align-items: center; justify-content: center; padding: 10px 12px; border-radius: 10px;
-      text-decoration: none; font-size: 13px; font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 10px 12px;
+      border-radius: 10px;
+      text-decoration: none;
+      font-size: 13px;
+      font-weight: 700;
       background: linear-gradient(90deg, rgba(34, 211, 238, 0.20) 0%, rgba(168, 85, 247, 0.22) 100%);
-      border: 1px solid var(--border-cyan); color: var(--text-main);
+      border: 1px solid var(--border-cyan);
+      color: var(--text-main);
     }
-    .channel-link-btn.disabled { background: var(--surface-chip); border: 1px dashed var(--border-subtle); color: var(--text-dim); pointer-events: none; }
 
-    .contact-links-list { display: flex; flex-direction: column; gap: 8px; margin-top: 6px; }
-    .contact-link-card {
-      display: flex; align-items: center; justify-content: space-between; padding: 10px 12px; border-radius: 11px;
-      background: var(--surface-2); border: 1px solid var(--border-subtle); color: var(--text-main);
-      text-decoration: none; font-size: 13.5px; font-weight: 700;
+    .channel-link-btn.disabled {
+      background: var(--surface-chip);
+      border: 1px dashed var(--border-subtle);
+      color: var(--text-dim);
+      pointer-events: none;
     }
-    .contact-link-card span.sub { font-size: 12px; color: var(--text-dim); font-weight: 600; }
+
+    .contact-links-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin-top: 6px;
+    }
+
+    .contact-link-card {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 10px 12px;
+      border-radius: 11px;
+      background: var(--surface-2);
+      border: 1px solid var(--border-subtle);
+      color: var(--text-main);
+      text-decoration: none;
+      font-size: 13.5px;
+      font-weight: 700;
+    }
+
+    .contact-link-card span.sub {
+      font-size: 12px;
+      color: var(--text-dim);
+      font-weight: 600;
+    }
 
     .empty-box {
-      text-align: center; padding: 20px 12px; border-radius: 14px;
-      background: var(--surface-1); border: 1px solid var(--border-subtle); color: var(--text-muted); font-size: 13.5px;
+      text-align: center;
+      padding: 20px 12px;
+      border-radius: 14px;
+      background: var(--surface-1);
+      border: 1px solid var(--border-subtle);
+      color: var(--text-muted);
+      font-size: 13.5px;
     }
 
     .bottom-nav {
-      position: fixed; left: 0; right: 0; bottom: 0; z-index: 40;
-      background: var(--nav-bg); border-top: 1px solid var(--border-subtle);
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      z-index: 40;
+      background: var(--nav-bg);
+      border-top: 1px solid var(--border-subtle);
       padding: 6px 6px calc(6px + var(--safe-bottom));
     }
-    .bottom-nav-inner { max-width: 540px; margin: 0 auto; display: grid; grid-template-columns: repeat(4, 1fr); gap: 4px; }
-    .nav-btn {
-      display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px;
-      padding: 6px 2px; border-radius: 11px; background: transparent; border: 1px solid transparent;
-      color: var(--text-muted); font-size: var(--fs-nav); font-weight: 700; cursor: pointer; min-width: 0;
-    }
-    .nav-btn span:first-child { font-size: 14px; line-height: 1.1; }
-    .nav-btn span:last-child { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; max-width: 100%; }
-    .nav-btn.active { background: var(--purple-soft); border-color: var(--border-purple); color: var(--text-main); }
 
-    :root[data-theme="light"] { --cyan-ink: #04222B; --text-dim: rgba(15, 23, 42, 0.64); }
+    .bottom-nav-inner {
+      max-width: 540px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 4px;
+    }
+
+    .nav-btn {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 2px;
+      padding: 6px 2px;
+      border-radius: 11px;
+      background: transparent;
+      border: 1px solid transparent;
+      color: var(--text-dim);
+      font-size: var(--fs-nav);
+      font-weight: 700;
+      cursor: pointer;
+      min-width: 0;
+    }
+
+    .nav-btn span:first-child {
+      font-size: 14px;
+      line-height: 1.1;
+    }
+
+    .nav-btn span:last-child {
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+      max-width: 100%;
+    }
+
+    .nav-btn.active {
+      background: var(--purple-soft);
+      border-color: var(--border-purple);
+      color: var(--text-main);
+    }
+      /* ---------- v2: контраст и читаемость ---------- */
+    :root[data-theme="light"] {
+      --cyan-ink: #04222B;
+      --text-dim: rgba(15, 23, 42, 0.64);
+    }
+
     :root[data-theme="light"] .start-call-beam.cyan,
     :root[data-theme="light"] .start-call-beam.purple {
-      background: none; -webkit-text-fill-color: currentColor; color: var(--text-dim);
+      background: none;
+      -webkit-text-fill-color: currentColor;
+      color: var(--text-dim);
     }
 
+    .nav-btn {
+      color: var(--text-muted);
+    }
+
+    .nav-btn.active {
+      color: var(--text-main);
+    }
+
+    /* ---------- v2: каркас экрана ---------- */
     .screen-title {
-      font-size: 21px; font-weight: 850; letter-spacing: -0.01em; margin: 2px 0 8px;
-      background: var(--title-grad); -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+      font-size: 21px;
+      font-weight: 850;
+      letter-spacing: -0.01em;
+      margin: 2px 0 8px;
+      background: var(--title-grad);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
     }
+
     .materials-head {
-      position: sticky; top: 0; z-index: 20; margin: 0 -12px 10px; padding: 8px 12px 9px;
-      background: var(--bg-base); border-bottom: 1px solid var(--border-subtle);
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      margin: 0 -12px 10px;
+      padding: 8px 12px 9px;
+      background: var(--bg-base);
+      border-bottom: 1px solid var(--border-subtle);
     }
+
     .seg {
-      display: grid; grid-template-columns: repeat(3, 1fr); gap: 4px; padding: 3px; border-radius: 12px;
-      background: var(--surface-chip); border: 1px solid var(--border-subtle); margin-bottom: 9px;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 4px;
+      padding: 3px;
+      border-radius: 12px;
+      background: var(--surface-chip);
+      border: 1px solid var(--border-subtle);
+      margin-bottom: 9px;
     }
+
     .seg-btn {
-      padding: 8px 4px; border-radius: 9px; border: 1px solid transparent; background: transparent;
-      color: var(--text-dim); font-size: 12.5px; font-weight: 750; cursor: pointer;
-      white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+      padding: 8px 4px;
+      border-radius: 9px;
+      border: 1px solid transparent;
+      background: transparent;
+      color: var(--text-dim);
+      font-size: 12.5px;
+      font-weight: 750;
+      cursor: pointer;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
     }
-    .seg-btn.active { background: var(--surface-1); border-color: var(--border-cyan); color: var(--text-main); box-shadow: var(--glow-cyan); }
 
-    .chip-row { display: flex; gap: 6px; overflow-x: auto; padding: 2px 0 4px; margin-top: 8px; scrollbar-width: none; -webkit-overflow-scrolling: touch; }
-    .chip-row::-webkit-scrollbar { display: none; }
+    .seg-btn.active {
+      background: var(--surface-1);
+      border-color: var(--border-cyan);
+      color: var(--text-main);
+      box-shadow: var(--glow-cyan);
+    }
+
+    .chip-row {
+      display: flex;
+      gap: 6px;
+      overflow-x: auto;
+      padding: 2px 0 4px;
+      margin-top: 8px;
+      scrollbar-width: none;
+      -webkit-overflow-scrolling: touch;
+    }
+
+    .chip-row::-webkit-scrollbar {
+      display: none;
+    }
+
     .chip {
-      flex: 0 0 auto; padding: 6px 11px; border-radius: 999px; background: var(--surface-1);
-      border: 1px solid var(--border-subtle); color: var(--text-muted); font-size: 12px; font-weight: 700; cursor: pointer; white-space: nowrap;
+      flex: 0 0 auto;
+      padding: 6px 11px;
+      border-radius: 999px;
+      background: var(--surface-1);
+      border: 1px solid var(--border-subtle);
+      color: var(--text-muted);
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
     }
-    .chip.active { background: var(--purple-soft); border-color: var(--border-purple); color: var(--text-main); }
 
-    .panel[hidden], .chip-row[hidden] { display: none !important; }
+    .chip.active {
+      background: var(--purple-soft);
+      border-color: var(--border-purple);
+      color: var(--text-main);
+    }
 
-    .guide-card { display: flex; flex-direction: column; gap: 7px; padding: 10px 11px; border-radius: 13px; background: var(--surface-chip); border: 1px solid var(--border-subtle); }
-    .guide-card-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
-    .guide-card-title { font-size: 13.5px; font-weight: 750; line-height: 1.3; }
-    .guide-card-sub { font-size: 12px; line-height: 1.35; color: var(--text-dim); }
+    .panel[hidden],
+    .chip-row[hidden] {
+      display: none !important;
+    }
+
+    /* ---------- v2: инструкции ---------- */
+    .guide-card {
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+      padding: 10px 11px;
+      border-radius: 13px;
+      background: var(--surface-chip);
+      border: 1px solid var(--border-subtle);
+    }
+
+    .guide-card-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .guide-card-title {
+      font-size: 13.5px;
+      font-weight: 750;
+      line-height: 1.3;
+    }
+
+    .guide-card-sub {
+      font-size: 12px;
+      line-height: 1.35;
+      color: var(--text-dim);
+    }
+
     .guide-action {
-      align-self: flex-start; padding: 7px 11px; border-radius: 9px; background: var(--cyan-soft);
-      border: 1px solid var(--border-cyan); color: var(--text-main); font-size: 12px; font-weight: 750; cursor: pointer;
+      align-self: flex-start;
+      padding: 7px 11px;
+      border-radius: 9px;
+      background: var(--cyan-soft);
+      border: 1px solid var(--border-cyan);
+      color: var(--text-main);
+      font-size: 12px;
+      font-weight: 750;
+      cursor: pointer;
     }
 
-    .lead-card { padding: 14px; border-radius: 20px; background: var(--surface-1); border: 1px solid var(--border-purple); box-shadow: var(--glow-purple); }
-    .progress-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 6px; }
-    .progress-count { font-size: 12.5px; font-weight: 800; color: var(--cyan-light); white-space: nowrap; }
-    .progress-track { height: 8px; margin: 10px 0 4px; border-radius: 999px; background: var(--surface-chip); border: 1px solid var(--border-subtle); overflow: hidden; }
+    /* ---------- v2: старт ---------- */
+    .lead-card {
+      padding: 14px;
+      border-radius: 20px;
+      background: var(--surface-1);
+      border: 1px solid var(--border-purple);
+      box-shadow: var(--glow-purple);
+    }
+
+    .progress-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 6px;
+    }
+
+    .progress-count {
+      font-size: 12.5px;
+      font-weight: 800;
+      color: var(--cyan-light);
+      white-space: nowrap;
+    }
+
+    .progress-track {
+      height: 8px;
+      margin: 10px 0 4px;
+      border-radius: 999px;
+      background: var(--surface-chip);
+      border: 1px solid var(--border-subtle);
+      overflow: hidden;
+    }
+
     .progress-fill {
-      height: 100%; width: 100%; border-radius: 999px;
+      height: 100%;
+      width: 0%;
+      border-radius: 999px;
       background: linear-gradient(90deg, var(--cyan), var(--purple));
-      transform: scaleX(0); transform-origin: left center;
-      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+      transition: width 0.25s ease;
     }
 
-    .route-list { list-style: none; display: flex; flex-direction: column; gap: 8px; margin: 12px 0; }
-    .route-item { display: flex; align-items: flex-start; gap: 9px; padding: 10px 11px; border-radius: 13px; background: var(--surface-2); border: 1px solid var(--border-subtle); }
-    .route-item.done { border-color: var(--border-cyan); background: var(--cyan-soft); }
+    .route-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin: 12px 0;
+    }
+
+    .route-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 9px;
+      padding: 10px 11px;
+      border-radius: 13px;
+      background: var(--surface-2);
+      border: 1px solid var(--border-subtle);
+    }
+
+    .route-item.done {
+      border-color: var(--border-cyan);
+      background: var(--cyan-soft);
+    }
+
     .route-check {
-      flex: 0 0 auto; width: 26px; height: 26px; padding: 0; border-radius: 50%; border: 1.5px solid var(--border-subtle);
-      background: transparent; color: transparent; font-size: 13px; font-weight: 800; cursor: pointer;
-      display: flex; align-items: center; justify-content: center;
+      flex: 0 0 auto;
+      width: 26px;
+      height: 26px;
+      padding: 0;
+      border-radius: 50%;
+      border: 1.5px solid var(--border-subtle);
+      background: transparent;
+      color: transparent;
+      font-size: 13px;
+      font-weight: 800;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
     }
-    .route-item.done .route-check { background: var(--cyan); border-color: var(--cyan); color: #04222B; }
-    .route-body { flex: 1 1 auto; min-width: 0; text-align: left; background: transparent; border: none; color: var(--text-main); font-family: inherit; cursor: pointer; padding: 0; }
-    .route-title { font-size: 13.5px; font-weight: 750; margin-bottom: 2px; }
-    .route-sub { font-size: 12px; line-height: 1.35; color: var(--text-dim); }
 
-    .home-quick { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 10px; }
+    .route-item.done .route-check {
+      background: var(--cyan);
+      border-color: var(--cyan);
+      color: #04222B;
+    }
+
+    .route-body {
+      flex: 1 1 auto;
+      min-width: 0;
+      text-align: left;
+      background: transparent;
+      border: none;
+      color: var(--text-main);
+      font-family: inherit;
+      cursor: pointer;
+      padding: 0;
+    }
+
+    .route-title {
+      font-size: 13.5px;
+      font-weight: 750;
+      margin-bottom: 2px;
+    }
+
+    .route-sub {
+      font-size: 12px;
+      line-height: 1.35;
+      color: var(--text-dim);
+    }
+
+    /* ---------- v2: главная ---------- */
+    .home-quick {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-top: 10px;
+    }
+
     .quick-btn {
-      display: flex; flex-direction: column; gap: 2px; padding: 11px 12px; border-radius: 14px;
-      background: var(--surface-1); border: 1px solid var(--border-subtle); color: var(--text-main);
-      font-family: inherit; font-size: 12.5px; font-weight: 750; text-align: left; cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      padding: 11px 12px;
+      border-radius: 14px;
+      background: var(--surface-1);
+      border: 1px solid var(--border-subtle);
+      color: var(--text-main);
+      font-family: inherit;
+      font-size: 12.5px;
+      font-weight: 750;
+      text-align: left;
+      cursor: pointer;
     }
-    .quick-btn small { font-size: 11.5px; font-weight: 600; color: var(--text-dim); }
 
-    .progress-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-top: 8px; }
-    .reset-btn { width: auto; padding: 7px 11px; font-size: 12px; }
-    .setting-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 9px 0 0; margin-top: 8px; }
-    .setting-row > span { font-size: 13.5px; font-weight: 650; color: var(--text-main); }
+    .quick-btn small {
+      font-size: 11.5px;
+      font-weight: 600;
+      color: var(--text-dim);
+    }
+
+    /* ---------- v2: профиль ---------- */
+    .progress-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-top: 8px;
+    }
+
+    .reset-btn {
+      width: auto;
+      padding: 7px 11px;
+      font-size: 12px;
+    }
+
+    .setting-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 9px 0 0;
+      margin-top: 8px;
+    }
+
+    .setting-row > span {
+      font-size: 13.5px;
+      font-weight: 650;
+      color: var(--text-main);
+    }
+
+    .kb-item-card + .kb-item-card {
+      margin-top: 0;
+    }
+
+    .kb-item-title {
+      line-height: 1.32;
+    }
+
+    /* ---------- v2: заставка ---------- */
+    .cosmos-glow {
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(circle at 50% 64%, rgba(34, 211, 238, 0.16) 0%, rgba(5, 6, 10, 0) 56%),
+        radial-gradient(circle at 24% 26%, rgba(167, 139, 250, 0.18) 0%, rgba(5, 6, 10, 0) 44%),
+        radial-gradient(circle at 78% 18%, rgba(240, 171, 252, 0.13) 0%, rgba(5, 6, 10, 0) 42%);
+      opacity: 0;
+      animation: cosmosIn 2.2s ease forwards;
+    }
+
+    @keyframes cosmosIn {
+      0% { opacity: 0; }
+      40%, 100% { opacity: 1; }
+    }
+
+    .globe-ring {
+      position: absolute;
+      left: 50%;
+      bottom: -46%;
+      width: min(96vw, 520px);
+      aspect-ratio: 1;
+      border-radius: 50%;
+      border: 1.5px solid rgba(103, 232, 249, 0.40);
+      box-shadow: inset 0 0 70px rgba(34, 211, 238, 0.12);
+      opacity: 0;
+      transform: translate3d(-50%, 4%, 0) scale(0.92);
+      will-change: transform, opacity;
+      animation: globeRise 2.2s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    @keyframes globeRise {
+      0% { opacity: 0; transform: translate3d(-50%, 12%, 0) scale(0.9); }
+      55% { opacity: 1; transform: translate3d(-50%, 0, 0) scale(1); }
+      100% { opacity: 0.85; transform: translate3d(-50%, -2%, 0) scale(1.02); }
+    }
+
+    .splash-star {
+      position: absolute;
+      left: 50%;
+      bottom: 36%;
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: #E6FBFF;
+      box-shadow: 0 0 12px 3px rgba(103, 232, 249, 0.75);
+      opacity: 0;
+      will-change: transform, opacity;
+      animation: starFly 2.2s cubic-bezier(0.33, 1, 0.68, 1) forwards;
+    }
+
+    @keyframes starFly {
+      0%, 26% { opacity: 0; transform: translate3d(-50%, 0, 0) scale(0.6); }
+      52% { opacity: 1; transform: translate3d(-38%, -46px, 0) scale(1); }
+      100% { opacity: 0; transform: translate3d(18%, -150px, 0) scale(0.9); }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .cosmos-glow,
+      .globe-ring,
+      .horizon-arc,
+      .splash-star,
+      .splash-logo-final {
+        animation-duration: 0.01s !important;
+        animation-delay: 0s !important;
+      }
+    }
   </style>
 </head>
 <body>
-  <!-- ЗАСТАВКА: искра-крестик постепенно появляется → освещает планету → планета проявляется → логотип появляется вместе с полной искрой -->
+  <!-- Заставка: космос → дуга горизонта → контур Земли → звезда → логотип -->
   <div id="splashOverlay" class="splash-overlay" aria-hidden="true">
-    <div class="splash-stage">
-      <div class="splash-ambient"></div>
-      <div class="splash-scene">
-        <svg class="splash-svg" viewBox="0 0 420 420" aria-hidden="true">
-          <defs>
-            <radialGradient id="planetGrad" cx="50%" cy="35%" r="70%">
-              <stop offset="0%" stop-color="#22D3EE" stop-opacity="0.55" />
-              <stop offset="55%" stop-color="#7C3AED" stop-opacity="0.35" />
-              <stop offset="100%" stop-color="#0B0D15" stop-opacity="0.9" />
-            </radialGradient>
-            <radialGradient id="sparkGlowGrad" cx="50%" cy="50%" r="50%">
-              <stop offset="0%" stop-color="#E6FBFF" stop-opacity="0.9" />
-              <stop offset="45%" stop-color="#67E8F9" stop-opacity="0.45" />
-              <stop offset="100%" stop-color="#22D3EE" stop-opacity="0" />
-            </radialGradient>
-          </defs>
-
-          <!-- Планета (круг), проявляется после вспышки искры -->
-          <circle class="planet-body" cx="210" cy="300" r="150" />
-          <circle class="planet-ring" cx="210" cy="300" r="150" />
-
-          <!-- Дуга горизонта -->
-          <path class="arc-path" d="M 60 300 A 150 150 0 0 1 360 300" />
-
-          <!-- Искра-крестик: четыре луча -->
-          <g class="spark">
-            <line class="spark-line" x1="210" y1="128" x2="210" y2="172" />
-            <line class="spark-line delay" x1="188" y1="150" x2="232" y2="150" />
-            <line class="spark-line" x1="196" y1="136" x2="224" y2="164" style="animation-delay:0.34s" />
-            <line class="spark-line" x1="224" y1="136" x2="196" y2="164" style="animation-delay:0.4s" />
-          </g>
-          <circle class="spark-glow" cx="210" cy="150" r="110" />
-        </svg>
-
-        <img
-          class="splash-logo-final"
-          src="magnet-logo-round.webp"
-          alt="MAGNET"
-          onerror="this.style.display='none';"
-        />
-      </div>
+    <div class="horizon-scene">
+      <div class="cosmos-glow"></div>
+      <div class="globe-ring"></div>
+      <div class="horizon-arc"></div>
+      <div class="splash-star"></div>
+      <img
+        class="splash-logo-final"
+        src="magnet-logo-round.webp"
+        alt="MAGNET"
+        onerror="this.style.display='none';"
+      />
     </div>
   </div>
 
@@ -641,23 +1400,6 @@
         <p class="hero-intro-sub" data-i18n="introSub">От бесплатного старта без вложений до системы постоянного дохода.</p>
       </div>
     </header>
-
-    <!-- ВЫБОР РОЛИ (без бэкенда — спрашиваем один раз, храним в localStorage) -->
-    <section id="screenRole" class="screen" aria-label="Выбор роли">
-      <div class="role-box">
-        <h1 class="role-title" data-i18n="roleTitle">Добро пожаловать в Magnet</h1>
-        <p class="role-sub" data-i18n="roleSub">Чтобы показать нужное, скажите, с чего вы начинаете.</p>
-        <button class="role-card primary" type="button" data-role="newbie">
-          <span class="role-card-title" data-i18n="roleNewbieTitle">Я новичок</span>
-          <span class="role-card-sub" data-i18n="roleNewbieSub">Покажу путь с нуля: бесплатный старт, 3 шага, без вложений.</span>
-        </button>
-        <button class="role-card" type="button" data-role="member">
-          <span class="role-card-title" data-i18n="roleMemberTitle">Я уже участник Magnet</span>
-          <span class="role-card-sub" data-i18n="roleMemberSub">Сразу к материалам, базе знаний и быстрым ссылкам.</span>
-        </button>
-        <p class="role-hint" data-i18n="roleHint">Это можно изменить позже в профиле.</p>
-      </div>
-    </section>
 
     <!-- ГЛАВНАЯ -->
     <section id="screenHome" class="screen active" aria-label="Главная">
@@ -766,7 +1508,7 @@
       </div>
     </section>
 
-    <!-- МАТЕРИАЛЫ -->
+    <!-- МАТЕРИАЛЫ: инструкции + база знаний + контакты -->
     <section id="screenMaterials" class="screen" aria-label="Материалы">
       <div class="materials-head">
         <h1 class="screen-title" data-i18n="materialsTitle">Материалы</h1>
@@ -841,7 +1583,7 @@
       <div id="kbDetailContainer"></div>
     </section>
 
-    <!-- СТАРТ -->
+    <!-- СТАРТ: короткий маршрут для новичков -->
     <section id="screenStart" class="screen" aria-label="Старт">
       <div class="lead-card">
         <div class="progress-head">
@@ -872,13 +1614,6 @@
         <div class="progress-row">
           <span id="profileProgressCount" class="progress-count">0 / 3</span>
           <button id="resetProgressBtn" class="btn-more reset-btn" type="button" data-i18n="resetProgress">Сбросить прогресс</button>
-        </div>
-        <div class="detail-block">
-          <div class="detail-block-label" data-i18n="profileRole">Мой режим</div>
-          <div class="setting-row">
-            <span id="profileRoleLabel">—</span>
-            <button id="switchRoleBtn" class="ctrl-pill" type="button" data-i18n="switchRole">Сменить</button>
-          </div>
         </div>
         <div class="detail-block">
           <div class="detail-block-label" data-i18n="profileSettings">Настройки</div>
@@ -914,32 +1649,38 @@
   <nav class="bottom-nav" aria-label="Навигация">
     <div class="bottom-nav-inner">
       <button id="navHome" class="nav-btn active" type="button">
-        <span>◇</span><span data-i18n="navHome">Главная</span>
+        <span>◇</span>
+        <span data-i18n="navHome">Главная</span>
       </button>
       <button id="navMaterials" class="nav-btn" type="button">
-        <span>❖</span><span data-i18n="navMaterials">Материалы</span>
+        <span>❖</span>
+        <span data-i18n="navMaterials">Материалы</span>
       </button>
       <button id="navStart" class="nav-btn" type="button">
-        <span>✦</span><span data-i18n="navStart">Старт</span>
+        <span>✦</span>
+        <span data-i18n="navStart">Старт</span>
       </button>
       <button id="navProfile" class="nav-btn" type="button">
-        <span>◉</span><span data-i18n="navProfile">Профиль</span>
+        <span>◉</span>
+        <span data-i18n="navProfile">Профиль</span>
       </button>
     </div>
   </nav>
 
   <script>
-    /* ================= СЛОВАРИ ================= */
     const DICT = {
       ru: {
         back: "← Назад",
         regGroupTitle: "РЕГИСТРАЦИЯ",
         introTitle: "Экосистема возможностей для роста дохода, капитала и бизнеса в криптосфере.",
         introSub: "От бесплатного старта без вложений до системы постоянного дохода.",
-        step01: "Шаг 01", step02: "Шаг 02",
-        tagCrypto: "Бот · без вложений", tagPartner: "Сайт · статусный NFT",
+        step01: "Шаг 01",
+        step02: "Шаг 02",
+        tagCrypto: "Бот · без вложений",
+        tagPartner: "Сайт · статусный NFT",
         beamCrypto: "Лёгкий вход. Бесплатный старт без вложений.",
-        openBot: "Открыть бота ->", more: "Подробнее",
+        openBot: "Открыть бота ->",
+        more: "Подробнее",
         titlePartner: "Партнёрство в Magnet",
         beamPartner: "Система постоянного дохода",
         becomePartner: "Стать партнёром ->",
@@ -954,9 +1695,15 @@
         shortInstrLabel: "Краткая инструкция:",
         cmShortInstr: "запустите бота по кнопке ниже, подтвердите пригласителя и откройте подробную инструкцию.",
         pmShortInstr: "регистрация в качестве партнёра на сайте Magnet, подключение кошелька и оплата NFT от $10 с учётом комиссии сети.",
-        detailedInstrBtn: "Подробная инструкция", helpBtn: "Помощь",
-        navHome: "Главная", navKb: "База знаний", navInstructions: "Инструкция", navContacts: "Контакты",
-        searchPh: "Поиск по базе знаний...", selectTopic: "Выберите тему", allTopics: "Все темы",
+        detailedInstrBtn: "Подробная инструкция",
+        helpBtn: "Помощь",
+        navHome: "Главная",
+        navKb: "База знаний",
+        navInstructions: "Инструкция",
+        navContacts: "Контакты",
+        searchPh: "Поиск по базе знаний...",
+        selectTopic: "Выберите тему",
+        allTopics: "Все темы",
         instrPageTitle: "Список инструкций",
         guideRegCrypto: "Регистрация в Crypto Magnet",
         guideRegMagnet: "Регистрация в Magnet",
@@ -966,44 +1713,25 @@
         openWalletGuide: "Открыть разбор по кошельку в базе знаний",
         contactsTitle: "Каналы, обучение и ресурсы Magnet",
         contactsDesc: "Открытые каналы и материалы для участников, а также основные ссылки для старта.",
-        contactChannel: "Канал", contactCreatives: "Креативы", contactEducation: "Обучение", contactSite: "Сайт Magnet",
-        themeLight: "Светлая", themeDark: "Тёмная",
-        navMaterials: "Материалы", navStart: "Старт", navProfile: "Профиль",
-        materialsTitle: "Материалы",
-        searchPhAll: "Поиск по инструкциям, базе знаний и контактам...",
-        segInstr: "Инструкции", segKb: "База знаний", segContacts: "Контакты",
-        noResults: "Ничего не найдено.",
-        startTitle: "С чего начать", quickStartSub: "3 шага", memberTitle: "Я уже участник",
-        profileTitle: "Профиль", profileProgressTitle: "Мой прогресс",
-        profileSettings: "Настройки", profileLang: "Язык", profileTheme: "Тема",
-        profileQuick: "Быстрый доступ", resetProgress: "Сбросить прогресс",
-        /* новые ключи для разведения ролей */
-        roleTitle: "Добро пожаловать в Magnet",
-        roleSub: "Чтобы показать нужное, скажите, с чего вы начинаете.",
-        roleNewbieTitle: "Я новичок",
-        roleNewbieSub: "Покажу путь с нуля: бесплатный старт, 3 шага, без вложений.",
-        roleMemberTitle: "Я уже участник Magnet",
-        roleMemberSub: "Сразу к материалам, базе знаний и быстрым ссылкам.",
-        roleHint: "Это можно изменить позже в профиле.",
-        profileRole: "Мой режим",
-        switchRole: "Сменить",
-        roleLabelNewbie: "Новичок · иду по пути",
-        roleLabelMember: "Участник · доступ к материалам",
-        /* ключи для детали KB (раньше были зашиты по-русски) */
-        kbShortLabel: "Кратко",
-        kbWhatIsLabel: "Что это простыми словами",
-        kbHowLabel: "Как это работает и что даёт",
-        kbSoonPost: "Подробный пост в канале готовится"
+        contactChannel: "Канал",
+        contactCreatives: "Креативы",
+        contactEducation: "Обучение",
+        contactSite: "Сайт Magnet",
+        themeLight: "Светлая",
+        themeDark: "Тёмная"
       },
       en: {
         back: "← Back",
         regGroupTitle: "REGISTRATION",
         introTitle: "An ecosystem of opportunities for growing income, capital, and business in crypto.",
         introSub: "From a free start with no investment to an ongoing income system.",
-        step01: "Step 01", step02: "Step 02",
-        tagCrypto: "Bot · no investment", tagPartner: "Website · status NFT",
+        step01: "Step 01",
+        step02: "Step 02",
+        tagCrypto: "Bot · no investment",
+        tagPartner: "Website · status NFT",
         beamCrypto: "Easy entry. Free start with no investment.",
-        openBot: "Open Bot ->", more: "Details",
+        openBot: "Open Bot ->",
+        more: "Details",
         titlePartner: "Partnership in Magnet",
         beamPartner: "Ongoing income system",
         becomePartner: "Become a Partner ->",
@@ -1018,9 +1746,15 @@
         shortInstrLabel: "Quick guide:",
         cmShortInstr: "launch the bot below, confirm your inviter, and open the detailed guide.",
         pmShortInstr: "register as a partner on the Magnet website, connect your wallet, and pay for the NFT from $10 including network gas.",
-        detailedInstrBtn: "Detailed guide", helpBtn: "Help",
-        navHome: "Home", navKb: "Knowledge", navInstructions: "Guide", navContacts: "Contacts",
-        searchPh: "Search knowledge base...", selectTopic: "Select topic", allTopics: "All topics",
+        detailedInstrBtn: "Detailed guide",
+        helpBtn: "Help",
+        navHome: "Home",
+        navKb: "Knowledge",
+        navInstructions: "Guide",
+        navContacts: "Contacts",
+        searchPh: "Search knowledge base...",
+        selectTopic: "Select topic",
+        allTopics: "All topics",
         instrPageTitle: "Guides list",
         guideRegCrypto: "Registration in Crypto Magnet",
         guideRegMagnet: "Registration in Magnet",
@@ -1030,32 +1764,12 @@
         openWalletGuide: "Open wallet guide in knowledge base",
         contactsTitle: "Magnet channels, training and links",
         contactsDesc: "Open channels and training materials along with key links to get started.",
-        contactChannel: "Channel", contactCreatives: "Creatives", contactEducation: "Training", contactSite: "Magnet Website",
-        themeLight: "Light", themeDark: "Dark",
-        navMaterials: "Materials", navStart: "Start", navProfile: "Profile",
-        materialsTitle: "Materials",
-        searchPhAll: "Search guides, knowledge base and contacts...",
-        segInstr: "Guides", segKb: "Knowledge", segContacts: "Contacts",
-        noResults: "Nothing found.",
-        startTitle: "Where to start", quickStartSub: "3 steps", memberTitle: "I'm already a member",
-        profileTitle: "Profile", profileProgressTitle: "My progress",
-        profileSettings: "Settings", profileLang: "Language", profileTheme: "Theme",
-        profileQuick: "Quick access", resetProgress: "Reset progress",
-        roleTitle: "Welcome to Magnet",
-        roleSub: "Tell us where you're starting so we show the right thing.",
-        roleNewbieTitle: "I'm new",
-        roleNewbieSub: "I'll show the path from zero: free start, 3 steps, no investment.",
-        roleMemberTitle: "I'm already a Magnet member",
-        roleMemberSub: "Straight to materials, knowledge base and quick links.",
-        roleHint: "You can change this later in your profile.",
-        profileRole: "My mode",
-        switchRole: "Switch",
-        roleLabelNewbie: "Newbie · following the path",
-        roleLabelMember: "Member · access to materials",
-        kbShortLabel: "In short",
-        kbWhatIsLabel: "What it is in plain words",
-        kbHowLabel: "How it works and what it gives",
-        kbSoonPost: "Detailed post in the channel is coming"
+        contactChannel: "Channel",
+        contactCreatives: "Creatives",
+        contactEducation: "Training",
+        contactSite: "Magnet Website",
+        themeLight: "Light",
+        themeDark: "Dark"
       }
     };
 
@@ -1071,337 +1785,641 @@
     ];
 
     const ITEMS = [
-      { category: "Презентация Magnet в PDF", title: "Презентация Magnet в PDF",
+      {
+        category: "Презентация Magnet в PDF",
+        title: "Презентация Magnet в PDF",
         short: "Полный обзор возможностей блокчейн-платформы, продуктов и партнерских программ в одном файле.",
         whatIs: "Официальный презентационный документ, в котором наглядно собраны ключевые направления экосистемы Magnet, логика взаимодействия токенов и возможности для участников.",
-        howItWorks: ["Подходит для первого знакомства с масштабом проекта.", "Удобно использовать как шпаргалку при изучении разделов платформы."],
-        links: [{ label: "Открыть пост с PDF в канале", url: "https://t.me/magnet_k/705" }] },
-      { category: "Общая информация", title: "О Magnet",
+        howItWorks: [
+          "Подходит для первого знакомства с масштабом проекта.",
+          "Удобно использовать как шпаргалку при изучении разделов платформы."
+        ],
+        links: [{ label: "Открыть пост с PDF в канале", url: "https://t.me/magnet_k/705" }]
+      },
+      {
+        category: "Общая информация",
+        title: "О Magnet",
         short: "Блокчейн-система для обучения, пассивного и активного дохода в криптовалюте.",
         whatIs: "Magnet - это развивающаяся блокчейн-экосистема, объединяющая образовательные программы, финансовые инструменты, игровые механики и сразу три партнерские программы на одной платформе.",
-        howItWorks: ["Обучение в формате Learn to Earn, где за освоение материала начисляется криптовалюта.", "Инструменты для получения дохода: стейкинг, фарминг, арбитраж, ставки и дивиденды.", "Партнерские программы для масштабирования дохода и развития команды."],
-        links: [{ label: "Подробнее в канале", url: "https://t.me/magnet_k/759" }] },
-      { category: "Общая информация", title: "Философия Magnet",
+        howItWorks: [
+          "Обучение в формате Learn to Earn, где за освоение материала начисляется криптовалюта.",
+          "Инструменты для получения дохода: стейкинг, фарминг, арбитраж, ставки и дивиденды.",
+          "Партнерские программы для масштабирования дохода и развития команды."
+        ],
+        links: [{ label: "Подробнее в канале", url: "https://t.me/magnet_k/759" }]
+      },
+      {
+        category: "Общая информация",
+        title: "Философия Magnet",
         short: "Принципы построения экосистемы, распределение ценности и долгосрочная стратегия.",
         whatIs: "Философия проекта строится вокруг прозрачности блокчейн-технологий, доступности криптоинструментов для новичков и справедливого распределения вознаграждений внутри сообщества.",
-        howItWorks: ["Снижение порога входа в мир криптовалют через понятное обучение и простые механики.", "Связка всех продуктов единой внутренней экономикой токенов."],
-        links: [{ label: "Подробнее в канале", url: "https://t.me/magnet_k/825" }] },
-      { category: "Общая информация", title: "Об основателе и команде разработчиков",
+        howItWorks: [
+          "Снижение порога входа в мир криптовалют через понятное обучение и простые механики.",
+          "Связка всех продуктов единой внутренней экономикой токенов."
+        ],
+        links: [{ label: "Подробнее в канале", url: "https://t.me/magnet_k/825" }]
+      },
+      {
+        category: "Общая информация",
+        title: "Об основателе и команде разработчиков",
         short: "Информация о создателях, компетенциях команды и технической реализации проекта.",
         whatIs: "Раздел, раскрывающий бэкграунд основателя и команды инженеров, которые проектируют архитектуру, смарт-контракты и пользовательские сервисы Magnet.",
-        howItWorks: ["Помогает оценить опыт команды и подход к развитию блокчейн-инфраструктуры."],
-        links: [{ label: "Подробнее в канале", url: "https://t.me/magnet_k/838?single" }] },
-      { category: "Общая информация", title: "Аудиты и смарт-контракты",
+        howItWorks: [
+          "Помогает оценить опыт команды и подход к развитию блокчейн-инфраструктуры."
+        ],
+        links: [{ label: "Подробнее в канале", url: "https://t.me/magnet_k/838?single" }]
+      },
+      {
+        category: "Общая информация",
+        title: "Аудиты и смарт-контракты",
         short: "Проверка безопасности кода и прозрачность операций на блокчейне.",
         whatIs: "Смарт-контракты автоматизируют начисления и распределение средств без ручного вмешательства, а независимые аудиты подтверждают корректность и безопасность их работы.",
-        howItWorks: ["Все ключевые транзакции и правила распределения фиксируются в блокчейне.", "Публичные отчеты аудиторов позволяют проверить надежность архитектуры."],
-        links: [{ label: "Подробнее в канале", url: "https://t.me/magnet_k/895" }] },
-      { category: "Партнёрские программы", title: "100% дохода",
+        howItWorks: [
+          "Все ключевые транзакции и правила распределения фиксируются в блокчейне.",
+          "Публичные отчеты аудиторов позволяют проверить надежность архитектуры."
+        ],
+        links: [{ label: "Подробнее в канале", url: "https://t.me/magnet_k/895" }]
+      },
+      {
+        category: "Партнёрские программы",
+        title: "100% дохода",
         short: "Механика партнерской программы с распределением 100% дохода внутри системы.",
         whatIs: "Модель вознаграждения, при которой весь объем поступающих средств по направлению распределяется между участниками программы согласно правилам маркетинга.",
-        howItWorks: ["Прозрачная система распределения начислений напрямую между участниками.", "Позволяет быстро накапливать активы при активной работе."],
-        links: [{ label: "Подробнее в канале", url: "https://t.me/magnet_k/822" }] },
-      { category: "Партнёрские программы", title: "Apex Era",
+        howItWorks: [
+          "Прозрачная система распределения начислений напрямую между участниками.",
+          "Позволяет быстро накапливать активы при активной работе."
+        ],
+        links: [{ label: "Подробнее в канале", url: "https://t.me/magnet_k/822" }]
+      },
+      {
+        category: "Партнёрские программы",
+        title: "Apex Era",
         short: "Ключевое партнерское направление проекта Magnet для построения команды и дохода.",
         whatIs: "Apex Era - одно из базовых партнерских направлений внутри экосистемы Magnet, ориентированное на активное развитие структуры и получение вознаграждений за оборот и активность.",
-        howItWorks: ["Позволяет получать партнерские начисления уже на текущем этапе развития платформы.", "Интегрировано с общими инструментами продвижения и учета в Magnet."],
-        links: [{ label: "Подробнее в канале", url: "https://t.me/magnet_k/823" }] },
-      { category: "Партнёрские программы", title: "SandBox",
+        howItWorks: [
+          "Позволяет получать партнерские начисления уже на текущем этапе развития платформы.",
+          "Интегрировано с общими инструментами продвижения и учета в Magnet."
+        ],
+        links: [{ label: "Подробнее в канале", url: "https://t.me/magnet_k/823" }]
+      },
+      {
+        category: "Партнёрские программы",
+        title: "SandBox",
         short: "Направление SandBox в экосистеме Magnet: механика участия и особенности.",
         whatIs: "Специализированный модуль партнерской архитектуры Magnet со своими правилами взаимодействия и начисления бонусов.",
-        howItWorks: ["Дополняет основную партнерскую линейку и расширяет варианты участия в экосистеме."],
-        links: [{ label: "Подробнее в канале", url: "https://t.me/magnet_k/824" }] },
-      { category: "Партнёрские программы", title: "Третья партнерская программа", status: "В разработке",
+        howItWorks: [
+          "Дополняет основную партнерскую линейку и расширяет варианты участия в экосистеме."
+        ],
+        links: [{ label: "Подробнее в канале", url: "https://t.me/magnet_k/824" }]
+      },
+      {
+        category: "Партнёрские программы",
+        title: "Третья партнерская программа",
+        status: "В разработке",
         short: "Новое партнерское направление экосистемы Magnet, готовящееся к запуску.",
         whatIs: "Третий контур партнерской системы Magnet, который дополнит две уже действующие программы и создаст дополнительный источник вознаграждений.",
-        howItWorks: ["Находится на этапе разработки и тестирования перед релизом."], links: [] },
-      { category: "Партнёрские программы", title: "Крафтинг",
+        howItWorks: [
+          "Находится на этапе разработки и тестирования перед релизом."
+        ],
+        links: []
+      },
+      {
+        category: "Партнёрские программы",
+        title: "Крафтинг",
         short: "Прокачка возможностей инструментов и рост потенциала дохода за счет Unit Coin.",
         whatIs: "Крафтинг - это механика улучшения и расширения параметров ваших инструментов на платформе с помощью накопленных Unit Coin.",
-        howItWorks: ["За каждый потраченный доллар на платформе вам начисляются Unit Coin.", "Вы тратите Unit Coin на крафтинг, чтобы усиливать инструменты и увеличивать возможности дохода."],
-        links: [{ label: "Подробнее в канале", url: "https://t.me/magnet_k/821" }] },
-      { category: "Аирдроп", title: "Регистрация в Crypto Magnet",
+        howItWorks: [
+          "За каждый потраченный доллар на платформе вам начисляются Unit Coin.",
+          "Вы тратите Unit Coin на крафтинг, чтобы усиливать инструменты и увеличивать возможности дохода."
+        ],
+        links: [{ label: "Подробнее в канале", url: "https://t.me/magnet_k/821" }]
+      },
+      {
+        category: "Аирдроп",
+        title: "Регистрация в Crypto Magnet",
         short: "Быстрый старт в боте Crypto Magnet для участия в Аирдропе и формирования команды.",
         whatIs: "Точка входа в мини-приложение Crypto Magnet, где участники запускают активности, собирают награды Аирдропа и приглашают партнеров.",
-        howItWorks: ["Перейдите в бот по кнопке ниже или через главную карточку Crypto Magnet.", "Начните накапливать баллы и награды без вложений."],
-        links: [{ label: "Открыть бота Crypto Magnet", url: "https://t.me/Magnet_Crypto_bot/start?startapp=66dc834497ac04a0545eceed" }] },
-      { category: "Аирдроп", title: "Аирдроп",
+        howItWorks: [
+          "Перейдите в бот по кнопке ниже или через главную карточку Crypto Magnet.",
+          "Начните накапливать баллы и награды без вложений."
+        ],
+        links: [{ label: "Открыть бота Crypto Magnet", url: "https://t.me/Magnet_Crypto_bot/start?startapp=66dc834497ac04a0545eceed" }]
+      },
+      {
+        category: "Аирдроп",
+        title: "Аирдроп",
         short: "Получение новой перспективной криптовалюты без вложений за активность.",
         whatIs: "Аирдроп - это бесплатная раздача токенов ранним участникам и активным пользователям экосистемы до или во время выхода монеты на широкий рынок.",
-        howItWorks: ["Вы регистрируетесь в Crypto Magnet и выполняете простые действия.", "Накапливаете награды без финансовых вложений до этапа листинга."],
-        links: [{ label: "Подробнее в канале", url: "https://t.me/magnet_k/831" }] },
-      { category: "Аирдроп", title: "Листинг (появление на биржах)",
+        howItWorks: [
+          "Вы регистрируетесь в Crypto Magnet и выполняете простые действия.",
+          "Накапливаете награды без финансовых вложений до этапа листинга."
+        ],
+        links: [{ label: "Подробнее в канале", url: "https://t.me/magnet_k/831" }]
+      },
+      {
+        category: "Аирдроп",
+        title: "Листинг (появление на биржах)",
         short: "Выход токена на криптовалютные биржи и формирование рыночной ликвидности.",
         whatIs: "Листинг - это добавление токена в список торгуемых активов на децентрализованных (DEX) и централизованных (CEX) криптобиржах.",
-        howItWorks: ["После листинга у токена появляется свободный рыночный курс.", "Участники получают возможность покупать, продавать или использовать токен в биржевых парах."],
-        links: [{ label: "Подробнее в канале", url: "https://t.me/magnet_k/813" }] },
-      { category: "Токены Magnet, Boost и NFT", title: "Токен Magnet (MGT)",
+        howItWorks: [
+          "После листинга у токена появляется свободный рыночный курс.",
+          "Участники получают возможность покупать, продавать или использовать токен в биржевых парах."
+        ],
+        links: [{ label: "Подробнее в канале", url: "https://t.me/magnet_k/813" }]
+      },
+      {
+        category: "Токены Magnet, Boost и NFT",
+        title: "Токен Magnet (MGT)",
         short: "Основной утилитарный токен экосистемы Magnet для стейкинга, фарминга и сервисов.",
         whatIs: "MGT - базовый цифровой актив платформы Magnet, связывающий финансовые продукты, программы вознаграждений и внутренние расчеты.",
-        howItWorks: ["Используется в стейкинге и пулах ликвидности (фарминге).", "Служит ключевым активом для взаимодействия с сервисами экосистемы."],
-        links: [{ label: "Подробнее в канале", url: "https://t.me/magnet_k/906" }] },
-      { category: "Токены Magnet, Boost и NFT", title: "Токен Pulse",
+        howItWorks: [
+          "Используется в стейкинге и пулах ликвидности (фарминге).",
+          "Служит ключевым активом для взаимодействия с сервисами экосистемы."
+        ],
+        links: [{ label: "Подробнее в канале", url: "https://t.me/magnet_k/906" }]
+      },
+      {
+        category: "Токены Magnet, Boost и NFT",
+        title: "Токен Pulse",
         short: "Внутренняя валюта для прокачки NFT, получаемая за активность в программах.",
         whatIs: "Pulse - специальный игровой и утилитарный токен внутри экосистемы Magnet, предназначенный для развития и усиления NFT-активов.",
-        howItWorks: ["Начисляется за активность в программах, участие в лотереях и аирдропах.", "Тратится на прокачку NFT и участие в отдельных активностях (например, Колесе фортуны)."],
-        links: [{ label: "Подробнее в канале", url: "https://t.me/magnet_k/516" }] },
-      { category: "Токены Magnet, Boost и NFT", title: "Токен xMGT",
+        howItWorks: [
+          "Начисляется за активность в программах, участие в лотереях и аирдропах.",
+          "Тратится на прокачку NFT и участие в отдельных активностях (например, Колесе фортуны)."
+        ],
+        links: [{ label: "Подробнее в канале", url: "https://t.me/magnet_k/516" }]
+      },
+      {
+        category: "Токены Magnet, Boost и NFT",
+        title: "Токен xMGT",
         short: "Специальный токен внутри экосистемы Magnet с расширенной утилитарной ролью.",
         whatIs: "Дополнительный токен экосистемы Magnet, задействованный во внутренних механиках распределения и доступа к функциям платформы.",
-        howItWorks: ["Работает в связке с основным токеном MGT внутри смарт-контрактов экосистемы."], links: [] },
-      { category: "Токены Magnet, Boost и NFT", title: "Токен Unit (Unit Coin)",
+        howItWorks: [
+          "Работает в связке с основным токеном MGT внутри смарт-контрактов экосистемы."
+        ],
+        links: []
+      },
+      {
+        category: "Токены Magnet, Boost и NFT",
+        title: "Токен Unit (Unit Coin)",
         short: "Бонусные монеты за каждый потраченный доллар на платформе для крафтинга.",
         whatIs: "Unit Coin - это внутренняя расчетная единица активности: она автоматически начисляется за каждый доллар, потраченный на платформе Magnet.",
-        howItWorks: ["Вы пользуетесь продуктами платформы - на баланс начисляются Unit Coin.", "Накопленные Unit Coin применяются в крафтинге для расширения возможностей каждого инструмента и увеличения потенциала дохода."], links: [] },
-      { category: "Токены Magnet, Boost и NFT", title: "Magnet NFT",
+        howItWorks: [
+          "Вы пользуетесь продуктами платформы - на баланс начисляются Unit Coin.",
+          "Накопленные Unit Coin применяются в крафтинге для расширения возможностей каждого инструмента и увеличения потенциала дохода."
+        ],
+        links: []
+      },
+      {
+        category: "Токены Magnet, Boost и NFT",
+        title: "Magnet NFT",
         short: "Прокачиваемые NFT-активы, открывающие доступ к продуктам и повышенному % дохода.",
         whatIs: "Magnet NFT - это цифровые активы с уровнем прогресса: чем выше уровень вашего NFT, тем больше привилегий и повышенных процентов дохода вам доступно.",
-        howItWorks: ["Вы прокачиваете свой NFT с помощью токенов Pulse.", "По мере роста уровня открываются новые продукты платформы и растут процентные ставки дохода."],
-        links: [{ label: "Подробнее в канале", url: "https://t.me/magnet_k/829" }] },
-      { category: "Токены Magnet, Boost и NFT", title: "Magnet Boost",
+        howItWorks: [
+          "Вы прокачиваете свой NFT с помощью токенов Pulse.",
+          "По мере роста уровня открываются новые продукты платформы и растут процентные ставки дохода."
+        ],
+        links: [{ label: "Подробнее в канале", url: "https://t.me/magnet_k/829" }]
+      },
+      {
+        category: "Токены Magnet, Boost и NFT",
+        title: "Magnet Boost",
         short: "Механика ускорения и усиления показателей внутри продуктов Magnet.",
         whatIs: "Инструмент бустинга, позволяющий повысить эффективность работы выбранных направлений и быстрее достигать целевых уровней.",
-        howItWorks: ["Активируется внутри платформы для усиления базовых параметров доходности или скорости начислений."], links: [] },
-      { category: "Инструкции, как подключить кошелёк", title: "Инструкции, как подключить кошелёк",
+        howItWorks: [
+          "Активируется внутри платформы для усиления базовых параметров доходности или скорости начислений."
+        ],
+        links: []
+      },
+      {
+        category: "Инструкции, как подключить кошелёк",
+        title: "Инструкции, как подключить кошелёк",
         short: "Пошаговая инструкция по привязке криптокошелька для работы с платформой.",
         whatIs: "Криптокошелёк - ваш личный ключ для входа на платформу Magnet, хранения токенов, NFT и получения начислений.",
-        howItWorks: ["Установите поддерживаемый Web3-кошелёк и надежно сохраните сид-фразу.", "Подключите кошелёк к сайту Magnet по инструкции из канала, чтобы открыть доступ ко всем функциям."],
-        links: [{ label: "Открыть инструкцию в канале", url: "https://t.me/magnet_k/819" }] },
-      { category: "Экосистема Magnet", title: "Экосистема Magnet (обзор продуктов)",
+        howItWorks: [
+          "Установите поддерживаемый Web3-кошелёк и надежно сохраните сид-фразу.",
+          "Подключите кошелёк к сайту Magnet по инструкции из канала, чтобы открыть доступ ко всем функциям."
+        ],
+        links: [{ label: "Открыть инструкцию в канале", url: "https://t.me/magnet_k/819" }]
+      },
+      {
+        category: "Экосистема Magnet",
+        title: "Экосистема Magnet (обзор продуктов)",
         short: "Продукты и инструменты Magnet для обучения, заработка и продвижения + три партнерские программы.",
         whatIs: "Экосистема Magnet объединяет десятки взаимосвязанных сервисов: от простых заданий и лотерей до децентрализованной биржи, ИИ-ассистентов и арбитражных инструментов.",
-        howItWorks: ["Каждый участник может выбрать инструменты под свой уровень опыта - от старта без вложений до работы с капиталом."],
-        links: [{ label: "Подробнее в канале", url: "https://t.me/magnet_k/32" }] },
-      { category: "Экосистема Magnet", title: "Crypto Magnet",
+        howItWorks: [
+          "Каждый участник может выбрать инструменты под свой уровень опыта - от старта без вложений до работы с капиталом."
+        ],
+        links: [{ label: "Подробнее в канале", url: "https://t.me/magnet_k/32" }]
+      },
+      {
+        category: "Экосистема Magnet",
+        title: "Crypto Magnet",
         short: "Инструмент для построения команды и получения Аирдропа.",
         whatIs: "Crypto Magnet - удобная точка входа в экосистему прямо внутри Telegram, где можно копить награды к аирдропу и приглашать друзей.",
-        howItWorks: ["Запускается в один клик через Telegram-бота.", "Позволяет формировать команду ещё до полноценного погружения в сложные DeFi-инструменты."],
-        links: [{ label: "Подробнее в канале", url: "https://t.me/magnet_k/617" }] },
-      { category: "Экосистема Magnet", title: "Колесо фортуны",
+        howItWorks: [
+          "Запускается в один клик через Telegram-бота.",
+          "Позволяет формировать команду ещё до полноценного погружения в сложные DeFi-инструменты."
+        ],
+        links: [{ label: "Подробнее в канале", url: "https://t.me/magnet_k/617" }]
+      },
+      {
+        category: "Экосистема Magnet",
+        title: "Колесо фортуны",
         short: "Крутите колесо (бесплатно или за Pulse) и выигрывайте криптовалюту, NFT или статусы.",
         whatIs: "Колесо фортуны - интерактивный розыгрыш призов, в котором можно участвовать бесплатно (за регулярную активность) или за внутренние токены Pulse.",
-        howItWorks: ["Вы запускаете вращение колеса и сразу видите выпавший приз.", "Среди наград: криптовалюта, NFT-активы, токены Pulse и повышение статусов."],
-        links: [{ label: "Подробнее в канале", url: "https://t.me/magnet_k/903" }] },
-      { category: "Экосистема Magnet", title: "Секретные боксы",
+        howItWorks: [
+          "Вы запускаете вращение колеса и сразу видите выпавший приз.",
+          "Среди наград: криптовалюта, NFT-активы, токены Pulse и повышение статусов."
+        ],
+        links: [{ label: "Подробнее в канале", url: "https://t.me/magnet_k/903" }]
+      },
+      {
+        category: "Экосистема Magnet",
+        title: "Секретные боксы",
         short: "Игровая механика с получением случайных наград и бонусов внутри платформы.",
         whatIs: "Секретные боксы - геймифицированный инструмент получения случайных призов внутри экосистемы Magnet.",
-        howItWorks: ["Открывая бокс, участник получает случайный набор токенов, бонусов или игровых предметов."], links: [] },
-      { category: "Экосистема Magnet", title: "Академия и Learn to Earn (Учись и зарабатывай)",
+        howItWorks: [
+          "Открывая бокс, участник получает случайный набор токенов, бонусов или игровых предметов."
+        ],
+        links: []
+      },
+      {
+        category: "Экосистема Magnet",
+        title: "Академия и Learn to Earn (Учись и зарабатывай)",
         short: "Вам платят крипту за обучение: просмотр уроков и прохождение тестов.",
         whatIs: "Образовательная академия Magnet, построенная по модели Learn to Earn (L2E), где ваши знания и время напрямую поощряются криптовалютными наградами.",
-        howItWorks: ["Вы изучаете структурированные уроки по криптовалюте и экосистеме Magnet.", "Проходите проверочные тесты и получаете за это реальные начисления в крипте."],
-        links: [{ label: "Подробнее в канале", url: "https://t.me/magnet_k/76?single" }] },
-      { category: "Экосистема Magnet", title: "Биржа труда",
+        howItWorks: [
+          "Вы изучаете структурированные уроки по криптовалюте и экосистеме Magnet.",
+          "Проходите проверочные тесты и получаете за это реальные начисления в крипте."
+        ],
+        links: [{ label: "Подробнее в канале", url: "https://t.me/magnet_k/76?single" }]
+      },
+      {
+        category: "Экосистема Magnet",
+        title: "Биржа труда",
         short: "Вы получаете процент, когда новички выполняют простые задания на платформе.",
         whatIs: "Биржа труда - это площадка микрозаданий внутри Magnet, где новички могут заработать первые награды за простые действия, а пригласившие их участники получают процент от выполнения.",
-        howItWorks: ["Новички выполняют понятные задания (подписки, просмотры, тесты, активности).", "Вам начисляется партнерский процент за выполненные ими задачи."], links: [] },
-      { category: "Экосистема Magnet", title: "Vip Аккаунт",
+        howItWorks: [
+          "Новички выполняют понятные задания (подписки, просмотры, тесты, активности).",
+          "Вам начисляется партнерский процент за выполненные ими задачи."
+        ],
+        links: []
+      },
+      {
+        category: "Экосистема Magnet",
+        title: "Vip Аккаунт",
         short: "Расширенные привилегии и дополнительные возможности для активных участников.",
         whatIs: "VIP-аккаунт открывает расширенные возможности на платформе и дополнительные преимущества при работе с инструментами Magnet.",
-        howItWorks: ["Повышает комфорт и эффективность участия в продуктах экосистемы."],
-        links: [{ label: "Подробнее в канале", url: "https://t.me/magnet_k/902" }] },
-      { category: "Экосистема Magnet", title: "CryptoDo",
+        howItWorks: [
+          "Повышает комфорт и эффективность участия в продуктах экосистемы."
+        ],
+        links: [{ label: "Подробнее в канале", url: "https://t.me/magnet_k/902" }]
+      },
+      {
+        category: "Экосистема Magnet",
+        title: "CryptoDo",
         short: "Конструктор блокчейн-решений и смарт-контрактов без программирования.",
         whatIs: "No-code платформа для создания собственных токенов, смарт-контрактов и блокчейн-приложений в визуальном интерфейсе.",
-        howItWorks: ["Позволяет запускать Web3-продукты за считанные минуты без найма команды разработчиков."],
-        links: [{ label: "Подробнее в канале", url: "https://t.me/magnet_k/65" }] },
-      { category: "Экосистема Magnet", title: "Блокчейн-лотереи",
+        howItWorks: [
+          "Позволяет запускать Web3-продукты за считанные минуты без найма команды разработчиков."
+        ],
+        links: [{ label: "Подробнее в канале", url: "https://t.me/magnet_k/65" }]
+      },
+      {
+        category: "Экосистема Magnet",
+        title: "Блокчейн-лотереи",
         short: "Прозрачные розыгрыши на блокчейне с проверяемой честностью.",
         whatIs: "Сервис лотерей на базе смарт-контрактов, где результаты розыгрышей определяются алгоритмом блокчейна.",
-        howItWorks: ["Участники приобретают билеты и могут выигрывать криптовалюту и токены Pulse."],
-        links: [{ label: "Подробнее в канале", url: "https://t.me/magnet_k/77" }] },
-      { category: "Экосистема Magnet", title: "Конструктор Блокчейн-лотерей",
+        howItWorks: [
+          "Участники приобретают билеты и могут выигрывать криптовалюту и токены Pulse."
+        ],
+        links: [{ label: "Подробнее в канале", url: "https://t.me/magnet_k/77" }]
+      },
+      {
+        category: "Экосистема Magnet",
+        title: "Конструктор Блокчейн-лотерей",
         short: "Инструмент для создания собственных блокчейн-лотерей и розыгрышей.",
         whatIs: "Конструктор, позволяющий участникам запускать собственные лотереи в экосистеме Magnet без сложной технической настройки.",
-        howItWorks: ["Вы задаете параметры розыгрыша, а смарт-контракт обеспечивает прозрачность проведения."], links: [] },
-      { category: "Экосистема Magnet", title: "Betting (ставки на курс криптовалют)",
+        howItWorks: [
+          "Вы задаете параметры розыгрыша, а смарт-контракт обеспечивает прозрачность проведения."
+        ],
+        links: []
+      },
+      {
+        category: "Экосистема Magnet",
+        title: "Betting (ставки на курс криптовалют)",
         short: "Прогнозирование и ставки на движение курсов криптовалют.",
         whatIs: "Инструмент для тех, кто следит за рынком криптовалют и готов прогнозировать рост или снижение цены выбранного актива на заданном интервале.",
-        howItWorks: ["Выбираете торговую пару, направление движения курса и фиксируете прогноз."],
-        links: [{ label: "Подробнее в канале", url: "https://t.me/magnet_k/86" }] },
-      { category: "Экосистема Magnet", title: "Арбитраж криптовалюты",
+        howItWorks: [
+          "Выбираете торговую пару, направление движения курса и фиксируете прогноз."
+        ],
+        links: [{ label: "Подробнее в канале", url: "https://t.me/magnet_k/86" }]
+      },
+      {
+        category: "Экосистема Magnet",
+        title: "Арбитраж криптовалюты",
         short: "Заработок на разнице курсов криптовалютных активов на разных площадках.",
         whatIs: "Арбитражный модуль экосистемы Magnet, автоматизирующий поиск и реализацию ценовых расхождений между биржами и пулами ликвидности.",
-        howItWorks: ["Алгоритм отслеживает разницу курсов и совершает сделки по покупке дешевле и продаже дороже.", "Часть оборота участвует в формировании общих дивидендов экосистемы."],
-        links: [{ label: "Подробнее в канале", url: "https://t.me/magnet_k/89" }] },
-      { category: "Экосистема Magnet", title: "DEX биржа",
+        howItWorks: [
+          "Алгоритм отслеживает разницу курсов и совершает сделки по покупке дешевле и продаже дороже.",
+          "Часть оборота участвует в формировании общих дивидендов экосистемы."
+        ],
+        links: [{ label: "Подробнее в канале", url: "https://t.me/magnet_k/89" }]
+      },
+      {
+        category: "Экосистема Magnet",
+        title: "DEX биржа",
         short: "Децентрализованная биржа экосистемы Magnet для прямого обмена токенов.",
         whatIs: "DEX (Decentralized Exchange) - биржа без посредников, где обмен токенов происходит напрямую через ваш криптокошелёк и смарт-контракты.",
-        howItWorks: ["Вы сохраняете полный контроль над своими средствами в кошельке.", "Быстрый обмен токенов экосистемы и популярных криптовалют."],
-        links: [{ label: "Подробнее в канале", url: "https://t.me/magnet_k/904" }] },
-      { category: "Экосистема Magnet", title: "Фарминг и стейкинг",
+        howItWorks: [
+          "Вы сохраняете полный контроль над своими средствами в кошельке.",
+          "Быстрый обмен токенов экосистемы и популярных криптовалют."
+        ],
+        links: [{ label: "Подробнее в канале", url: "https://t.me/magnet_k/904" }]
+      },
+      {
+        category: "Экосистема Magnet",
+        title: "Фарминг и стейкинг",
         short: "Блокировка токенов Magnet или NFT для регулярных наград и участие в пулах фарминга.",
         whatIs: "В стейкинге вы блокируете токены Magnet или NFT и регулярно получаете награды в крипте; в фарминге - «замораживаете» токены в пулах ликвидности и получаете токены других криптопроектов (новых игр или стартапов).",
-        howItWorks: ["Стейкинг: удерживаете MGT или NFT на платформе -> получаете регулярные начисления.", "Фарминг: предоставляете ликвидность -> автоматически зарабатываете токены партнерских криптопроектов."],
-        links: [{ label: "Подробнее в канале", url: "https://t.me/magnet_k/524" }] },
-      { category: "Экосистема Magnet", title: "Инструменты автоматизации, работы с трафиком на базе ИИ",
+        howItWorks: [
+          "Стейкинг: удерживаете MGT или NFT на платформе -> получаете регулярные начисления.",
+          "Фарминг: предоставляете ликвидность -> автоматически зарабатываете токены партнерских криптопроектов."
+        ],
+        links: [{ label: "Подробнее в канале", url: "https://t.me/magnet_k/524" }]
+      },
+      {
+        category: "Экосистема Magnet",
+        title: "Инструменты автоматизации, работы с трафиком на базе ИИ",
         short: "Софт на базе ИИ для продвижения и трафика: Telegram soft, WhatsApp soft и Twitter soft.",
         whatIs: "Набор программных инструментов для автоматизации привлечения трафика, коммуникаций и масштабирования партнерских сетей в ключевых соцсетях и мессенджерах.",
-        howItWorks: ["Помогает автоматизировать рутинные действия по поиску и прогреву аудитории в Telegram, WhatsApp и Twitter (X)."],
-        links: [{ label: "Подробнее в канале", url: "https://t.me/magnet_k/531" }] },
-      { category: "Экосистема Magnet", title: "Magnet Vip account",
+        howItWorks: [
+          "Помогает автоматизировать рутинные действия по поиску и прогреву аудитории в Telegram, WhatsApp и Twitter (X)."
+        ],
+        links: [{ label: "Подробнее в канале", url: "https://t.me/magnet_k/531" }]
+      },
+      {
+        category: "Экосистема Magnet",
+        title: "Magnet Vip account",
         short: "Расширенный VIP-формат участия с дополнительными возможностями в экосистеме.",
         whatIs: "Дополнительный обзор возможностей и преимуществ VIP-аккаунта в экосистеме Magnet.",
-        howItWorks: ["Открывает усиленные условия работы с инструментами платформы."],
-        links: [{ label: "Подробнее в канале", url: "https://t.me/magnet_k/826" }] },
-      { category: "Экосистема Magnet", title: "Smart Link ссылка",
+        howItWorks: [
+          "Открывает усиленные условия работы с инструментами платформы."
+        ],
+        links: [{ label: "Подробнее в канале", url: "https://t.me/magnet_k/826" }]
+      },
+      {
+        category: "Экосистема Magnet",
+        title: "Smart Link ссылка",
         short: "Умная реферальная ссылка для удобного приглашения партнеров и отслеживания переходов.",
         whatIs: "Smart Link - интеллектуальная ссылка, которая корректно направляет пользователя на нужную страницу или бот и закрепляет его за вами в партнерской системе.",
-        howItWorks: ["Упрощает онбординг новичков и повышает конверсию из просмотра в регистрацию."],
-        links: [{ label: "Подробнее в канале", url: "https://t.me/magnet_k/830" }] },
-      { category: "Экосистема Magnet", title: "AI-invest assistant",
+        howItWorks: [
+          "Упрощает онбординг новичков и повышает конверсию из просмотра в регистрацию."
+        ],
+        links: [{ label: "Подробнее в канале", url: "https://t.me/magnet_k/830" }]
+      },
+      {
+        category: "Экосистема Magnet",
+        title: "AI-invest assistant",
         short: "Инвестиционный помощник на базе искусственного интеллекта.",
         whatIs: "ИИ-ассистент, помогающий анализировать рыночную ситуацию, подбирать подходящие стратегии и ориентироваться в инструментах платформы.",
-        howItWorks: ["Анализирует данные и подсказывает рациональные сценарии действий под ваши задачи."],
-        links: [{ label: "Подробнее в канале", url: "https://t.me/magnet_k/810" }] },
-      { category: "Экосистема Magnet", title: "LandNFT и вышки",
+        howItWorks: [
+          "Анализирует данные и подсказывает рациональные сценарии действий под ваши задачи."
+        ],
+        links: [{ label: "Подробнее в канале", url: "https://t.me/magnet_k/810" }]
+      },
+      {
+        category: "Экосистема Magnet",
+        title: "LandNFT и вышки",
         short: "Земельные NFT-активы и инфраструктурные вышки в экосистеме Magnet.",
         whatIs: "LandNFT и вышки - это особый класс цифровых активов экосистемы, связанный с владением виртуальной инфраструктурой и получением вознаграждений.",
-        howItWorks: ["Владельцы земельных NFT и вышек участвуют в распределении профильных наград экосистемы."],
-        links: [{ label: "Подробнее в канале", url: "https://t.me/magnet_k/905" }] },
-      { category: "Экосистема Magnet", title: "Index Magnet",
+        howItWorks: [
+          "Владельцы земельных NFT и вышек участвуют в распределении профильных наград экосистемы."
+        ],
+        links: [{ label: "Подробнее в канале", url: "https://t.me/magnet_k/905" }]
+      },
+      {
+        category: "Экосистема Magnet",
+        title: "Index Magnet",
         short: "Индексный криптоинструмент экосистемы Magnet.",
         whatIs: "Index Magnet - индексный продукт, объединяющий несколько перспективных криптоактивов в одном инструменте, чтобы снизить риски одного токена.",
-        howItWorks: ["Позволяет инвестировать сразу в сбалансированный портфель вместо покупки каждой монеты вручную."],
-        links: [{ label: "Подробнее в канале", url: "https://t.me/magnet_k/907" }] },
-      { category: "Экосистема Magnet", title: "Дивиденды от мирового оборота Magnet",
+        howItWorks: [
+          "Позволяет инвестировать сразу в сбалансированный портфель вместо покупки каждой монеты вручную."
+        ],
+        links: [{ label: "Подробнее в канале", url: "https://t.me/magnet_k/907" }]
+      },
+      {
+        category: "Экосистема Magnet",
+        title: "Дивиденды от мирового оборота Magnet",
         short: "Процент от всех транзакций в экосистеме (арбитраж, ставки и др.) распределяется автоматически.",
         whatIs: "Механизм пассивного распределения части прибыли от работы всех продуктов платформы (арбитража, ставок, комиссий и других сервисов).",
-        howItWorks: ["Процент от транзакций всей экосистемы формирует общий пул.", "Средства из пула автоматически распределяются между участниками и командой."], links: [] },
-      { category: "Экосистема Magnet", title: "NFT Marketplace",
+        howItWorks: [
+          "Процент от транзакций всей экосистемы формирует общий пул.",
+          "Средства из пула автоматически распределяются между участниками и командой."
+        ],
+        links: []
+      },
+      {
+        category: "Экосистема Magnet",
+        title: "NFT Marketplace",
         short: "Площадка для покупки, продажи и обмена NFT-активов экосистемы.",
         whatIs: "Специализированный маркетплейс экосистемы, где участники могут свободно выставлять на продажу или приобретать нужные NFT-активы.",
-        howItWorks: ["Позволяет монетизировать прокачанные NFT или купить готовый NFT нужного уровня у других участников."], links: [] },
-      { category: "Экосистема Magnet", title: "Prediction Magnet - ставки на события",
+        howItWorks: [
+          "Позволяет монетизировать прокачанные NFT или купить готовый NFT нужного уровня у других участников."
+        ],
+        links: []
+      },
+      {
+        category: "Экосистема Magnet",
+        title: "Prediction Magnet - ставки на события",
         short: "Платформа прогнозов и ставок на реальные и рыночные события (2 разбора в канале).",
         whatIs: "Prediction Magnet - платформа прогнозов, где участники делают ставки на исход конкретных событий и получают вознаграждение при точном прогнозе.",
-        howItWorks: ["Выбираете интересующее событие и вариант исхода.", "Распределение выигрышей работает прозрачно на базе смарт-контрактов."],
-        links: [{ label: "Подробнее в канале · пост 1", url: "https://t.me/magnet_k/931?single" }, { label: "Подробнее в канале · пост 2", url: "https://t.me/magnet_k/934" }] },
-      { category: "Обучение", title: "Криптословарик",
+        howItWorks: [
+          "Выбираете интересующее событие и вариант исхода.",
+          "Распределение выигрышей работает прозрачно на базе смарт-контрактов."
+        ],
+        links: [
+          { label: "Подробнее в канале · пост 1", url: "https://t.me/magnet_k/931?single" },
+          { label: "Подробнее в канале · пост 2", url: "https://t.me/magnet_k/934" }
+        ]
+      },
+      {
+        category: "Обучение",
+        title: "Криптословарик",
         short: "Базовый словарь криптовалютных терминов для уверенного старта новичков.",
         whatIs: "Подборка ключевых понятий мира блокчейна, кошельков, токенов и DeFi, объясненных простым человеческим языком.",
-        howItWorks: ["Помогает новичкам быстро освоить терминологию и не путаться в инструкциях."],
-        links: [{ label: "Подробнее в канале", url: "https://t.me/magnet_k/393" }] }
+        howItWorks: [
+          "Помогает новичкам быстро освоить терминологию и не путаться в инструкциях."
+        ],
+        links: [{ label: "Подробнее в канале", url: "https://t.me/magnet_k/393" }]
+      }
     ];
 
-    /* ================= TELEGRAM ================= */
+    Object.assign(DICT.ru, {
+      navMaterials: "Материалы",
+      navStart: "Старт",
+      navProfile: "Профиль",
+      materialsTitle: "Материалы",
+      searchPhAll: "Поиск по инструкциям, базе знаний и контактам...",
+      segInstr: "Инструкции",
+      segKb: "База знаний",
+      segContacts: "Контакты",
+      noResults: "Ничего не найдено.",
+      startTitle: "С чего начать",
+      quickStartSub: "3 шага",
+      memberTitle: "Я уже участник",
+      profileTitle: "Профиль",
+      profileProgressTitle: "Мой прогресс",
+      profileSettings: "Настройки",
+      profileLang: "Язык",
+      profileTheme: "Тема",
+      profileQuick: "Быстрый доступ",
+      resetProgress: "Сбросить прогресс"
+    });
+
+    Object.assign(DICT.en, {
+      navMaterials: "Materials",
+      navStart: "Start",
+      navProfile: "Profile",
+      materialsTitle: "Materials",
+      searchPhAll: "Search guides, knowledge base and contacts...",
+      segInstr: "Guides",
+      segKb: "Knowledge",
+      segContacts: "Contacts",
+      noResults: "Nothing found.",
+      startTitle: "Where to start",
+      quickStartSub: "3 steps",
+      memberTitle: "I'm already a member",
+      profileTitle: "Profile",
+      profileProgressTitle: "My progress",
+      profileSettings: "Settings",
+      profileLang: "Language",
+      profileTheme: "Theme",
+      profileQuick: "Quick access",
+      resetProgress: "Reset progress"
+    });
+
     const tg = window.Telegram && window.Telegram.WebApp;
+
     if (tg) {
       try { tg.ready(); } catch (e) {}
       try { tg.expand(); } catch (e) {}
-      try { if (typeof tg.disableVerticalSwipes === "function") tg.disableVerticalSwipes(); } catch (e) {}
-    }
-
-    function haptic(style = "light") {
-      try { if (tg && tg.HapticFeedback) tg.HapticFeedback.impactOccurred(style); } catch (e) {}
-    }
-    function tgNotify(type = "success") {
-      try { if (tg && tg.HapticFeedback) tg.HapticFeedback.notificationOccurred(type); } catch (e) {}
-    }
-    function openExternal(url) {
-      if (!url) return;
-      haptic("medium");
       try {
-        if (tg && url.startsWith("https://t.me/")) tg.openTelegramLink(url);
-        else if (tg) tg.openLink(url);
-        else window.open(url, "_blank", "noopener");
-      } catch (e) { window.open(url, "_blank", "noopener"); }
+        if (typeof tg.disableVerticalSwipes === "function") tg.disableVerticalSwipes();
+      } catch (e) {}
     }
 
-    /* Делегирование внешних ссылок — только по data-external */
-    document.addEventListener("click", (e) => {
-      const a = e.target.closest ? e.target.closest("a[data-external]") : null;
-      if (!a) return;
-      e.preventDefault();
-      openExternal(a.getAttribute("href"));
-    });
-
-    /* ================= ЗАСТАВКА ================= */
     const splashOverlay = document.getElementById("splashOverlay");
     let splashHidden = false;
+
     function hideSplash() {
       if (splashHidden) return;
       splashHidden = true;
       splashOverlay.classList.add("hidden");
     }
-    splashOverlay.addEventListener("click", hideSplash);
-    document.addEventListener("keydown", (e) => { if (e.key === "Escape") hideSplash(); });
-    const REDUCED_MOTION = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    /* Сцена: дуга 1.0s + планета до 1.65s + искра до 1.5s + логотип 1.15–1.75s → 1.9s */
-    setTimeout(hideSplash, REDUCED_MOTION ? 0 : 2000);
 
-    /* ================= КОНСТАНТЫ ================= */
+    splashOverlay.addEventListener("click", hideSplash);
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape") hideSplash();
+    });
+
+    const REDUCED_MOTION = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    setTimeout(hideSplash, REDUCED_MOTION ? 300 : 2200);
+
+    function haptic(style = "light") {
+      try {
+        if (tg && tg.HapticFeedback && typeof tg.HapticFeedback.impactOccurred === "function") {
+          tg.HapticFeedback.impactOccurred(style);
+        }
+      } catch (e) {}
+    }
+
+    function tgNotify(type = "success") {
+      try {
+        if (tg && tg.HapticFeedback && typeof tg.HapticFeedback.notificationOccurred === "function") {
+          tg.HapticFeedback.notificationOccurred(type);
+        }
+      } catch (e) {}
+    }
+
+    function openExternal(url) {
+      if (!url) return;
+      haptic("medium");
+      try {
+        if (tg && url.startsWith("https://t.me/")) {
+          tg.openTelegramLink(url);
+        } else if (tg) {
+          tg.openLink(url);
+        } else {
+          window.open(url, "_blank", "noopener");
+        }
+      } catch (e) {
+        window.open(url, "_blank", "noopener");
+      }
+    }
+
+    document.addEventListener("click", (e) => {
+      const a = e.target.closest ? e.target.closest("a[href^='http']") : null;
+      if (!a) return;
+      e.preventDefault();
+      openExternal(a.getAttribute("href"));
+    });
+
     const BOT_URL = "https://t.me/Magnet_Crypto_bot/start?startapp=66dc834497ac04a0545eceed";
     const SITE_URL = "https://magnet-finance.space/?refUid=DTDELKW";
     const WALLET_TOPIC = "Инструкции, как подключить кошелёк";
-    const ROLE_KEY = "magnet_role";
-    const START_KEY = "magnet_start_steps";
 
-    /* ================= DOM ================= */
-    const $ = (id) => document.getElementById(id);
-    const searchInput = $("searchInput");
-    const chipRow = $("chipRow");
-    const heroBox = $("heroBox");
-    const homeOnlyIntro = $("homeOnlyIntro");
-    const searchResults = $("searchResults");
-    const panelInstr = $("panelInstr");
-    const panelKb = $("panelKb");
-    const panelContacts = $("panelContacts");
-    const guideList = $("guideList");
-    const kbList = $("kbList");
-    const startCount = $("startProgressCount");
-    const startFill = $("startProgressFill");
-    const profileCount = $("profileProgressCount");
-    const profileFill = $("profileProgressFill");
-    const routeList = $("routeList");
-    const backBtn = $("backBtn");
-    const langBtn = $("langBtn");
-    const langBtnProfile = $("langBtnProfile");
-    const profileRoleLabel = $("profileRoleLabel");
+    const searchInput = document.getElementById("searchInput");
+    const chipRow = document.getElementById("chipRow");
+    const heroBox = document.getElementById("heroBox");
+    const homeOnlyIntro = document.getElementById("homeOnlyIntro");
+    const searchResults = document.getElementById("searchResults");
+    const panelInstr = document.getElementById("panelInstr");
+    const panelKb = document.getElementById("panelKb");
+    const panelContacts = document.getElementById("panelContacts");
+    const guideList = document.getElementById("guideList");
+    const kbList = document.getElementById("kbList");
+    const startCount = document.getElementById("startProgressCount");
+    const startFill = document.getElementById("startProgressFill");
+    const profileCount = document.getElementById("profileProgressCount");
+    const profileFill = document.getElementById("profileProgressFill");
+    const routeList = document.getElementById("routeList");
+    const backBtn = document.getElementById("backBtn");
+    const langBtn = document.getElementById("langBtn");
+    const langBtnProfile = document.getElementById("langBtnProfile");
 
     const screens = {
-      role: $("screenRole"),
-      home: $("screenHome"),
-      detailCrypto: $("screenDetailCrypto"),
-      detailPartner: $("screenDetailPartner"),
-      materials: $("screenMaterials"),
-      kbDetail: $("screenKbDetail"),
-      start: $("screenStart"),
-      profile: $("screenProfile")
-    };
-    const navButtons = {
-      home: $("navHome"), materials: $("navMaterials"),
-      start: $("navStart"), profile: $("navProfile")
+      home: document.getElementById("screenHome"),
+      detailCrypto: document.getElementById("screenDetailCrypto"),
+      detailPartner: document.getElementById("screenDetailPartner"),
+      materials: document.getElementById("screenMaterials"),
+      kbDetail: document.getElementById("screenKbDetail"),
+      start: document.getElementById("screenStart"),
+      profile: document.getElementById("screenProfile")
     };
 
-    /* ================= СОСТОЯНИЕ ================= */
+    const navButtons = {
+      home: document.getElementById("navHome"),
+      materials: document.getElementById("navMaterials"),
+      start: document.getElementById("navStart"),
+      profile: document.getElementById("navProfile")
+    };
+
     function detectInitialLang() {
-      try { const s = localStorage.getItem("magnet_tma_lang"); if (s && DICT[s]) return s; } catch (e) {}
+      try {
+        const saved = localStorage.getItem("magnet_tma_lang");
+        if (saved && DICT[saved]) return saved;
+      } catch (e) {}
       const tgLang = (tg && tg.initDataUnsafe && tg.initDataUnsafe.user && tg.initDataUnsafe.user.language_code) || navigator.language || "ru";
       return String(tgLang).toLowerCase().startsWith("en") ? "en" : "ru";
     }
+
     let currentLang = detectInitialLang();
     let activeScreen = "home";
-    let history = [];
+    let returnScreen = "home";
     let currentPanel = "instr";
     let selectedTopic = null;
-    let currentRole = getRole();
-
-    function getRole() {
-      try { return localStorage.getItem(ROLE_KEY); } catch (e) { return null; }
-    }
-    function setRole(role) {
-      currentRole = role;
-      try { localStorage.setItem(ROLE_KEY, role); } catch (e) {}
-      applyRole();
-    }
-    function applyRole() {
-      if (profileRoleLabel) {
-        profileRoleLabel.textContent = currentRole === "member"
-          ? DICT[currentLang].roleLabelMember
-          : DICT[currentLang].roleLabelNewbie;
-      }
-    }
 
     const GUIDES = [
       { titleKey: "guideRegCrypto", bodyKey: "cmShortInstr", action: "bot", labelKey: "openBot" },
@@ -1409,75 +2427,100 @@
       { titleKey: "guideWallet", bodyKey: null, action: "kb", labelKey: "more" },
       { titleKey: "guideBuyCrypto", bodyKey: null, action: null, labelKey: null }
     ];
+
     const CONTACTS = [
       { labelKey: "contactChannel", url: "https://t.me/magnet_k" },
       { labelKey: "contactCreatives", url: "https://t.me/+5UKBJioxLtc5Zjli" },
       { labelKey: "contactEducation", url: "https://t.me/magnet_obuchenie" },
       { labelKey: "contactSite", url: SITE_URL }
     ];
+
     const ROUTE = [
       { n: 1, titleKey: "openBot", subKey: "beamCrypto", go: "bot" },
       { n: 2, titleKey: "becomePartner", subKey: "beamPartner", go: "site" },
       { n: 3, titleKey: "navMaterials", subKey: "instrPageTitle", go: "materials" }
     ];
 
+    const START_KEY = "magnet_start_steps";
+
     function getSteps() {
-      try { const raw = JSON.parse(localStorage.getItem(START_KEY) || "[]"); return Array.isArray(raw) ? raw.filter(n => n >= 1 && n <= 3) : []; }
-      catch (e) { return []; }
+      try {
+        const raw = JSON.parse(localStorage.getItem(START_KEY) || "[]");
+        return Array.isArray(raw) ? raw.filter(n => n >= 1 && n <= 3) : [];
+      } catch (e) {
+        return [];
+      }
     }
-    function setSteps(steps) { try { localStorage.setItem(START_KEY, JSON.stringify(steps)); } catch (e) {} }
+
+    function setSteps(steps) {
+      try {
+        localStorage.setItem(START_KEY, JSON.stringify(steps));
+      } catch (e) {}
+    }
 
     function renderProgress() {
       const steps = getSteps();
       const done = steps.length;
-      const ratio = done / ROUTE.length;
-      if (startFill) startFill.style.transform = `scaleX(${ratio})`;
-      if (profileFill) profileFill.style.transform = `scaleX(${ratio})`;
+      const pct = Math.round((done / ROUTE.length) * 100);
+      if (startFill) startFill.style.width = pct + "%";
+      if (profileFill) profileFill.style.width = pct + "%";
       if (startCount) startCount.textContent = done + " / " + ROUTE.length;
       if (profileCount) profileCount.textContent = done + " / " + ROUTE.length;
       routeList.querySelectorAll(".route-item").forEach(item => {
         item.classList.toggle("done", steps.includes(Number(item.dataset.step)));
       });
     }
+
     function markStep(n) {
       const steps = getSteps();
-      if (!steps.includes(n)) { steps.push(n); setSteps(steps); tgNotify("success"); }
+      if (!steps.includes(n)) {
+        steps.push(n);
+        setSteps(steps);
+        tgNotify("success");
+      }
       renderProgress();
-    }
-
-    function el(tag, opts = {}, children = []) {
-      const node = document.createElement(tag);
-      if (opts.className) node.className = opts.className;
-      if (opts.text != null) node.textContent = opts.text;
-      if (opts.html != null) node.innerHTML = opts.html; /* только для доверенных строк из DICT */
-      if (opts.attrs) Object.entries(opts.attrs).forEach(([k, v]) => node.setAttribute(k, v));
-      if (opts.on) Object.entries(opts.on).forEach(([k, v]) => node.addEventListener(k, v));
-      children.forEach(c => node.appendChild(c));
-      return node;
     }
 
     function renderRoute() {
       routeList.innerHTML = "";
       ROUTE.forEach(step => {
-        const li = el("li", { className: "route-item", attrs: { "data-step": String(step.n) } });
-        const check = el("button", {
-          className: "route-check", text: "✓",
-          attrs: { type: "button", "aria-label": DICT[currentLang][step.titleKey] },
-          on: { click: () => { haptic("light"); markStep(step.n); } }
+        const li = document.createElement("li");
+        li.className = "route-item";
+        li.dataset.step = String(step.n);
+
+        const check = document.createElement("button");
+        check.type = "button";
+        check.className = "route-check";
+        check.textContent = "✓";
+        check.setAttribute("aria-label", DICT[currentLang][step.titleKey]);
+        check.addEventListener("click", () => {
+          haptic("light");
+          markStep(step.n);
         });
-        const body = el("button", {
-          className: "route-body", attrs: { type: "button" },
-          on: { click: () => {
-            haptic("medium");
-            markStep(step.n);
-            if (step.go === "materials") openMaterials("instr");
-            else openExternal(step.go === "bot" ? BOT_URL : SITE_URL);
-          } }
-        }, [
-          el("div", { className: "route-title", text: DICT[currentLang][step.titleKey] }),
-          el("div", { className: "route-sub", text: DICT[currentLang][step.subKey] })
-        ]);
-        li.appendChild(check); li.appendChild(body);
+
+        const body = document.createElement("button");
+        body.type = "button";
+        body.className = "route-body";
+        const title = document.createElement("div");
+        title.className = "route-title";
+        title.textContent = DICT[currentLang][step.titleKey];
+        const sub = document.createElement("div");
+        sub.className = "route-sub";
+        sub.textContent = DICT[currentLang][step.subKey];
+        body.appendChild(title);
+        body.appendChild(sub);
+        body.addEventListener("click", () => {
+          haptic("medium");
+          markStep(step.n);
+          if (step.go === "materials") {
+            openMaterials("instr");
+          } else {
+            openExternal(step.go === "bot" ? BOT_URL : SITE_URL);
+          }
+        });
+
+        li.appendChild(check);
+        li.appendChild(body);
         routeList.appendChild(li);
       });
       renderProgress();
@@ -1486,28 +2529,48 @@
     function renderGuides() {
       guideList.innerHTML = "";
       GUIDES.forEach(guide => {
-        const card = el("div", { className: "guide-card" });
-        const top = el("div", { className: "guide-card-top" });
-        top.appendChild(el("div", { className: "guide-card-title", text: DICT[currentLang][guide.titleKey] }));
+        const card = document.createElement("div");
+        card.className = "guide-card";
+
+        const top = document.createElement("div");
+        top.className = "guide-card-top";
+        const title = document.createElement("div");
+        title.className = "guide-card-title";
+        title.textContent = DICT[currentLang][guide.titleKey];
+        top.appendChild(title);
+
         if (!guide.action) {
-          top.appendChild(el("span", { className: "guide-queue-badge", text: DICT[currentLang].soonBadge }));
+          const badge = document.createElement("span");
+          badge.className = "guide-queue-badge";
+          badge.textContent = DICT[currentLang].soonBadge;
+          top.appendChild(badge);
         }
         card.appendChild(top);
+
         if (guide.bodyKey) {
-          card.appendChild(el("div", { className: "guide-card-sub", text: DICT[currentLang][guide.bodyKey] }));
+          const sub = document.createElement("div");
+          sub.className = "guide-card-sub";
+          sub.textContent = DICT[currentLang][guide.bodyKey];
+          card.appendChild(sub);
         }
+
         if (guide.action) {
-          const action = el("button", {
-            className: "guide-action", text: DICT[currentLang][guide.labelKey], attrs: { type: "button" },
-            on: { click: () => {
-              haptic("medium");
-              if (guide.action === "bot") openExternal(BOT_URL);
-              else if (guide.action === "site") openExternal(SITE_URL);
-              else if (guide.action === "kb") { selectedTopic = WALLET_TOPIC; openMaterials("kb"); }
-            } }
+          const action = document.createElement("button");
+          action.type = "button";
+          action.className = "guide-action";
+          action.textContent = DICT[currentLang][guide.labelKey];
+          action.addEventListener("click", () => {
+            haptic("medium");
+            if (guide.action === "bot") openExternal(BOT_URL);
+            else if (guide.action === "site") openExternal(SITE_URL);
+            else if (guide.action === "kb") {
+              selectedTopic = WALLET_TOPIC;
+              openMaterials("kb");
+            }
           });
           card.appendChild(action);
         }
+
         guideList.appendChild(card);
       });
     }
@@ -1516,11 +2579,14 @@
       const isLight = document.documentElement.getAttribute("data-theme") === "light";
       const icon = isLight ? "🌙" : "☀️";
       const text = isLight ? DICT[currentLang].themeDark : DICT[currentLang].themeLight;
-      $("themeIcon").textContent = icon; $("themeText").textContent = text;
-      const pI = $("themeIconProfile"), pT = $("themeTextProfile");
-      if (pI) pI.textContent = icon;
-      if (pT) pT.textContent = text;
+      document.getElementById("themeIcon").textContent = icon;
+      document.getElementById("themeText").textContent = text;
+      const pIcon = document.getElementById("themeIconProfile");
+      const pText = document.getElementById("themeTextProfile");
+      if (pIcon) pIcon.textContent = icon;
+      if (pText) pText.textContent = text;
     }
+
     function syncTelegramChrome(theme) {
       try {
         if (!tg) return;
@@ -1537,22 +2603,24 @@
       langBtn.textContent = langLabel;
       if (langBtnProfile) langBtnProfile.textContent = langLabel;
 
-      document.querySelectorAll("[data-i18n]").forEach(elx => {
-        const v = DICT[currentLang][elx.getAttribute("data-i18n")];
-        if (v) elx.textContent = v;
+      document.querySelectorAll("[data-i18n]").forEach(el => {
+        const key = el.getAttribute("data-i18n");
+        const value = DICT[currentLang][key];
+        if (value) el.textContent = value;
       });
-      document.querySelectorAll("[data-i18n-html]").forEach(elx => {
-        const v = DICT[currentLang][elx.getAttribute("data-i18n-html")];
-        if (v) elx.innerHTML = v;
+      document.querySelectorAll("[data-i18n-html]").forEach(el => {
+        const key = el.getAttribute("data-i18n-html");
+        const value = DICT[currentLang][key];
+        if (value) el.innerHTML = value;
       });
-      document.querySelectorAll("[data-i18n-ph]").forEach(elx => {
-        const v = DICT[currentLang][elx.getAttribute("data-i18n-ph")];
-        if (v) elx.placeholder = v;
+      document.querySelectorAll("[data-i18n-ph]").forEach(el => {
+        const key = el.getAttribute("data-i18n-ph");
+        const value = DICT[currentLang][key];
+        if (value) el.placeholder = value;
       });
 
       searchInput.placeholder = DICT[currentLang].searchPhAll;
       updateThemeButtonLabel();
-      applyRole();
       renderGuides();
       renderRoute();
       refreshMaterials();
@@ -1566,132 +2634,138 @@
       try { localStorage.setItem("magnet_tma_theme", t); } catch (e) {}
     }
 
-    /* История навигации: push/pop вместо одного returnScreen */
-    function pushHistory(name) {
-      if (history[history.length - 1] !== name) history.push(name);
-    }
-    function popHistory() {
-      history.pop();
-      return history[history.length - 1] || "home";
-    }
-
-    function showScreen(name, { push = true } = {}) {
+    function showScreen(name) {
       Object.values(screens).forEach(s => s.classList.remove("active"));
       if (screens[name]) screens[name].classList.add("active");
 
       const isHome = name === "home";
       homeOnlyIntro.classList.toggle("visible", isHome);
-      heroBox.style.display = (isHome || name === "role") ? "" : "none";
+      heroBox.style.display = isHome ? "" : "none";
 
-      const isSub = name === "detailCrypto" || name === "detailPartner" || name === "kbDetail";
-      backBtn.classList.toggle("visible", isSub);
+      const isSubScreen = name === "detailCrypto" || name === "detailPartner" || name === "kbDetail";
+      backBtn.classList.toggle("visible", isSubScreen);
       try {
         if (tg && tg.BackButton) {
-          if (isSub) tg.BackButton.show(); else tg.BackButton.hide();
+          if (isSubScreen) tg.BackButton.show();
+          else tg.BackButton.hide();
         }
       } catch (e) {}
 
-      Object.keys(navButtons).forEach(k => navButtons[k].classList.remove("active"));
-      if (name === "home" || name === "role" || name === "detailCrypto" || name === "detailPartner") navButtons.home.classList.add("active");
+      Object.keys(navButtons).forEach(key => {
+        navButtons[key].classList.remove("active");
+      });
+      if (name === "home" || name === "detailCrypto" || name === "detailPartner") navButtons.home.classList.add("active");
       else if (name === "materials" || name === "kbDetail") navButtons.materials.classList.add("active");
       else if (name === "start") navButtons.start.classList.add("active");
       else if (name === "profile") navButtons.profile.classList.add("active");
 
-      if (push) pushHistory(name);
       activeScreen = name;
       window.scrollTo({ top: 0, behavior: "instant" });
     }
 
     function handleBack() {
       haptic("light");
-      const prev = popHistory();
-      showScreen(prev, { push: false });
+      if (activeScreen === "kbDetail") {
+        showScreen("materials");
+      } else {
+        showScreen(returnScreen || "home");
+      }
     }
+
     backBtn.addEventListener("click", handleBack);
     try {
-      if (tg && tg.BackButton && typeof tg.BackButton.onClick === "function") tg.BackButton.onClick(handleBack);
+      if (tg && tg.BackButton && typeof tg.BackButton.onClick === "function") {
+        tg.BackButton.onClick(handleBack);
+      }
     } catch (e) {}
 
-    /* ================= МАТЕРИАЛЫ ================= */
     function setPanel(name) {
       currentPanel = name;
-      document.querySelectorAll(".seg-btn").forEach(btn => btn.classList.toggle("active", btn.dataset.panel === name));
+      document.querySelectorAll(".seg-btn").forEach(btn => {
+        btn.classList.toggle("active", btn.dataset.panel === name);
+      });
     }
+
     function refreshMaterials() {
       const q = searchInput.value.trim();
       if (q) {
         searchResults.hidden = false;
-        panelInstr.hidden = true; panelKb.hidden = true; panelContacts.hidden = true; chipRow.hidden = true;
-        renderSearch(q); return;
+        panelInstr.hidden = true;
+        panelKb.hidden = true;
+        panelContacts.hidden = true;
+        chipRow.hidden = true;
+        renderSearch(q);
+        return;
       }
+
       searchResults.hidden = true;
       panelInstr.hidden = currentPanel !== "instr";
       panelKb.hidden = currentPanel !== "kb";
       panelContacts.hidden = currentPanel !== "contacts";
       chipRow.hidden = currentPanel !== "kb";
-      if (currentPanel === "kb") { renderChips(); renderKb(); }
+
+      if (currentPanel === "kb") {
+        renderChips();
+        renderKb();
+      }
     }
+
     function openMaterials(panel) {
-      setPanel(panel); searchInput.value = ""; refreshMaterials(); showScreen("materials");
+      setPanel(panel);
+      searchInput.value = "";
+      refreshMaterials();
+      showScreen("materials");
     }
+
     function renderChips() {
       chipRow.innerHTML = "";
-      const make = (label, value) => {
-        const chip = el("button", {
-          className: "chip" + (selectedTopic === value ? " active" : ""),
-          text: label, attrs: { type: "button" },
-          on: { click: () => { haptic("light"); selectedTopic = value; renderChips(); renderKb(); } }
+      const makeChip = (label, value) => {
+        const chip = document.createElement("button");
+        chip.type = "button";
+        chip.className = "chip" + (selectedTopic === value ? " active" : "");
+        chip.textContent = label;
+        chip.addEventListener("click", () => {
+          haptic("light");
+          selectedTopic = value;
+          renderChips();
+          renderKb();
         });
         chipRow.appendChild(chip);
       };
-      make(DICT[currentLang].allTopics, null);
-      TOPIC_ORDER.forEach(t => make(t, t));
+      makeChip(DICT[currentLang].allTopics, null);
+      TOPIC_ORDER.forEach(topic => makeChip(topic, topic));
     }
 
-    /* Рендер детали KB — без innerHTML для данных, все строки из DICT */
     function openKbItemDetail(item) {
       haptic("light");
-      const root = document.createDocumentFragment();
-      const card = el("div", { className: "detail-screen-card" });
-      card.appendChild(el("div", { className: "detail-kicker", text: item.category }));
-      card.appendChild(el("h2", { className: "detail-title", text: item.title }));
+      const stepsHtml = (item.howItWorks || []).map(s => `<li>${s}</li>`).join("");
+      const linksHtml = (item.links && item.links.length > 0)
+        ? item.links.map(l => `<a class="channel-link-btn" href="${l.url}">${l.label} -></a>`).join("")
+        : `<div class="channel-link-btn disabled">Подробный пост в канале готовится</div>`;
 
-      const block1 = el("div", { className: "detail-block" });
-      block1.appendChild(el("div", { className: "detail-block-label", text: DICT[currentLang].kbShortLabel }));
-      block1.appendChild(el("div", { className: "detail-block-text", text: item.short }));
-      card.appendChild(block1);
+      document.getElementById("kbDetailContainer").innerHTML = `
+        <div class="detail-screen-card">
+          <div class="detail-kicker">${item.category}</div>
+          <h2 class="detail-title">${item.title}</h2>
+          <div class="detail-block">
+            <div class="detail-block-label">Кратко</div>
+            <div class="detail-block-text">${item.short}</div>
+          </div>
+          <div class="detail-block">
+            <div class="detail-block-label">Что это простыми словами</div>
+            <div class="detail-block-text">${item.whatIs}</div>
+          </div>
+          ${stepsHtml ? `
+          <div class="detail-block">
+            <div class="detail-block-label">Как это работает и что даёт</div>
+            <ul class="detail-points">${stepsHtml}</ul>
+          </div>
+          ` : ""}
+          <div class="detail-links-col">${linksHtml}</div>
+        </div>
+      `;
 
-      const block2 = el("div", { className: "detail-block" });
-      block2.appendChild(el("div", { className: "detail-block-label", text: DICT[currentLang].kbWhatIsLabel }));
-      block2.appendChild(el("div", { className: "detail-block-text", text: item.whatIs }));
-      card.appendChild(block2);
-
-      if (item.howItWorks && item.howItWorks.length) {
-        const block3 = el("div", { className: "detail-block" });
-        block3.appendChild(el("div", { className: "detail-block-label", text: DICT[currentLang].kbHowLabel }));
-        const ul = el("ul", { className: "detail-points" });
-        item.howItWorks.forEach(s => ul.appendChild(el("li", { text: s })));
-        block3.appendChild(ul);
-        card.appendChild(block3);
-      }
-
-      const linksCol = el("div", { className: "detail-links-col" });
-      if (item.links && item.links.length) {
-        item.links.forEach(l => {
-          const a = el("a", {
-            className: "channel-link-btn", text: l.label + " ->",
-            attrs: { href: l.url, "data-external": "" }
-          });
-          linksCol.appendChild(a);
-        });
-      } else {
-        linksCol.appendChild(el("div", { className: "channel-link-btn disabled", text: DICT[currentLang].kbSoonPost }));
-      }
-      card.appendChild(linksCol);
-
-      root.appendChild(card);
-      $("kbDetailContainer").innerHTML = "";
-      $("kbDetailContainer").appendChild(root);
+      returnScreen = "materials";
       showScreen("kbDetail");
     }
 
@@ -1699,179 +2773,242 @@
       const q = searchInput.value.trim().toLowerCase();
       const filtered = ITEMS.filter(it => {
         const byTopic = !selectedTopic || it.category === selectedTopic;
-        const byQuery = !q || it.title.toLowerCase().includes(q) || it.short.toLowerCase().includes(q) ||
-          it.whatIs.toLowerCase().includes(q) || it.category.toLowerCase().includes(q);
+        const byQuery = !q ||
+          it.title.toLowerCase().includes(q) ||
+          it.short.toLowerCase().includes(q) ||
+          it.whatIs.toLowerCase().includes(q) ||
+          it.category.toLowerCase().includes(q);
         return byTopic && byQuery;
       });
+
       kbList.innerHTML = "";
       if (!filtered.length) {
-        kbList.appendChild(el("div", { className: "empty-box", text: DICT[currentLang].noResults }));
+        kbList.innerHTML = `<div class="empty-box">${DICT[currentLang].noResults}</div>`;
         return;
       }
+
       const topicsToRender = selectedTopic ? [selectedTopic] : TOPIC_ORDER;
       topicsToRender.forEach(topic => {
-        const group = filtered.filter(i => i.category === topic);
-        if (!group.length) return;
-        const header = el("div", { className: "topic-group-header" });
-        header.appendChild(el("span", { text: topic }));
-        header.appendChild(el("span", { className: "topic-group-count", text: String(group.length) }));
+        const groupItems = filtered.filter(i => i.category === topic);
+        if (!groupItems.length) return;
+
+        const header = document.createElement("div");
+        header.className = "topic-group-header";
+        header.innerHTML = `<span>${topic}</span><span class="topic-group-count">${groupItems.length}</span>`;
         kbList.appendChild(header);
 
-        const list = el("div", { className: "kb-cards-list" });
-        group.forEach(it => {
-          const card = el("div", { className: "kb-item-card" });
-          const top = el("div", { className: "kb-item-top" });
-          top.appendChild(el("div", { className: "kb-item-title", text: it.title }));
-          top.appendChild(el("button", {
-            className: "kb-open-btn", text: DICT[currentLang].more, attrs: { type: "button" },
-            on: { click: () => openKbItemDetail(it) }
-          }));
-          card.appendChild(top); list.appendChild(card);
+        const list = document.createElement("div");
+        list.className = "kb-cards-list";
+
+        groupItems.forEach(it => {
+          const card = document.createElement("div");
+          card.className = "kb-item-card";
+          card.innerHTML = `
+            <div class="kb-item-top">
+              <div class="kb-item-title">${it.title}</div>
+              <button class="kb-open-btn" type="button">${DICT[currentLang].more}</button>
+            </div>
+          `;
+          card.querySelector(".kb-open-btn").addEventListener("click", () => openKbItemDetail(it));
+          list.appendChild(card);
         });
+
         kbList.appendChild(list);
       });
     }
 
     function renderSearch(q) {
       const query = q.toLowerCase();
-      const m = (t) => String(t || "").toLowerCase().includes(query);
-      const guideMatches = GUIDES.filter(g => m(DICT[currentLang][g.titleKey]) || (g.bodyKey && m(DICT[currentLang][g.bodyKey])));
-      const contactMatches = CONTACTS.filter(c => m(DICT[currentLang][c.labelKey]));
-      const kbMatches = ITEMS.filter(it => m(it.title) || m(it.short) || m(it.whatIs) || m(it.category));
+      const matches = (text) => String(text || "").toLowerCase().includes(query);
+
+      const guideMatches = GUIDES.filter(g => matches(DICT[currentLang][g.titleKey]) || (g.bodyKey && matches(DICT[currentLang][g.bodyKey])));
+      const contactMatches = CONTACTS.filter(c => matches(DICT[currentLang][c.labelKey]));
+      const kbMatches = ITEMS.filter(it => matches(it.title) || matches(it.short) || matches(it.whatIs) || matches(it.category));
 
       searchResults.innerHTML = "";
       if (!guideMatches.length && !contactMatches.length && !kbMatches.length) {
-        searchResults.appendChild(el("div", { className: "empty-box", text: DICT[currentLang].noResults }));
+        searchResults.innerHTML = `<div class="empty-box">${DICT[currentLang].noResults}</div>`;
         return;
       }
 
-      function groupHeader(label, count) {
-        const h = el("div", { className: "topic-group-header" });
-        h.appendChild(el("span", { text: label }));
-        h.appendChild(el("span", { className: "topic-group-count", text: String(count) }));
-        return h;
+      if (guideMatches.length) {
+        const header = document.createElement("div");
+        header.className = "topic-group-header";
+        header.innerHTML = `<span>${DICT[currentLang].segInstr}</span><span class="topic-group-count">${guideMatches.length}</span>`;
+        searchResults.appendChild(header);
+
+        const list = document.createElement("div");
+        list.className = "kb-cards-list";
+        guideMatches.forEach(guide => {
+          const card = document.createElement("div");
+          card.className = "kb-item-card";
+          card.innerHTML = `
+            <div class="kb-item-top">
+              <div class="kb-item-title">${DICT[currentLang][guide.titleKey]}</div>
+              <button class="kb-open-btn" type="button">${DICT[currentLang].more}</button>
+            </div>
+          `;
+          card.querySelector(".kb-open-btn").addEventListener("click", () => {
+            haptic("medium");
+            if (guide.action === "bot") openExternal(BOT_URL);
+            else if (guide.action === "site") openExternal(SITE_URL);
+            else {
+              if (guide.action === "kb") selectedTopic = WALLET_TOPIC;
+              openMaterials("instr");
+            }
+          });
+          list.appendChild(card);
+        });
+        searchResults.appendChild(list);
       }
 
-      if (guideMatches.length) {
-        searchResults.appendChild(groupHeader(DICT[currentLang].segInstr, guideMatches.length));
-        const list = el("div", { className: "kb-cards-list" });
-        guideMatches.forEach(g => {
-          const card = el("div", { className: "kb-item-card" });
-          const top = el("div", { className: "kb-item-top" });
-          top.appendChild(el("div", { className: "kb-item-title", text: DICT[currentLang][g.titleKey] }));
-          top.appendChild(el("button", {
-            className: "kb-open-btn", text: DICT[currentLang].more, attrs: { type: "button" },
-            on: { click: () => {
-              haptic("medium");
-              if (g.action === "bot") openExternal(BOT_URL);
-              else if (g.action === "site") openExternal(SITE_URL);
-              else { if (g.action === "kb") selectedTopic = WALLET_TOPIC; openMaterials("instr"); }
-            } }
-          }));
-          card.appendChild(top); list.appendChild(card);
-        });
-        searchResults.appendChild(list);
-      }
       if (kbMatches.length) {
-        searchResults.appendChild(groupHeader(DICT[currentLang].segKb, kbMatches.length));
-        const list = el("div", { className: "kb-cards-list" });
+        const header = document.createElement("div");
+        header.className = "topic-group-header";
+        header.innerHTML = `<span>${DICT[currentLang].segKb}</span><span class="topic-group-count">${kbMatches.length}</span>`;
+        searchResults.appendChild(header);
+
+        const list = document.createElement("div");
+        list.className = "kb-cards-list";
         kbMatches.forEach(it => {
-          const card = el("div", { className: "kb-item-card" });
-          const top = el("div", { className: "kb-item-top" });
-          top.appendChild(el("div", { className: "kb-item-title", text: it.title }));
-          top.appendChild(el("button", {
-            className: "kb-open-btn", text: DICT[currentLang].more, attrs: { type: "button" },
-            on: { click: () => openKbItemDetail(it) }
-          }));
-          card.appendChild(top); list.appendChild(card);
+          const card = document.createElement("div");
+          card.className = "kb-item-card";
+          card.innerHTML = `
+            <div class="kb-item-top">
+              <div class="kb-item-title">${it.title}</div>
+              <button class="kb-open-btn" type="button">${DICT[currentLang].more}</button>
+            </div>
+          `;
+          card.querySelector(".kb-open-btn").addEventListener("click", () => openKbItemDetail(it));
+          list.appendChild(card);
         });
         searchResults.appendChild(list);
       }
+
       if (contactMatches.length) {
-        searchResults.appendChild(groupHeader(DICT[currentLang].segContacts, contactMatches.length));
-        const list = el("div", { className: "contact-links-list" });
-        contactMatches.forEach(c => {
-          const a = el("a", {
-            className: "contact-link-card",
-            attrs: { href: c.url, "data-external": "" }
-          }, [
-            el("span", { text: DICT[currentLang][c.labelKey] }),
-            el("span", { className: "sub", text: "->" })
-          ]);
-          list.appendChild(a);
+        const header = document.createElement("div");
+        header.className = "topic-group-header";
+        header.innerHTML = `<span>${DICT[currentLang].segContacts}</span><span class="topic-group-count">${contactMatches.length}</span>`;
+        searchResults.appendChild(header);
+
+        const list = document.createElement("div");
+        list.className = "contact-links-list";
+        contactMatches.forEach(contact => {
+          const link = document.createElement("a");
+          link.className = "contact-link-card";
+          link.href = contact.url;
+          link.innerHTML = `<span>${DICT[currentLang][contact.labelKey]}</span><span class="sub">-></span>`;
+          list.appendChild(link);
         });
         searchResults.appendChild(list);
       }
     }
 
-    /* ================= СОБЫТИЯ ================= */
-    $("openDetailCrypto").addEventListener("click", () => { haptic("light"); showScreen("detailCrypto"); });
-    $("openDetailPartner").addEventListener("click", () => { haptic("light"); showScreen("detailPartner"); });
-
-    document.querySelectorAll(".instr-from-detail").forEach(btn => btn.addEventListener("click", () => { haptic("light"); openMaterials("instr"); }));
-    document.querySelectorAll(".help-from-detail").forEach(btn => btn.addEventListener("click", () => { haptic("light"); openMaterials("contacts"); }));
-    document.querySelectorAll(".seg-btn").forEach(btn => btn.addEventListener("click", () => { haptic("light"); setPanel(btn.dataset.panel); refreshMaterials(); }));
-
-    navButtons.home.addEventListener("click", () => { haptic("light"); showScreen("home"); });
-    navButtons.materials.addEventListener("click", () => { haptic("light"); openMaterials(currentPanel); });
-    navButtons.start.addEventListener("click", () => { haptic("light"); showScreen("start"); });
-    navButtons.profile.addEventListener("click", () => { haptic("light"); showScreen("profile"); });
-
-    document.querySelectorAll("[data-go]").forEach(btn => btn.addEventListener("click", () => {
+    document.getElementById("openDetailCrypto").addEventListener("click", () => {
       haptic("light");
-      const t = btn.dataset.go;
-      if (t === "start") showScreen("start");
-      else if (t === "materials") openMaterials(currentPanel);
-    }));
-
-    $("goWalletGuideBtn").addEventListener("click", () => { haptic("light"); selectedTopic = WALLET_TOPIC; openMaterials("kb"); });
-    $("resetProgressBtn").addEventListener("click", () => { haptic("light"); setSteps([]); renderProgress(); });
-
-    /* Выбор роли */
-    document.querySelectorAll("[data-role]").forEach(btn => btn.addEventListener("click", () => {
-      haptic("medium");
-      const role = btn.dataset.role;
-      setRole(role);
-      if (role === "newbie") showScreen("start");
-      else openMaterials("kb");
-    }));
-    $("switchRoleBtn").addEventListener("click", () => {
-      haptic("light");
-      try { localStorage.removeItem(ROLE_KEY); } catch (e) {}
-      currentRole = null;
-      showScreen("role");
+      returnScreen = "home";
+      showScreen("detailCrypto");
     });
 
-    /* Тема / язык */
-    function bindTheme(btn) { if (btn) btn.addEventListener("click", () => { haptic("light"); applyTheme(document.documentElement.getAttribute("data-theme") === "dark" ? "light" : "dark"); }); }
-    bindTheme($("themeBtn")); bindTheme($("themeBtnProfile"));
+    document.getElementById("openDetailPartner").addEventListener("click", () => {
+      haptic("light");
+      returnScreen = "home";
+      showScreen("detailPartner");
+    });
 
-    function bindLang(btn) { if (btn) btn.addEventListener("click", () => { haptic("light"); applyLanguage(currentLang === "ru" ? "en" : "ru"); }); }
-    bindLang(langBtn); bindLang(langBtnProfile);
+    document.querySelectorAll(".instr-from-detail").forEach(btn => {
+      btn.addEventListener("click", () => {
+        haptic("light");
+        openMaterials("instr");
+      });
+    });
+
+    document.querySelectorAll(".help-from-detail").forEach(btn => {
+      btn.addEventListener("click", () => {
+        haptic("light");
+        openMaterials("contacts");
+      });
+    });
+
+    document.querySelectorAll(".seg-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        haptic("light");
+        setPanel(btn.dataset.panel);
+        refreshMaterials();
+      });
+    });
+
+    navButtons.home.addEventListener("click", () => {
+      haptic("light");
+      showScreen("home");
+    });
+
+    navButtons.materials.addEventListener("click", () => {
+      haptic("light");
+      openMaterials(currentPanel);
+    });
+
+    navButtons.start.addEventListener("click", () => {
+      haptic("light");
+      showScreen("start");
+    });
+
+    navButtons.profile.addEventListener("click", () => {
+      haptic("light");
+      showScreen("profile");
+    });
+
+    document.querySelectorAll("[data-go]").forEach(btn => {
+      btn.addEventListener("click", () => {
+        haptic("light");
+        const target = btn.dataset.go;
+        if (target === "start") showScreen("start");
+        else if (target === "materials") openMaterials(currentPanel);
+      });
+    });
+
+    document.getElementById("goWalletGuideBtn").addEventListener("click", () => {
+      haptic("light");
+      selectedTopic = WALLET_TOPIC;
+      openMaterials("kb");
+    });
+
+    document.getElementById("resetProgressBtn").addEventListener("click", () => {
+      haptic("light");
+      setSteps([]);
+      renderProgress();
+    });
+
+    document.getElementById("themeBtn").addEventListener("click", () => {
+      haptic("light");
+      applyTheme(document.documentElement.getAttribute("data-theme") === "dark" ? "light" : "dark");
+    });
+
+    document.getElementById("themeBtnProfile").addEventListener("click", () => {
+      haptic("light");
+      applyTheme(document.documentElement.getAttribute("data-theme") === "dark" ? "light" : "dark");
+    });
+
+    langBtn.addEventListener("click", () => {
+      haptic("light");
+      applyLanguage(currentLang === "ru" ? "en" : "ru");
+    });
+
+    langBtnProfile.addEventListener("click", () => {
+      haptic("light");
+      applyLanguage(currentLang === "ru" ? "en" : "ru");
+    });
 
     searchInput.addEventListener("input", refreshMaterials);
 
-    /* Клавиатура в Telegram не должна прыгать */
-    try {
-      if (tg && typeof tg.onEvent === "function") {
-        tg.onEvent("viewportChanged", () => { /* вьюпорт стабилен, за счёт 100dvh */ });
-      }
-    } catch (e) {}
+    const savedTheme = (() => {
+      try { return localStorage.getItem("magnet_tma_theme"); } catch (e) { return null; }
+    })();
 
-    /* ================= СТАРТ ================= */
-    const savedTheme = (() => { try { return localStorage.getItem("magnet_tma_theme"); } catch (e) { return null; } })();
     applyTheme(savedTheme === "light" ? "light" : "dark");
     applyLanguage(currentLang);
     renderProgress();
-
-    /* Если роль не выбрана — показываем выбор роли; иначе — главную */
-    if (!currentRole) {
-      history = ["role"];
-      showScreen("role", { push: false });
-    } else {
-      history = ["home"];
-      showScreen("home", { push: false });
-    }
+    showScreen("home");
   </script>
 </body>
 </html>
