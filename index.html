@@ -1,773 +1,1527 @@
 <!DOCTYPE html>
-<html lang="ru">
+<html lang="ru" data-theme="dark">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
-  <title>Magnet - Crypto Magnet и Партнёрство</title>
-  <!-- Официальный скрипт Telegram Mini Apps -->
+  <title>Magnet - Навигатор по экосистеме</title>
   <script src="https://telegram.org/js/telegram-web-app.js"></script>
-  <!-- Tailwind CSS для адаптивной сетки и утилитарных отступов -->
-  <script src="https://cdn.tailwindcss.com"></script>
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <style>
-    /* Токены дизайн-системы тёмного glassmorphism */
+    :root[data-theme="dark"] {
+      --bg-base: #0E1018;
+      --bg-grad:
+        radial-gradient(circle at 12% 8%, rgba(147, 51, 234, 0.28) 0%, transparent 42%),
+        radial-gradient(circle at 88% 18%, rgba(6, 182, 212, 0.22) 0%, transparent 45%),
+        radial-gradient(circle at 20% 75%, rgba(45, 212, 191, 0.14) 0%, transparent 48%),
+        radial-gradient(circle at 85% 88%, rgba(147, 51, 234, 0.22) 0%, transparent 45%);
+      --card-bg: rgba(14, 16, 24, 0.78);
+      --card-grad: linear-gradient(145deg, rgba(32, 25, 54, 0.9) 0%, rgba(23, 21, 41, 0.85) 55%, rgba(19, 18, 36, 0.9) 100%);
+      --surface-soft: rgba(255, 255, 255, 0.06);
+      --border-subtle: rgba(216, 180, 254, 0.2);
+      --border-card: rgba(216, 180, 254, 0.18);
+      --text-main: #FFFFFF;
+      --text-muted: rgba(255, 255, 255, 0.75);
+      --text-dim: rgba(255, 255, 255, 0.52);
+      --modal-bg: linear-gradient(160deg, #201936 0%, #171529 50%, #131224 100%);
+      --kb-bg: rgba(14, 16, 24, 0.65);
+      --shadow-card: 0 6px 24px rgba(0, 0, 0, 0.32), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+      --logo-filter: drop-shadow(0 0 14px rgba(34, 211, 238, 0.35)) drop-shadow(0 0 22px rgba(167, 139, 250, 0.35));
+    }
+
+    :root[data-theme="light"] {
+      --bg-base: #F4F5FB;
+      --bg-grad:
+        radial-gradient(circle at 12% 8%, rgba(147, 51, 234, 0.12) 0%, transparent 42%),
+        radial-gradient(circle at 88% 18%, rgba(34, 211, 238, 0.14) 0%, transparent 45%),
+        radial-gradient(circle at 20% 75%, rgba(45, 212, 191, 0.10) 0%, transparent 48%),
+        radial-gradient(circle at 85% 88%, rgba(167, 139, 250, 0.12) 0%, transparent 45%);
+      --card-bg: rgba(255, 255, 255, 0.86);
+      --card-grad: linear-gradient(145deg, rgba(255, 255, 255, 0.94) 0%, rgba(247, 245, 255, 0.88) 55%, rgba(240, 248, 255, 0.92) 100%);
+      --surface-soft: rgba(15, 23, 42, 0.05);
+      --border-subtle: rgba(124, 58, 237, 0.18);
+      --border-card: rgba(124, 58, 237, 0.15);
+      --text-main: #0F172A;
+      --text-muted: rgba(15, 23, 42, 0.76);
+      --text-dim: rgba(15, 23, 42, 0.54);
+      --modal-bg: linear-gradient(160deg, #FFFFFF 0%, #F7F5FF 55%, #EFF9FF 100%);
+      --kb-bg: rgba(244, 245, 251, 0.85);
+      --shadow-card: 0 6px 20px rgba(30, 27, 75, 0.08), inset 0 1px 0 rgba(255, 255, 255, 0.9);
+      --logo-filter: drop-shadow(0 0 10px rgba(34, 211, 238, 0.25)) drop-shadow(0 2px 12px rgba(124, 58, 237, 0.22));
+    }
+
     :root {
-      --bg-graphite: #070910;
-      --bg-navy: #0B1020;
-      --card-glass: rgba(14, 16, 24, 0.78);
-      --card-solid: #0E1018;
-      --violet-grad-1: #201936;
-      --violet-grad-2: #171529;
-      --violet-grad-3: #131224;
-
       --cyan-main: #22D3EE;
-      --cyan-highlight: #67E8F9;
+      --cyan-light: #67E8F9;
       --cyan-text: #A5F3FC;
-      --cyan-deep: #06B6D4;
-
       --purple-main: #A78BFA;
       --purple-glow: #C084FC;
       --purple-border: #D8B4FE;
-      --purple-text: #F0ABFC;
-      --purple-spot: #9333EA;
-
-      --teal-spot: #2DD4BF;
-      --text-primary: #FFFFFF;
-      --text-secondary: rgba(255, 255, 255, 0.75);
-
-      /* Безопасные зоны экрана Telegram Mini App */
+      --fuchsia-text: #F0ABFC;
       --safe-top: env(safe-area-inset-top, 0px);
-      --safe-right: env(safe-area-inset-right, 0px);
       --safe-bottom: env(safe-area-inset-bottom, 0px);
-      --safe-left: env(safe-area-inset-left, 0px);
+    }
+
+    :root[data-theme="light"] {
+      --cyan-text: #0284C7;
+      --fuchsia-text: #7E22CE;
+      --purple-main: #7C3AED;
     }
 
     * {
       box-sizing: border-box;
+      margin: 0;
+      padding: 0;
       -webkit-tap-highlight-color: transparent;
     }
 
-    html, body {
-      margin: 0;
-      padding: 0;
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background-color: var(--bg-base);
+      background-image: var(--bg-grad);
+      background-attachment: fixed;
+      color: var(--text-main);
+      line-height: 1.5;
       min-height: 100vh;
-      font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-      background-color: var(--bg-graphite);
-      background-image:
-        radial-gradient(ellipse 90% 55% at 50% -12%, rgba(34, 211, 238, 0.14), transparent 65%),
-        radial-gradient(ellipse 75% 50% at 85% 105%, rgba(147, 51, 234, 0.18), transparent 65%),
-        linear-gradient(165deg, var(--bg-graphite) 0%, var(--bg-navy) 52%, #090C16 100%);
-      color: var(--text-primary);
       overflow-x: hidden;
-      -webkit-font-smoothing: antialiased;
+      transition: background-color 0.25s ease, color 0.25s ease;
     }
 
-    /* Учёт safe-area-inset и системных отступов Telegram WebApp */
-    .tma-shell {
-      padding-top: calc(24px + var(--safe-top) + var(--tg-safe-top, 0px));
-      padding-bottom: calc(32px + var(--safe-bottom) + var(--tg-safe-bottom, 0px));
-      padding-left: calc(16px + var(--safe-left) + var(--tg-safe-left, 0px));
-      padding-right: calc(16px + var(--safe-right) + var(--tg-safe-right, 0px));
-    }
-
-    /* Фоновые световые пятна (#9333EA, #2DD4BF, #06B6D4) */
-    .ambient-spot {
-      position: fixed;
-      border-radius: 9999px;
-      pointer-events: none;
-      filter: blur(110px);
-      z-index: 0;
-      will-change: transform, opacity;
-      transition: transform 0.7s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.5s ease;
-    }
-
-    .spot-purple {
-      width: 440px;
-      height: 440px;
-      top: -90px;
-      left: -110px;
-      background: rgba(147, 51, 234, 0.30);
-    }
-
-    .spot-teal {
-      width: 380px;
-      height: 380px;
-      top: 32%;
-      right: -110px;
-      background: rgba(45, 212, 191, 0.18);
-    }
-
-    .spot-cyan {
-      width: 460px;
-      height: 460px;
-      bottom: -140px;
-      left: 24%;
-      background: rgba(6, 182, 212, 0.22);
-    }
-
-    /* Карточка в стиле тёмного glassmorphism */
-    .glass-card {
+    .app-wrap {
+      max-width: 640px;
+      margin: 0 auto;
+      padding: calc(14px + var(--safe-top)) 14px calc(44px + var(--safe-bottom));
       position: relative;
-      border-radius: 24px;
-      background:
-        linear-gradient(155deg, rgba(32, 25, 54, 0.54) 0%, rgba(23, 21, 41, 0.50) 52%, rgba(19, 18, 36, 0.58) 100%),
-        var(--card-glass);
+      z-index: 1;
+    }
+
+    /* Шапка */
+    .hero {
+      background: var(--card-grad);
       backdrop-filter: blur(24px);
       -webkit-backdrop-filter: blur(24px);
-      padding: 24px;
-      transition:
-        transform 0.32s cubic-bezier(0.22, 1, 0.36, 1),
-        border-color 0.32s ease,
-        box-shadow 0.35s ease;
+      border: 1px solid var(--border-subtle);
+      border-radius: 20px;
+      padding: 16px;
+      margin-bottom: 12px;
+      position: relative;
       overflow: hidden;
+      box-shadow: var(--shadow-card);
     }
 
-    @media (min-width: 640px) {
-      .glass-card {
-        padding: 28px;
-      }
+    .hero-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 12px;
     }
 
-    /* Тонкий градиентный контур */
-    .glass-card::before {
-      content: "";
-      position: absolute;
-      inset: 0;
-      border-radius: 24px;
-      padding: 1px;
-      pointer-events: none;
-      -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
-      -webkit-mask-composite: xor;
-      mask-composite: exclude;
-      transition: opacity 0.35s ease;
+    .brand-logo-wrap {
+      display: flex;
+      align-items: center;
+      min-height: 36px;
     }
 
-    /* Динамическое радиальное свечение под курсором / касанием */
-    .pointer-aura {
-      position: absolute;
-      inset: -1px;
-      border-radius: 24px;
-      pointer-events: none;
-      opacity: 0;
-      transition: opacity 0.35s ease;
-      z-index: 0;
+    .brand-logo-img {
+      max-height: 36px;
+      max-width: 210px;
+      width: auto;
+      height: auto;
+      object-fit: contain;
+      filter: var(--logo-filter);
+      display: block;
+      transition: transform 0.2s ease, filter 0.2s ease;
     }
 
-    .glass-card:hover .pointer-aura,
-    .glass-card.is-selected .pointer-aura {
-      opacity: 1;
+    .brand-logo-img:hover {
+      transform: scale(1.02);
+      filter: drop-shadow(0 0 18px rgba(34, 211, 238, 0.5)) drop-shadow(0 0 28px rgba(167, 139, 250, 0.48));
     }
 
-    /* Карточка 1: Crypto Magnet (неоновый циан / бирюзовый) */
-    .card-cyan {
-      border: 1px solid rgba(103, 232, 249, 0.28);
-      box-shadow:
-        0 18px 40px -18px rgba(0, 0, 0, 0.78),
-        0 0 28px -8px rgba(34, 211, 238, 0.22),
-        inset 0 1px 0 0 rgba(165, 243, 252, 0.18);
-    }
-
-    .card-cyan::before {
-      background: linear-gradient(135deg, rgba(103, 232, 249, 0.55), rgba(34, 211, 238, 0.12) 45%, rgba(6, 182, 212, 0.32));
-    }
-
-    .card-cyan .pointer-aura {
-      background: radial-gradient(360px circle at var(--mx, 50%) var(--my, 50%), rgba(34, 211, 238, 0.17), transparent 72%);
-    }
-
-    .card-cyan:hover,
-    .card-cyan.is-selected {
-      transform: translateY(-4px);
-      border-color: rgba(103, 232, 249, 0.65);
-      box-shadow:
-        0 26px 56px -16px rgba(0, 0, 0, 0.85),
-        0 18px 48px -6px rgba(34, 211, 238, 0.38),
-        0 0 22px rgba(103, 232, 249, 0.18),
-        inset 0 1px 0 0 rgba(165, 243, 252, 0.34);
-    }
-
-    /* Карточка 2: Партнёрство (фиолетовый / лавандовый / фуксия) */
-    .card-purple {
-      border: 1px solid rgba(216, 180, 254, 0.28);
-      box-shadow:
-        0 18px 40px -18px rgba(0, 0, 0, 0.78),
-        0 0 30px -8px rgba(192, 132, 252, 0.24),
-        inset 0 1px 0 0 rgba(240, 171, 252, 0.18);
-    }
-
-    .card-purple::before {
-      background: linear-gradient(135deg, rgba(216, 180, 254, 0.58), rgba(167, 139, 250, 0.14) 45%, rgba(240, 171, 252, 0.34));
-    }
-
-    .card-purple .pointer-aura {
-      background: radial-gradient(360px circle at var(--mx, 50%) var(--my, 50%), rgba(192, 132, 252, 0.19), transparent 72%);
-    }
-
-    .card-purple:hover,
-    .card-purple.is-selected {
-      transform: translateY(-4px);
-      border-color: rgba(216, 180, 254, 0.72);
-      box-shadow:
-        0 26px 56px -16px rgba(0, 0, 0, 0.85),
-        0 20px 52px -6px rgba(192, 132, 252, 0.42),
-        0 0 24px rgba(167, 139, 250, 0.22),
-        inset 0 1px 0 0 rgba(240, 171, 252, 0.36);
-    }
-
-    /* Градиентные заголовки */
-    .title-cyan {
-      background: linear-gradient(115deg, #FFFFFF 8%, var(--cyan-text) 52%, var(--cyan-highlight) 100%);
-      -webkit-background-clip: text;
-      background-clip: text;
-      color: transparent;
-    }
-
-    .title-purple {
-      background: linear-gradient(115deg, #FFFFFF 8%, var(--purple-text) 52%, var(--purple-border) 100%);
-      -webkit-background-clip: text;
-      background-clip: text;
-      color: transparent;
-    }
-
-    /* Кнопки с градиентным свечением */
-    .btn-cyan {
-      position: relative;
+    .brand-logo-fallback {
       display: inline-flex;
       align-items: center;
-      justify-content: center;
       gap: 8px;
-      border-radius: 14px;
-      padding: 13px 18px;
-      min-height: 46px;
-      font-weight: 600;
-      font-size: 0.9375rem;
-      color: #05131A;
-      background: linear-gradient(135deg, var(--cyan-highlight) 0%, var(--cyan-main) 55%, var(--cyan-deep) 100%);
-      border: 1px solid rgba(165, 243, 252, 0.65);
-      box-shadow: 0 8px 24px -4px rgba(34, 211, 238, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.45);
-      cursor: pointer;
-      transition: transform 0.2s ease, box-shadow 0.25s ease, filter 0.2s ease;
+      font-size: 18px;
+      font-weight: 900;
+      letter-spacing: 0.5px;
+      background: linear-gradient(90deg, #E879F9 0%, #A78BFA 55%, #22D3EE 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      filter: var(--logo-filter);
     }
 
-    .btn-cyan:hover {
-      transform: translateY(-1px);
-      filter: brightness(1.06);
-      box-shadow: 0 12px 30px -2px rgba(34, 211, 238, 0.62), 0 0 18px rgba(103, 232, 249, 0.35);
-    }
-
-    .btn-cyan:active {
-      transform: translateY(1px) scale(0.99);
-    }
-
-    .btn-purple {
-      position: relative;
+    .theme-toggle {
+      flex: 0 0 auto;
       display: inline-flex;
       align-items: center;
-      justify-content: center;
-      gap: 8px;
-      border-radius: 14px;
-      padding: 13px 18px;
-      min-height: 46px;
-      font-weight: 600;
-      font-size: 0.9375rem;
-      color: #FFFFFF;
-      background: linear-gradient(135deg, #C084FC 0%, var(--purple-main) 52%, #8B5CF6 100%);
-      border: 1px solid rgba(216, 180, 254, 0.58);
-      box-shadow: 0 8px 26px -4px rgba(167, 139, 250, 0.48), inset 0 1px 0 rgba(255, 255, 255, 0.32);
+      gap: 6px;
+      padding: 7px 12px;
+      border-radius: 999px;
+      background: var(--surface-soft);
+      border: 1px solid var(--border-subtle);
+      color: var(--text-main);
+      font-size: 12px;
+      font-weight: 700;
       cursor: pointer;
-      transition: transform 0.2s ease, box-shadow 0.25s ease, filter 0.2s ease;
+      transition: all 0.2s ease;
     }
 
-    .btn-purple:hover {
-      transform: translateY(-1px);
-      filter: brightness(1.07);
-      box-shadow: 0 12px 32px -2px rgba(192, 132, 252, 0.65), 0 0 20px rgba(240, 171, 252, 0.28);
+    .theme-toggle:hover {
+      border-color: var(--cyan-main);
     }
 
-    .btn-purple:active {
-      transform: translateY(1px) scale(0.99);
-    }
-
-    .btn-secondary-glass {
+    .hero-badge {
       display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.6px;
+      text-transform: uppercase;
+      color: var(--cyan-text);
+      background: rgba(34, 211, 238, 0.12);
+      border: 1px solid rgba(34, 211, 238, 0.35);
+      padding: 4px 10px;
+      border-radius: 999px;
+      margin-bottom: 8px;
+    }
+
+    .hero-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--cyan-main);
+      box-shadow: 0 0 8px var(--cyan-main);
+    }
+
+    .hero h1 {
+      font-size: 20px;
+      font-weight: 800;
+      letter-spacing: -0.3px;
+      margin-bottom: 5px;
+      color: var(--text-main);
+    }
+
+    .hero p {
+      font-size: 13px;
+      color: var(--text-muted);
+    }
+
+    /* Кнопки регистрации */
+    .reg-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 9px;
+      margin-bottom: 14px;
+    }
+
+    .reg-btn {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      text-decoration: none;
+      padding: 11px 10px;
+      border-radius: 14px;
+      font-size: 13px;
+      font-weight: 700;
+      line-height: 1.25;
+      transition: transform 0.15s ease, box-shadow 0.2s ease;
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+    }
+
+    .reg-btn:active {
+      transform: scale(0.97);
+    }
+
+    .reg-btn-crypto {
+      background: linear-gradient(135deg, rgba(34, 211, 238, 0.24) 0%, rgba(6, 182, 212, 0.14) 100%);
+      border: 1px solid rgba(34, 211, 238, 0.55);
+      color: var(--text-main);
+      box-shadow: 0 0 18px rgba(34, 211, 238, 0.18);
+    }
+
+    .reg-btn-crypto span {
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--cyan-text);
+      margin-top: 2px;
+    }
+
+    .reg-btn-site {
+      background: linear-gradient(135deg, rgba(167, 139, 250, 0.24) 0%, rgba(147, 51, 234, 0.14) 100%);
+      border: 1px solid rgba(167, 139, 250, 0.52);
+      color: var(--text-main);
+      box-shadow: 0 0 18px rgba(167, 139, 250, 0.18);
+    }
+
+    .reg-btn-site span {
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--fuchsia-text);
+      margin-top: 2px;
+    }
+
+    /* Поиск */
+    .search-wrap {
+      position: relative;
+      margin-bottom: 11px;
+    }
+
+    .search-icon {
+      position: absolute;
+      left: 13px;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 16px;
+      height: 16px;
+      color: var(--cyan-text);
+      pointer-events: none;
+    }
+
+    .search-input {
+      width: 100%;
+      background: var(--card-bg);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border: 1px solid var(--border-subtle);
+      border-radius: 14px;
+      padding: 11px 14px 11px 38px;
+      color: var(--text-main);
+      font-size: 14px;
+      outline: none;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .search-input::placeholder {
+      color: var(--text-dim);
+    }
+
+    .search-input:focus {
+      border-color: var(--cyan-main);
+      box-shadow: 0 0 16px rgba(34, 211, 238, 0.2);
+    }
+
+    /* Вкладки разделов */
+    .tabs {
+      display: flex;
+      gap: 7px;
+      overflow-x: auto;
+      padding-bottom: 6px;
+      margin-bottom: 10px;
+      scrollbar-width: none;
+    }
+
+    .tabs::-webkit-scrollbar {
+      display: none;
+    }
+
+    .tab {
+      flex: 0 0 auto;
+      background: var(--card-bg);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      color: var(--text-muted);
+      border: 1px solid var(--border-subtle);
+      border-radius: 999px;
+      padding: 7px 13px;
+      font-size: 12.5px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .tab.active {
+      background: linear-gradient(135deg, rgba(34, 211, 238, 0.26) 0%, rgba(167, 139, 250, 0.28) 100%);
+      color: var(--text-main);
+      border-color: var(--cyan-main);
+      box-shadow: 0 0 14px rgba(34, 211, 238, 0.22);
+    }
+
+    .toolbar-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 12px;
+      font-size: 12px;
+      color: var(--text-dim);
+    }
+
+    .bulk-btn {
+      background: var(--surface-soft);
+      border: 1px solid var(--border-subtle);
+      color: var(--text-muted);
+      border-radius: 9px;
+      padding: 5px 10px;
+      font-size: 11.5px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .bulk-btn:hover {
+      border-color: var(--purple-main);
+      color: var(--text-main);
+    }
+
+    /* Цветные раскрывающиеся плашки разделов */
+    .topic-group {
+      margin-bottom: 14px;
+      --tone-bg: rgba(34, 211, 238, 0.14);
+      --tone-border: rgba(34, 211, 238, 0.45);
+      --tone-accent: #22D3EE;
+      --tone-title: var(--cyan-text);
+    }
+
+    .topic-group[data-tone="cyan"] {
+      --tone-bg: linear-gradient(135deg, rgba(6, 182, 212, 0.22) 0%, rgba(34, 211, 238, 0.10) 100%);
+      --tone-border: rgba(34, 211, 238, 0.5);
+      --tone-accent: #22D3EE;
+      --tone-title: var(--cyan-text);
+    }
+
+    .topic-group[data-tone="purple"] {
+      --tone-bg: linear-gradient(135deg, rgba(147, 51, 234, 0.24) 0%, rgba(167, 139, 250, 0.12) 100%);
+      --tone-border: rgba(167, 139, 250, 0.52);
+      --tone-accent: #A78BFA;
+      --tone-title: var(--fuchsia-text);
+    }
+
+    .topic-group[data-tone="fuchsia"] {
+      --tone-bg: linear-gradient(135deg, rgba(217, 70, 239, 0.22) 0%, rgba(192, 132, 252, 0.12) 100%);
+      --tone-border: rgba(232, 121, 249, 0.5);
+      --tone-accent: #E879F9;
+      --tone-title: var(--fuchsia-text);
+    }
+
+    .topic-group[data-tone="teal"] {
+      --tone-bg: linear-gradient(135deg, rgba(13, 148, 136, 0.24) 0%, rgba(45, 212, 191, 0.12) 100%);
+      --tone-border: rgba(45, 212, 191, 0.5);
+      --tone-accent: #2DD4BF;
+      --tone-title: var(--cyan-text);
+    }
+
+    .topic-group[data-tone="indigo"] {
+      --tone-bg: linear-gradient(135deg, rgba(79, 70, 229, 0.24) 0%, rgba(129, 140, 248, 0.12) 100%);
+      --tone-border: rgba(129, 140, 248, 0.5);
+      --tone-accent: #818CF8;
+      --tone-title: var(--fuchsia-text);
+    }
+
+    .topic-header {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 11px 14px;
+      border-radius: 14px;
+      background: var(--tone-bg);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border: 1px solid var(--tone-border);
+      border-left: 4px solid var(--tone-accent);
+      cursor: pointer;
+      text-align: left;
+      transition: transform 0.15s ease, box-shadow 0.2s ease;
+      box-shadow: var(--shadow-card);
+    }
+
+    .topic-header:hover {
+      box-shadow: 0 6px 22px rgba(147, 51, 234, 0.16);
+    }
+
+    .topic-header-left {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      min-width: 0;
+    }
+
+    .topic-chevron {
+      font-size: 12px;
+      color: var(--tone-accent);
+      transition: transform 0.22s ease;
+      flex: 0 0 auto;
+    }
+
+    .topic-group.collapsed .topic-chevron {
+      transform: rotate(-90deg);
+    }
+
+    .topic-title {
+      font-size: 13px;
+      font-weight: 800;
+      letter-spacing: 0.35px;
+      text-transform: uppercase;
+      color: var(--tone-title);
+    }
+
+    .topic-count {
+      font-size: 11.5px;
+      font-weight: 700;
+      color: var(--text-muted);
+      background: var(--surface-soft);
+      padding: 2px 8px;
+      border-radius: 999px;
+      white-space: nowrap;
+      flex: 0 0 auto;
+    }
+
+    .topic-body {
+      padding-top: 9px;
+      display: block;
+    }
+
+    .topic-group.collapsed .topic-body {
+      display: none;
+    }
+
+    /* Раскрывающиеся карточки */
+    .cards {
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+    }
+
+    .card {
+      background: var(--card-grad);
+      backdrop-filter: blur(24px);
+      -webkit-backdrop-filter: blur(24px);
+      border: 1px solid var(--border-card);
+      border-radius: 16px;
+      overflow: hidden;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+      box-shadow: var(--shadow-card);
+    }
+
+    .card.open {
+      border-color: var(--tone-accent);
+      box-shadow: 0 8px 26px rgba(147, 51, 234, 0.18);
+    }
+
+    .card-summary {
+      padding: 13px 14px;
+      cursor: pointer;
+    }
+
+    .card-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 8px;
+      margin-bottom: 5px;
+    }
+
+    .card-title {
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--text-main);
+    }
+
+    .card-badge {
+      flex: 0 0 auto;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 2px 9px;
+      border-radius: 999px;
+      background: var(--tone-bg);
+      border: 1px solid var(--tone-border);
+      color: var(--tone-title);
+    }
+
+    .card-badge.soon {
+      background: var(--surface-soft);
+      border-color: var(--border-subtle);
+      color: var(--text-dim);
+    }
+
+    .card-short {
+      font-size: 13.5px;
+      color: var(--text-muted);
+      margin-bottom: 8px;
+    }
+
+    .card-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-top: 7px;
+      border-top: 1px solid var(--surface-soft);
+      font-size: 12px;
+      font-weight: 700;
+    }
+
+    .expand-label {
+      color: var(--cyan-text);
+    }
+
+    .post-indicator {
+      color: var(--text-dim);
+      font-weight: 600;
+    }
+
+    /* Раскрывающийся блок базы знаний внутри карточки */
+    .card-details {
+      display: none;
+      padding: 0 14px 14px;
+      border-top: 1px solid var(--surface-soft);
+    }
+
+    .card.open .card-details {
+      display: block;
+      animation: fadeSlide 0.2s ease;
+    }
+
+    @keyframes fadeSlide {
+      from { opacity: 0; transform: translateY(-4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .kb-block {
+      background: var(--kb-bg);
+      border: 1px solid var(--border-card);
+      border-radius: 12px;
+      padding: 11px 12px;
+      margin-top: 10px;
+    }
+
+    .kb-label {
+      font-size: 11px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.4px;
+      color: var(--purple-main);
+      margin-bottom: 4px;
+    }
+
+    .kb-text {
+      font-size: 13.5px;
+      color: var(--text-main);
+      line-height: 1.5;
+    }
+
+    .kb-list {
+      padding-left: 16px;
+      font-size: 13px;
+      color: var(--text-muted);
+    }
+
+    .kb-list li {
+      margin-bottom: 4px;
+    }
+
+    .card-actions {
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+      margin-top: 11px;
+    }
+
+    .channel-btn {
+      display: flex;
       align-items: center;
       justify-content: center;
       gap: 6px;
-      border-radius: 14px;
-      padding: 13px 16px;
-      min-height: 46px;
-      font-weight: 500;
-      font-size: 0.875rem;
-      color: var(--text-primary);
-      background: rgba(14, 16, 24, 0.65);
-      border: 1px solid rgba(255, 255, 255, 0.14);
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: 12px;
+      text-decoration: none;
+      font-size: 13px;
+      font-weight: 700;
+      background: linear-gradient(135deg, rgba(34, 211, 238, 0.22) 0%, rgba(167, 139, 250, 0.22) 100%);
+      border: 1px solid rgba(34, 211, 238, 0.5);
+      color: var(--text-main);
+    }
+
+    .channel-btn.disabled {
+      background: var(--surface-soft);
+      border: 1px dashed var(--border-subtle);
+      color: var(--text-dim);
+      pointer-events: none;
+    }
+
+    .collapse-btn {
+      width: 100%;
+      padding: 8px;
+      border-radius: 10px;
+      background: var(--surface-soft);
+      border: 1px solid var(--border-subtle);
+      color: var(--text-muted);
+      font-size: 12px;
+      font-weight: 600;
       cursor: pointer;
-      transition: background-color 0.2s ease, border-color 0.2s ease, transform 0.18s ease;
     }
 
-    .btn-secondary-glass:hover {
-      background: rgba(255, 255, 255, 0.08);
-      border-color: rgba(255, 255, 255, 0.28);
-    }
-
-    .btn-secondary-glass:active {
-      transform: scale(0.98);
-    }
-
-    .text-muted-custom {
-      color: var(--text-secondary);
-    }
-
-    /* Плавное раскрытие информационной панели */
-    .details-panel {
-      display: grid;
-      grid-template-rows: 0fr;
-      transition: grid-template-rows 0.32s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.28s ease;
-      opacity: 0;
-    }
-
-    .details-panel.open {
-      grid-template-rows: 1fr;
-      opacity: 1;
-    }
-
-    .details-inner {
-      overflow: hidden;
-    }
-
-    /* Локальный логотип MAGNET с мягким свечением */
-    .logo-glow-header {
-      filter:
-        drop-shadow(0 0 14px rgba(34, 211, 238, 0.34))
-        drop-shadow(0 0 28px rgba(167, 139, 250, 0.24));
-      transition:
-        transform 0.32s cubic-bezier(0.22, 1, 0.36, 1),
-        filter 0.35s ease;
-    }
-
-    .logo-glow-header:hover {
-      transform: translateY(-2px) scale(1.02);
-      filter:
-        drop-shadow(0 0 20px rgba(34, 211, 238, 0.56))
-        drop-shadow(0 0 38px rgba(192, 132, 252, 0.42));
-    }
-
-    .logo-badge-crypto {
-      position: relative;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      padding: 8px 12px;
+    .empty {
+      text-align: center;
+      padding: 28px 16px;
+      color: var(--text-muted);
+      font-size: 14px;
+      background: var(--card-bg);
+      border: 1px solid var(--border-subtle);
       border-radius: 16px;
-      background: linear-gradient(135deg, rgba(14, 16, 24, 0.85), rgba(32, 25, 54, 0.65));
-      border: 1px solid rgba(103, 232, 249, 0.26);
-      box-shadow: 0 0 24px -6px rgba(34, 211, 238, 0.28);
-      transition: transform 0.28s ease, border-color 0.28s ease, box-shadow 0.32s ease;
     }
 
-    .glass-card:hover .logo-badge-crypto {
-      transform: translateY(-1px);
-      border-color: rgba(103, 232, 249, 0.52);
-      box-shadow:
-        0 0 28px -4px rgba(34, 211, 238, 0.45),
-        0 0 18px rgba(167, 139, 250, 0.22);
-    }
-
-    .logo-img-crypto {
-      height: 24px;
-      width: auto;
-      max-width: 145px;
-      object-fit: contain;
-      filter: drop-shadow(0 0 10px rgba(34, 211, 238, 0.38));
+    .footer-note {
+      margin-top: 20px;
+      text-align: center;
+      font-size: 12px;
+      color: var(--text-dim);
     }
   </style>
 </head>
 <body>
-  <!-- Фоновые световые пятна: фиолетовый (#9333EA), бирюзовый (#2DD4BF), голубой (#06B6D4) -->
-  <div id="spotPurple" class="ambient-spot spot-purple" aria-hidden="true"></div>
-  <div id="spotTeal" class="ambient-spot spot-teal" aria-hidden="true"></div>
-  <div id="spotCyan" class="ambient-spot spot-cyan" aria-hidden="true"></div>
-
-  <div class="tma-shell relative z-10 max-w-5xl mx-auto">
-    <!-- Верхний заголовок с локальным логотипом MAGNET -->
-    <header class="text-center max-w-2xl mx-auto mb-8 sm:mb-12">
-      <div class="flex flex-col items-center justify-center mb-4">
-        <a href="#top" id="headerLogoLink" class="inline-flex items-center justify-center focus:outline-none rounded-2xl px-3 py-1.5" aria-label="MAGNET — Decentralized Blockchain Platform">
+  <div class="app-wrap">
+    <!-- Шапка с логотипом Magnet и переключателем темы -->
+    <div class="hero">
+      <div class="hero-top">
+        <div class="brand-logo-wrap">
           <img
-            src="./magnet-logo.png"
-            alt="MAGNET — Decentralized Blockchain Platform"
-            class="logo-glow-header h-9 sm:h-11 w-auto max-w-[260px] sm:max-w-[320px] object-contain"
-            onerror="this.style.display='none'; document.getElementById('logoFallbackBadge').classList.remove('hidden');"
+            id="magnetLogoImg"
+            class="brand-logo-img"
+            src="magnet-logo.png"
+            alt="MAGNET - Decentralized Blockchain Platform"
+            onerror="this.style.display='none'; document.getElementById('magnetLogoFallback').style.display='inline-flex';"
           />
-          <span id="logoFallbackBadge"
-                class="hidden inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full text-xs font-medium tracking-wide"
-                style="background: rgba(14, 16, 24, 0.78); border: 1px solid rgba(167, 139, 250, 0.3); color: var(--purple-border);">
-            <span class="w-2 h-2 rounded-full" style="background: linear-gradient(135deg, #22D3EE, #C084FC);"></span>
-            Экосистема Magnet · поместите magnet-logo.png рядом с index.html
-          </span>
-        </a>
-      </div>
-
-      <h1 class="text-3xl sm:text-5xl font-extrabold tracking-tight mb-3 sm:mb-4"
-          style="background: linear-gradient(120deg, #FFFFFF 15%, #A5F3FC 52%, #F0ABFC 95%); -webkit-background-clip: text; background-clip: text; color: transparent;">
-        Навигатор возможностей Magnet
-      </h1>
-      <p class="text-sm sm:text-base leading-relaxed text-muted-custom">
-        Выберите направление для старта в Telegram Mini App — быстрый вход в Crypto Magnet или развитие в партнёрской программе с прозрачной механикой начислений.
-      </p>
-    </header>
-
-    <!-- Сетка из двух основных карточек -->
-    <main class="grid grid-cols-1 md:grid-cols-2 gap-5 sm:gap-6 lg:gap-8 items-start">
-      <!-- Карточка 1: Crypto Magnet -->
-      <article id="cardCrypto" class="glass-card card-cyan" data-track="Crypto Magnet" tabindex="0">
-        <div class="pointer-aura" aria-hidden="true"></div>
-
-        <div class="relative z-10">
-          <div class="flex flex-wrap items-center justify-between gap-3 mb-5">
-            <div class="logo-badge-crypto" title="MAGNET — Decentralized Blockchain Platform">
-              <img
-                src="./magnet-logo.png"
-                alt="MAGNET — Decentralized Blockchain Platform"
-                class="logo-img-crypto"
-                onerror="this.parentElement.style.display='none';"
-              />
-            </div>
-            <span class="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-wider px-3 py-1 rounded-full"
-                  style="color: var(--cyan-text); background: rgba(34, 211, 238, 0.1); border: 1px solid rgba(103, 232, 249, 0.35);">
-              <span class="w-1.5 h-1.5 rounded-full bg-cyan-300"></span>
-              Мини-приложение и Аирдроп
-            </span>
-          </div>
-
-          <h2 class="text-2xl sm:text-3xl font-bold tracking-tight title-cyan mb-3">
-            Crypto Magnet
-          </h2>
-
-          <p class="text-sm sm:text-base leading-relaxed text-muted-custom mb-6">
-            Инструмент в Telegram для накопления наград Аирдропа, выполнения регулярных активностей и формирования первой команды участников.
-          </p>
-
-          <!-- Компактные метрики -->
-          <div class="grid grid-cols-2 gap-3 mb-6">
-            <div class="rounded-2xl p-3.5" style="background: rgba(14, 16, 24, 0.65); border: 1px solid rgba(103, 232, 249, 0.18);">
-              <div class="text-xs text-muted-custom mb-1">Формат входа</div>
-              <div class="text-sm font-semibold text-white">Telegram Mini App</div>
-            </div>
-            <div class="rounded-2xl p-3.5" style="background: rgba(14, 16, 24, 0.65); border: 1px solid rgba(103, 232, 249, 0.18);">
-              <div class="text-xs text-muted-custom mb-1">Основной фокус</div>
-              <div class="text-sm font-semibold" style="color: var(--cyan-text);">Аирдроп и команда</div>
-            </div>
-          </div>
-
-          <!-- Раскрывающийся блок деталей -->
-          <div id="detailsCrypto" class="details-panel mb-5">
-            <div class="details-inner">
-              <div class="rounded-2xl p-4 text-sm space-y-2"
-                   style="background: rgba(19, 18, 36, 0.85); border: 1px solid rgba(103, 232, 249, 0.28); color: var(--text-secondary);">
-                <div class="font-semibold" style="color: var(--cyan-text);">Как устроена работа в Crypto Magnet:</div>
-                <p>1. Запускаете мини-приложение и активируете базовый профиль участника.</p>
-                <p>2. Собираете награды Аирдропа за регулярные действия и приглашения.</p>
-                <p>3. Переносите накопленный опыт и команду в основные сервисы экосистемы.</p>
-              </div>
-            </div>
-          </div>
-
-          <!-- Кнопки управления -->
-          <div class="flex flex-col sm:flex-row gap-3">
-            <button type="button" class="btn-cyan flex-1 action-launch" data-target="Crypto Magnet">
-              <span>Запустить Crypto Magnet</span>
-              <span aria-hidden="true">-&gt;</span>
-            </button>
-            <button type="button" class="btn-secondary-glass toggle-details" data-panel="detailsCrypto" data-card="cardCrypto" aria-expanded="false">
-              <span>Подробнее</span>
-            </button>
+          <div id="magnetLogoFallback" class="brand-logo-fallback" style="display:none;">
+            <span>∞ MAGNET</span>
           </div>
         </div>
-      </article>
 
-      <!-- Карточка 2: Партнёрство -->
-      <article id="cardPartner" class="glass-card card-purple" data-track="Партнёрство" tabindex="0">
-        <div class="pointer-aura" aria-hidden="true"></div>
-
-        <div class="relative z-10">
-          <div class="flex items-center justify-between gap-3 mb-5">
-            <span class="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-wider px-3 py-1 rounded-full"
-                  style="color: var(--purple-text); background: rgba(167, 139, 250, 0.12); border: 1px solid rgba(216, 180, 254, 0.36);">
-              <span class="w-1.5 h-1.5 rounded-full bg-purple-300"></span>
-              Партнёрская сеть
-            </span>
-            <span class="text-xs font-medium text-muted-custom">3 направления</span>
-          </div>
-
-          <h2 class="text-2xl sm:text-3xl font-bold tracking-tight title-purple mb-3">
-            Партнёрство
-          </h2>
-
-          <p class="text-sm sm:text-base leading-relaxed text-muted-custom mb-6">
-            Многоуровневое развитие структуры через направления 100% дохода, Apex Era и SandBox с начислением Unit Coin для крафтинга инструментов.
-          </p>
-
-          <!-- Компактные метрики -->
-          <div class="grid grid-cols-2 gap-3 mb-6">
-            <div class="rounded-2xl p-3.5" style="background: rgba(14, 16, 24, 0.65); border: 1px solid rgba(216, 180, 254, 0.2);">
-              <div class="text-xs text-muted-custom mb-1">Ключевые модули</div>
-              <div class="text-sm font-semibold text-white">Apex Era и SandBox</div>
-            </div>
-            <div class="rounded-2xl p-3.5" style="background: rgba(14, 16, 24, 0.65); border: 1px solid rgba(216, 180, 254, 0.2);">
-              <div class="text-xs text-muted-custom mb-1">Усиление активов</div>
-              <div class="text-sm font-semibold" style="color: var(--purple-text);">Unit Coin и крафтинг</div>
-            </div>
-          </div>
-
-          <!-- Раскрывающийся блок деталей -->
-          <div id="detailsPartner" class="details-panel mb-5">
-            <div class="details-inner">
-              <div class="rounded-2xl p-4 text-sm space-y-2"
-                   style="background: rgba(19, 18, 36, 0.85); border: 1px solid rgba(216, 180, 254, 0.3); color: var(--text-secondary);">
-                <div class="font-semibold" style="color: var(--purple-text);">Ключевые элементы партнёрской модели:</div>
-                <p>1. Распределение вознаграждений по направлениям 100% дохода, Apex Era и SandBox.</p>
-                <p>2. Начисление Unit Coin за активность на платформе для прокачки инструментов.</p>
-                <p>3. Единая реферальная логика и масштабирование командного оборота.</p>
-              </div>
-            </div>
-          </div>
-
-          <!-- Кнопки управления -->
-          <div class="flex flex-col sm:flex-row gap-3">
-            <button type="button" class="btn-purple flex-1 action-launch" data-target="Партнёрство">
-              <span>Открыть партнёрство</span>
-              <span aria-hidden="true">-&gt;</span>
-            </button>
-            <button type="button" class="btn-secondary-glass toggle-details" data-panel="detailsPartner" data-card="cardPartner" aria-expanded="false">
-              <span>Подробнее</span>
-            </button>
-          </div>
-        </div>
-      </article>
-    </main>
-
-    <!-- Строка статуса взаимодействия внутри Mini App -->
-    <div id="statusBar"
-         class="mt-6 sm:mt-8 rounded-2xl px-4 py-3.5 text-xs sm:text-sm flex flex-col sm:flex-row items-start sm:items-center justify-between gap-2 transition-all duration-300"
-         style="background: rgba(14, 16, 24, 0.78); backdrop-filter: blur(20px); border: 1px solid rgba(255, 255, 255, 0.1); color: var(--text-secondary);">
-      <div class="flex items-center gap-2.5">
-        <span id="statusDot" class="w-2 h-2 rounded-full shrink-0" style="background: #22D3EE;"></span>
-        <span id="statusMessage">Mini App готов. Нажмите на карточку или кнопку для проверки отклика.</span>
+        <button id="themeToggleBtn" class="theme-toggle" type="button" aria-label="Переключить тему">
+          <span id="themeIcon">☀️</span>
+          <span id="themeLabel">Светлая</span>
+        </button>
       </div>
-      <span id="statusBadge" class="text-xs font-medium px-2.5 py-0.5 rounded-full"
-            style="background: rgba(255, 255, 255, 0.06); color: rgba(255, 255, 255, 0.85);">
-        TMA Ready
-      </span>
+
+      <div class="hero-badge"><span class="hero-dot"></span> БАЗА ЗНАНИЙ И НАВИГАТОР</div>
+      <h1>Экосистема Magnet</h1>
+      <p>Нажмите на цветную плашку раздела или на любую карточку, чтобы раскрыть базу знаний прямо на экране.</p>
+    </div>
+
+    <!-- Кнопки регистрации -->
+    <div class="reg-grid">
+      <a class="reg-btn reg-btn-crypto" href="https://t.me/Magnet_Crypto_bot/start?startapp=66dc834497ac04a0545eceed">
+        Регистрация в Crypto Magnet
+        <span>Бот и Аирдроп -></span>
+      </a>
+      <a class="reg-btn reg-btn-site" href="https://magnet-finance.space/?refUid=DTDELKW">
+        Регистрация на сайте Magnet
+        <span>Платформа и кабинет -></span>
+      </a>
+    </div>
+
+    <!-- Поиск -->
+    <div class="search-wrap">
+      <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+        <circle cx="11" cy="11" r="7"></circle>
+        <line x1="20" y1="20" x2="16.2" y2="16.2"></line>
+      </svg>
+      <input id="searchInput" class="search-input" type="text" placeholder="Поиск по разделам и инструментам (Стейкинг, Pulse, Apex Era)..." />
+    </div>
+
+    <!-- Вкладки разделов -->
+    <div class="tabs" id="tabs"></div>
+
+    <!-- Управление раскрытием разделов -->
+    <div class="toolbar-row">
+      <span id="statusHint">Разделы раскрываются по нажатию</span>
+      <div style="display:flex; gap:6px;">
+        <button id="expandAllBtn" class="bulk-btn" type="button">Раскрыть все</button>
+        <button id="collapseAllBtn" class="bulk-btn" type="button">Свернуть все</button>
+      </div>
+    </div>
+
+    <!-- Контейнер разделов -->
+    <div id="content"></div>
+
+    <div class="footer-note">
+      Неофициальная база знаний и навигатор по экосистеме Magnet.
     </div>
   </div>
 
   <script>
-    (function () {
+    const tg = window.Telegram && window.Telegram.WebApp;
+    if (tg) {
+      tg.ready();
+      tg.expand();
       try {
-        const tg = window.Telegram && window.Telegram.WebApp ? window.Telegram.WebApp : null;
+        if (typeof tg.setHeaderColor === "function") tg.setHeaderColor("#0E1018");
+        if (typeof tg.setBackgroundColor === "function") tg.setBackgroundColor("#0E1018");
+      } catch (e) {}
+    }
 
-        const cards = document.querySelectorAll(".glass-card");
-        const spotPurple = document.getElementById("spotPurple");
-        const spotTeal = document.getElementById("spotTeal");
-        const spotCyan = document.getElementById("spotCyan");
-        const statusMessage = document.getElementById("statusMessage");
-        const statusBadge = document.getElementById("statusBadge");
-        const statusDot = document.getElementById("statusDot");
-
-        // Вызов тактильного отклика Telegram WebApp с безопасной проверкой поддержки
-        function triggerHaptic(type, styleOrImpact) {
-          try {
-            if (!tg || !tg.HapticFeedback) return;
-            if (type === "impact") {
-              tg.HapticFeedback.impactOccurred(styleOrImpact || "light");
-            } else if (type === "selection") {
-              tg.HapticFeedback.selectionChanged();
-            } else if (type === "notification") {
-              tg.HapticFeedback.notificationOccurred(styleOrImpact || "success");
-            }
-          } catch (_) {
-            // Игнорируем на устройствах без поддержки HapticFeedback
-          }
+    function hapticImpact(style = "light") {
+      try {
+        if (tg && tg.HapticFeedback && typeof tg.HapticFeedback.impactOccurred === "function") {
+          tg.HapticFeedback.impactOccurred(style);
         }
+      } catch (e) {}
+    }
 
-        // Синхронизация системных отступов и цветов Telegram Mini App
-        function syncTelegramSafeArea() {
-          if (!tg) return;
-          const topInset = tg.contentSafeAreaInset && typeof tg.contentSafeAreaInset.top === "number"
-            ? tg.contentSafeAreaInset.top
-            : (tg.safeAreaInset && typeof tg.safeAreaInset.top === "number" ? tg.safeAreaInset.top : 0);
-          const bottomInset = tg.contentSafeAreaInset && typeof tg.contentSafeAreaInset.bottom === "number"
-            ? tg.contentSafeAreaInset.bottom
-            : (tg.safeAreaInset && typeof tg.safeAreaInset.bottom === "number" ? tg.safeAreaInset.bottom : 0);
-          const leftInset = tg.safeAreaInset && typeof tg.safeAreaInset.left === "number" ? tg.safeAreaInset.left : 0;
-          const rightInset = tg.safeAreaInset && typeof tg.safeAreaInset.right === "number" ? tg.safeAreaInset.right : 0;
+    // Переключение тёмной и светлой темы
+    const htmlRoot = document.documentElement;
+    const themeToggleBtn = document.getElementById("themeToggleBtn");
+    const themeIcon = document.getElementById("themeIcon");
+    const themeLabel = document.getElementById("themeLabel");
 
-          document.documentElement.style.setProperty("--tg-safe-top", `${topInset}px`);
-          document.documentElement.style.setProperty("--tg-safe-bottom", `${bottomInset}px`);
-          document.documentElement.style.setProperty("--tg-safe-left", `${leftInset}px`);
-          document.documentElement.style.setProperty("--tg-safe-right", `${rightInset}px`);
-        }
-
-        if (tg) {
-          tg.ready();
-          tg.expand();
-
-          // Настройка цветов шапки и фона под стиль приложения
-          try {
-            if (typeof tg.setBackgroundColor === "function") {
-              tg.setBackgroundColor("#070910");
-            }
-            if (typeof tg.setHeaderColor === "function") {
-              tg.setHeaderColor("#0B1020");
-            }
-            if (typeof tg.setBottomBarColor === "function") {
-              tg.setBottomBarColor("#070910");
-            }
-          } catch (_) {
-            // Игнорируем в старых версиях клиента Telegram
-          }
-
-          syncTelegramSafeArea();
-          tg.onEvent("safeAreaChanged", syncTelegramSafeArea);
-          tg.onEvent("contentSafeAreaChanged", syncTelegramSafeArea);
-          tg.onEvent("viewportChanged", syncTelegramSafeArea);
-        }
-
-        // Обновление текстового индикатора состояния внизу экрана
-        function setStatus(msg, badge, colorHex) {
-          if (statusMessage) statusMessage.textContent = msg;
-          if (statusBadge) statusBadge.textContent = badge;
-          if (statusDot && colorHex) statusDot.style.background = colorHex;
-        }
-
-        // Радиальное свечение и интерактивность карточек
-        cards.forEach((card) => {
-          const aura = card.querySelector(".pointer-aura");
-          const isCyan = card.classList.contains("card-cyan");
-          const accentColor = isCyan ? "#22D3EE" : "#C084FC";
-
-          function updateAuraPosition(clientX, clientY) {
-            if (!aura) return;
-            const rect = card.getBoundingClientRect();
-            const x = clientX - rect.left;
-            const y = clientY - rect.top;
-            aura.style.setProperty("--mx", `${x}px`);
-            aura.style.setProperty("--my", `${y}px`);
-          }
-
-          card.addEventListener("mousemove", (event) => {
-            updateAuraPosition(event.clientX, event.clientY);
-          });
-
-          card.addEventListener("touchmove", (event) => {
-            if (event.touches && event.touches[0]) {
-              updateAuraPosition(event.touches[0].clientX, event.touches[0].clientY);
-            }
-          }, { passive: true });
-
-          card.addEventListener("mouseenter", () => {
-            const label = card.getAttribute("data-track") || "Карточка";
-            setStatus(`Активна карточка «${label}» - мягкое свечение и подсветка контура.`, label, accentColor);
-          });
-
-          card.addEventListener("click", (event) => {
-            if (event.target.closest("button")) return;
-            const wasSelected = card.classList.contains("is-selected");
-            cards.forEach((c) => c.classList.remove("is-selected"));
-            triggerHaptic("selection");
-
-            if (!wasSelected) {
-              card.classList.add("is-selected");
-              const label = card.getAttribute("data-track") || "Карточка";
-              setStatus(`Выбран раздел «${label}». Нажмите «Подробнее» или основную кнопку.`, "Выбрано", accentColor);
-            } else {
-              setStatus("Выделение карточки снято.", "Готово", "#22D3EE");
-            }
-          });
-        });
-
-        // Плавный параллакс фоновых световых пятен при движении указателя
-        window.addEventListener("mousemove", (event) => {
-          const normX = (event.clientX / window.innerWidth - 0.5) * 2;
-          const normY = (event.clientY / window.innerHeight - 0.5) * 2;
-
-          if (spotPurple) {
-            spotPurple.style.transform = `translate3d(${normX * 18}px, ${normY * 14}px, 0)`;
-          }
-          if (spotTeal) {
-            spotTeal.style.transform = `translate3d(${normX * -14}px, ${normY * 16}px, 0)`;
-          }
-          if (spotCyan) {
-            spotCyan.style.transform = `translate3d(${normX * 12}px, ${normY * -15}px, 0)`;
-          }
-        }, { passive: true });
-
-        // Переключение раскрывающихся панелей «Подробнее»
-        document.querySelectorAll(".toggle-details").forEach((btn) => {
-          btn.addEventListener("click", (event) => {
-            event.stopPropagation();
-            const panelId = btn.getAttribute("data-panel");
-            const cardId = btn.getAttribute("data-card");
-            const panel = document.getElementById(panelId);
-            const card = document.getElementById(cardId);
-            if (!panel) return;
-
-            const isOpen = panel.classList.toggle("open");
-            btn.setAttribute("aria-expanded", String(isOpen));
-            triggerHaptic("impact", "light");
-
-            const labelSpan = btn.querySelector("span");
-            if (labelSpan) {
-              labelSpan.textContent = isOpen ? "Скрыть" : "Подробнее";
-            }
-            if (card) {
-              card.classList.toggle("is-selected", isOpen);
-            }
-
-            const trackName = card ? card.getAttribute("data-track") : "раздела";
-            setStatus(
-              isOpen ? `Раскрыто описание для направления «${trackName}».` : `Описание для «${trackName}» свёрнуто.`,
-              isOpen ? "Открыто" : "Свёрнуто",
-              card && card.classList.contains("card-cyan") ? "#22D3EE" : "#C084FC"
-            );
-          });
-        });
-
-        // Обработка нажатий на главные кнопки с HapticFeedback и отправкой данных в Telegram при необходимости
-        document.querySelectorAll(".action-launch").forEach((btn) => {
-          btn.addEventListener("click", (event) => {
-            event.stopPropagation();
-            const target = btn.getAttribute("data-target");
-            triggerHaptic("impact", "medium");
-
-            if (target === "Crypto Magnet") {
-              setStatus("Запущен сценарий Crypto Magnet - подготовка перехода внутри Telegram Mini App.", "Crypto Magnet", "#22D3EE");
-              if (tg && typeof tg.sendData === "function") {
-                try {
-                  tg.sendData(JSON.stringify({ action: "launch", section: "Crypto Magnet" }));
-                } catch (_) {
-                  // sendData работает только при запуске через кнопку клавиатуры бота
-                }
-              }
-            } else {
-              setStatus("Запущен сценарий Партнёрство - открыт обзор направлений 100% дохода, Apex Era и SandBox.", "Партнёрство", "#C084FC");
-              if (tg && typeof tg.sendData === "function") {
-                try {
-                  tg.sendData(JSON.stringify({ action: "launch", section: "Партнёрство" }));
-                } catch (_) {
-                  // sendData работает только при запуске через кнопку клавиатуры бота
-                }
-              }
-            }
-          });
-        });
-      } catch (err) {
-        console.error("Ошибка инициализации Telegram Mini App:", err);
+    function applyTheme(theme) {
+      htmlRoot.setAttribute("data-theme", theme);
+      if (theme === "light") {
+        themeIcon.textContent = "🌙";
+        themeLabel.textContent = "Тёмная";
+      } else {
+        themeIcon.textContent = "☀️";
+        themeLabel.textContent = "Светлая";
       }
+      try { localStorage.setItem("magnet_theme", theme); } catch (e) {}
+    }
+
+    const savedTheme = (() => {
+      try { return localStorage.getItem("magnet_theme"); } catch (e) { return null; }
     })();
+    applyTheme(savedTheme === "light" ? "light" : "dark");
+
+    themeToggleBtn.addEventListener("click", () => {
+      hapticImpact("light");
+      const current = htmlRoot.getAttribute("data-theme");
+      applyTheme(current === "dark" ? "light" : "dark");
+    });
+
+    // Цветные плашки разделов в строгом порядке навигации канала
+    const TOPICS = [
+      { name: "Презентация Magnet в PDF", tone: "cyan" },
+      { name: "Общая информация", tone: "purple" },
+      { name: "Партнёрские программы", tone: "fuchsia" },
+      { name: "Аирдроп", tone: "teal" },
+      { name: "Токены Magnet, Boost и NFT", tone: "indigo" },
+      { name: "Инструкции, как подключить кошелёк", tone: "cyan" },
+      { name: "Экосистема Magnet", tone: "purple" },
+      { name: "Обучение", tone: "teal" }
+    ];
+
+    const TOPIC_ORDER = TOPICS.map(t => t.name);
+    const TOPIC_TONE_MAP = Object.fromEntries(TOPICS.map(t => [t.name, t.tone]));
+
+    const ITEMS = [
+      // === ПРЕЗЕНТАЦИЯ MAGNET В PDF ===
+      {
+        category: "Презентация Magnet в PDF",
+        title: "Презентация Magnet в PDF",
+        short: "Полный обзор возможностей блокчейн-платформы, продуктов и партнерских программ в одном файле.",
+        whatIs: "Официальный презентационный документ, в котором наглядно собраны ключевые направления экосистемы Magnet, логика взаимодействия токенов и возможности для участников.",
+        howItWorks: [
+          "Подходит для первого знакомства с масштабом проекта.",
+          "Удобно использовать как шпаргалку при изучении разделов платформы."
+        ],
+        links: [{ label: "Открыть пост с PDF в канале", url: "https://t.me/magnet_k/705" }]
+      },
+
+      // === ОБЩАЯ ИНФОРМАЦИЯ ===
+      {
+        category: "Общая информация",
+        title: "О Magnet",
+        short: "Блокчейн-система для обучения, пассивного и активного дохода в криптовалюте.",
+        whatIs: "Magnet - это развивающаяся блокчейн-экосистема, объединяющая образовательные программы, финансовые инструменты, игровые механики и сразу три партнерские программы на одной платформе.",
+        howItWorks: [
+          "Обучение в формате Learn to Earn, где за освоение материала начисляется криптовалюта.",
+          "Инструменты для получения дохода: стейкинг, фарминг, арбитраж, ставки и дивиденды.",
+          "Партнерские программы для масштабирования дохода и развития команды."
+        ],
+        links: [{ label: "Подробнее в канале", url: "https://t.me/magnet_k/759" }]
+      },
+      {
+        category: "Общая информация",
+        title: "Философия Magnet",
+        short: "Принципы построения экосистемы, распределение ценности и долгосрочная стратегия.",
+        whatIs: "Философия проекта строится вокруг прозрачности блокчейн-технологий, доступности криптоинструментов для новичков и справедливого распределения вознаграждений внутри сообщества.",
+        howItWorks: [
+          "Снижение порога входа в мир криптовалют через понятное обучение и простые механики.",
+          "Связка всех продуктов единой внутренней экономикой токенов."
+        ],
+        links: [{ label: "Подробнее в канале", url: "https://t.me/magnet_k/825" }]
+      },
+      {
+        category: "Общая информация",
+        title: "Об основателе и команде разработчиков",
+        short: "Информация о создателях, компетенциях команды и технической реализации проекта.",
+        whatIs: "Раздел, раскрывающий бэкграунд основателя и команды инженеров, которые проектируют архитектуру, смарт-контракты и пользовательские сервисы Magnet.",
+        howItWorks: [
+          "Помогает оценить опыт команды и подход к развитию блокчейн-инфраструктуры."
+        ],
+        links: [{ label: "Подробнее в канале", url: "https://t.me/magnet_k/838?single" }]
+      },
+      {
+        category: "Общая информация",
+        title: "Аудиты и смарт-контракты",
+        short: "Проверка безопасности кода и прозрачность операций на блокчейне.",
+        whatIs: "Смарт-контракты автоматизируют начисления и распределение средств без ручного вмешательства, а независимые аудиты подтверждают корректность и безопасность их работы.",
+        howItWorks: [
+          "Все ключевые транзакции и правила распределения фиксируются в блокчейне.",
+          "Публичные отчеты аудиторов позволяют проверить надежность архитектуры."
+        ],
+        links: [{ label: "Подробнее в канале", url: "https://t.me/magnet_k/895" }]
+      },
+
+      // === ПАРТНЁРСКИЕ ПРОГРАММЫ ===
+      {
+        category: "Партнёрские программы",
+        title: "100% дохода",
+        short: "Механика партнерской программы с распределением 100% дохода внутри системы.",
+        whatIs: "Модель вознаграждения, при которой весь объем поступающих средств по направлению распределяется между участниками программы согласно правилам маркетинга.",
+        howItWorks: [
+          "Прозрачная система распределения начислений напрямую между участниками.",
+          "Позволяет быстро накапливать активы при активной работе."
+        ],
+        links: [{ label: "Подробнее в канале", url: "https://t.me/magnet_k/822" }]
+      },
+      {
+        category: "Партнёрские программы",
+        title: "Apex Era",
+        short: "Ключевое партнерское направление проекта Magnet для построения команды и дохода.",
+        whatIs: "Apex Era - одно из базовых партнерских направлений внутри экосистемы Magnet, ориентированное на активное развитие структуры и получение вознаграждений за оборот и активность.",
+        howItWorks: [
+          "Позволяет получать партнерские начисления уже на текущем этапе развития платформы.",
+          "Интегрировано с общими инструментами продвижения и учета в Magnet."
+        ],
+        links: [{ label: "Подробнее в канале", url: "https://t.me/magnet_k/823" }]
+      },
+      {
+        category: "Партнёрские программы",
+        title: "SandBox",
+        short: "Направление SandBox в экосистеме Magnet: механика участия и особенности.",
+        whatIs: "Специализированный модуль партнерской архитектуры Magnet со своими правилами взаимодействия и начисления бонусов.",
+        howItWorks: [
+          "Дополняет основную партнерскую линейку и расширяет варианты участия в экосистеме."
+        ],
+        links: [{ label: "Подробнее в канале", url: "https://t.me/magnet_k/824" }]
+      },
+      {
+        category: "Партнёрские программы",
+        title: "Третья партнерская программа",
+        status: "В разработке",
+        short: "Новое партнерское направление экосистемы Magnet, готовящееся к запуску.",
+        whatIs: "Третий контур партнерской системы Magnet, который дополнит две уже действующие программы и создаст дополнительный источник вознаграждений.",
+        howItWorks: [
+          "Находится на этапе разработки и тестирования перед релизом."
+        ],
+        links: []
+      },
+      {
+        category: "Партнёрские программы",
+        title: "Крафтинг",
+        short: "Прокачка возможностей инструментов и рост потенциала дохода за счет Unit Coin.",
+        whatIs: "Крафтинг - это механика улучшения и расширения параметров ваших инструментов на платформе с помощью накопленных Unit Coin.",
+        howItWorks: [
+          "За каждый потраченный доллар на платформе вам начисляются Unit Coin.",
+          "Вы тратите Unit Coin на крафтинг, чтобы усиливать инструменты и увеличивать возможности дохода."
+        ],
+        links: [{ label: "Подробнее в канале", url: "https://t.me/magnet_k/821" }]
+      },
+
+      // === АИРДРОП ===
+      {
+        category: "Аирдроп",
+        title: "Регистрация в Crypto Magnet",
+        short: "Быстрый старт в боте Crypto Magnet для участия в Аирдропе и формирования команды.",
+        whatIs: "Точка входа в мини-приложение Crypto Magnet, где участники запускают активности, собирают награды Аирдропа и приглашают партнеров.",
+        howItWorks: [
+          "Перейдите в бот по кнопке ниже или через верхнюю кнопку «Регистрация в Crypto Magnet».",
+          "Начните накапливать баллы и награды без вложений."
+        ],
+        links: [{ label: "Открыть бота Crypto Magnet", url: "https://t.me/Magnet_Crypto_bot/start?startapp=66dc834497ac04a0545eceed" }]
+      },
+      {
+        category: "Аирдроп",
+        title: "Аирдроп",
+        short: "Получение новой перспективной криптовалюты без вложений за активность.",
+        whatIs: "Аирдроп - это бесплатная раздача токенов ранним участникам и активным пользователям экосистемы до или во время выхода монеты на широкий рынок.",
+        howItWorks: [
+          "Вы регистрируетесь в Crypto Magnet и выполняете простые действия.",
+          "Накапливаете награды без финансовых вложений до этапа листинга."
+        ],
+        links: [{ label: "Подробнее в канале", url: "https://t.me/magnet_k/831" }]
+      },
+      {
+        category: "Аирдроп",
+        title: "Листинг (появление на биржах)",
+        short: "Выход токена на криптовалютные биржи и формирование рыночной ликвидности.",
+        whatIs: "Листинг - это добавление токена в список торгуемых активов на децентрализованных (DEX) и централизованных (CEX) криптобиржах.",
+        howItWorks: [
+          "После листинга у токена появляется свободный рыночный курс.",
+          "Участники получают возможность покупать, продавать или использовать токен в биржевых парах."
+        ],
+        links: [{ label: "Подробнее в канале", url: "https://t.me/magnet_k/813" }]
+      },
+
+      // === ТОКЕНЫ MAGNET, BOOST И NFT ===
+      {
+        category: "Токены Magnet, Boost и NFT",
+        title: "Токен Magnet (MGT)",
+        short: "Основной утилитарный токен экосистемы Magnet для стейкинга, фарминга и сервисов.",
+        whatIs: "MGT - базовый цифровой актив платформы Magnet, связывающий финансовые продукты, программы вознаграждений и внутренние расчеты.",
+        howItWorks: [
+          "Используется в стейкинге и пулах ликвидности (фарминге).",
+          "Служит ключевым активом для взаимодействия с сервисами экосистемы."
+        ],
+        links: [{ label: "Подробнее в канале", url: "https://t.me/magnet_k/906" }]
+      },
+      {
+        category: "Токены Magnet, Boost и NFT",
+        title: "Токен Pulse",
+        short: "Внутренняя валюта для прокачки NFT, получаемая за активность в программах.",
+        whatIs: "Pulse - специальный игровой и утилитарный токен внутри экосистемы Magnet, предназначенный для развития и усиления NFT-активов.",
+        howItWorks: [
+          "Начисляется за активность в программах, участие в лотереях и аирдропах.",
+          "Тратится на прокачку NFT и участие в отдельных активностях (например, Колесе фортуны)."
+        ],
+        links: [{ label: "Подробнее в канале", url: "https://t.me/magnet_k/516" }]
+      },
+      {
+        category: "Токены Magnet, Boost и NFT",
+        title: "Токен xMGT",
+        short: "Специальный токен внутри экосистемы Magnet с расширенной утилитарной ролью.",
+        whatIs: "Дополнительный токен экосистемы Magnet, задействованный во внутренних механиках распределения и доступа к функциям платформы.",
+        howItWorks: [
+          "Работает в связке с основным токеном MGT внутри смарт-контрактов экосистемы."
+        ],
+        links: []
+      },
+      {
+        category: "Токены Magnet, Boost и NFT",
+        title: "Токен Unit (Unit Coin)",
+        short: "Бонусные монеты за каждый потраченный доллар на платформе для крафтинга.",
+        whatIs: "Unit Coin - это внутренняя расчетная единица активности: она автоматически начисляется за каждый доллар, потраченный на платформе Magnet.",
+        howItWorks: [
+          "Вы пользуетесь продуктами платформы - на баланс начисляются Unit Coin.",
+          "Накопленные Unit Coin применяются в крафтинге для расширения возможностей каждого инструмента и увеличения потенциала дохода."
+        ],
+        links: []
+      },
+      {
+        category: "Токены Magnet, Boost и NFT",
+        title: "Magnet NFT",
+        short: "Прокачиваемые NFT-активы, открывающие доступ к продуктам и повышенному % дохода.",
+        whatIs: "Magnet NFT - это цифровые активы с уровнем прогресса: чем выше уровень вашего NFT, тем больше привилегий и повышенных процентов дохода вам доступно.",
+        howItWorks: [
+          "Вы прокачиваете свой NFT с помощью токенов Pulse.",
+          "По мере роста уровня открываются новые продукты платформы и растут процентные ставки дохода."
+        ],
+        links: [{ label: "Подробнее в канале", url: "https://t.me/magnet_k/829" }]
+      },
+      {
+        category: "Токены Magnet, Boost и NFT",
+        title: "Magnet Boost",
+        short: "Механика ускорения и усиления показателей внутри продуктов Magnet.",
+        whatIs: "Инструмент бустинга, позволяющий повысить эффективность работы выбранных направлений и быстрее достигать целевых уровней.",
+        howItWorks: [
+          "Активируется внутри платформы для усиления базовых параметров доходности или скорости начислений."
+        ],
+        links: []
+      },
+
+      // === ИНСТРУКЦИИ, КАК ПОДКЛЮЧИТЬ КОШЕЛЁК ===
+      {
+        category: "Инструкции, как подключить кошелёк",
+        title: "Инструкции, как подключить кошелёк",
+        short: "Пошаговая инструкция по привязке криптокошелька для работы с платформой.",
+        whatIs: "Криптокошелёк - ваш личный ключ для входа на платформу Magnet, хранения токенов, NFT и получения начислений.",
+        howItWorks: [
+          "Установите поддерживаемый Web3-кошелёк и надежно сохраните сид-фразу.",
+          "Подключите кошелёк к сайту Magnet по инструкции из канала, чтобы открыть доступ ко всем функциям."
+        ],
+        links: [{ label: "Открыть инструкцию в канале", url: "https://t.me/magnet_k/819" }]
+      },
+
+      // === ЭКОСИСТЕМА MAGNET ===
+      {
+        category: "Экосистема Magnet",
+        title: "Экосистема Magnet (обзор продуктов)",
+        short: "Продукты и инструменты Magnet для обучения, заработка и продвижения + три партнерские программы.",
+        whatIs: "Экосистема Magnet объединяет десятки взаимосвязанных сервисов: от простых заданий и лотерей до децентрализованной биржи, ИИ-ассистентов и арбитражных инструментов.",
+        howItWorks: [
+          "Каждый участник может выбрать инструменты под свой уровень опыта - от старта без вложений до работы с капиталом."
+        ],
+        links: [{ label: "Подробнее в канале", url: "https://t.me/magnet_k/32" }]
+      },
+      {
+        category: "Экосистема Magnet",
+        title: "Crypto Magnet",
+        short: "Инструмент для построения команды и получения Аирдропа.",
+        whatIs: "Crypto Magnet - удобная точка входа в экосистему прямо внутри Telegram, где можно копить награды к аирдропу и приглашать друзей.",
+        howItWorks: [
+          "Запускается в один клик через Telegram-бота.",
+          "Позволяет формировать команду ещё до полноценного погружения в сложные DeFi-инструменты."
+        ],
+        links: [{ label: "Подробнее в канале", url: "https://t.me/magnet_k/617" }]
+      },
+      {
+        category: "Экосистема Magnet",
+        title: "Колесо фортуны",
+        short: "Крутите колесо (бесплатно или за Pulse) и выигрывайте криптовалюту, NFT или статусы.",
+        whatIs: "Колесо фортуны - интерактивный розыгрыш призов, в котором можно участвовать бесплатно (за регулярную активность) или за внутренние токены Pulse.",
+        howItWorks: [
+          "Вы запускаете вращение колеса и сразу видите выпавший приз.",
+          "Среди наград: криптовалюта, NFT-активы, токены Pulse и повышение статусов."
+        ],
+        links: [{ label: "Подробнее в канале", url: "https://t.me/magnet_k/903" }]
+      },
+      {
+        category: "Экосистема Magnet",
+        title: "Секретные боксы",
+        short: "Игровая механика с получением случайных наград и бонусов внутри платформы.",
+        whatIs: "Секретные боксы - геймифицированный инструмент получения случайных призов внутри экосистемы Magnet.",
+        howItWorks: [
+          "Открывая бокс, участник получает случайный набор токенов, бонусов или игровых предметов."
+        ],
+        links: []
+      },
+      {
+        category: "Экосистема Magnet",
+        title: "Академия и Learn to Earn (Учись и зарабатывай)",
+        short: "Вам платят крипту за обучение: просмотр уроков и прохождение тестов.",
+        whatIs: "Образовательная академия Magnet, построенная по модели Learn to Earn (L2E), где ваши знания и время напрямую поощряются криптовалютными наградами.",
+        howItWorks: [
+          "Вы изучаете структурированные уроки по криптовалюте и экосистеме Magnet.",
+          "Проходите проверочные тесты и получаете за это реальные начисления в крипте."
+        ],
+        links: [{ label: "Подробнее в канале", url: "https://t.me/magnet_k/76?single" }]
+      },
+      {
+        category: "Экосистема Magnet",
+        title: "Биржа труда",
+        short: "Вы получаете процент, когда новички выполняют простые задания на платформе.",
+        whatIs: "Биржа труда - это площадка микрозаданий внутри Magnet, где новички могут заработать первые награды за простые действия, а пригласившие их участники получают процент от выполнения.",
+        howItWorks: [
+          "Новички выполняют понятные задания (подписки, просмотры, тесты, активности).",
+          "Вам начисляется партнерский процент за выполненные ими задачи."
+        ],
+        links: []
+      },
+      {
+        category: "Экосистема Magnet",
+        title: "Vip Аккаунт",
+        short: "Расширенные привилегии и дополнительные возможности для активных участников.",
+        whatIs: "VIP-аккаунт открывает расширенные возможности на платформе и дополнительные преимущества при работе с инструментами Magnet.",
+        howItWorks: [
+          "Повышает комфорт и эффективность участия в продуктах экосистемы."
+        ],
+        links: [{ label: "Подробнее в канале", url: "https://t.me/magnet_k/902" }]
+      },
+      {
+        category: "Экосистема Magnet",
+        title: "CryptoDo",
+        short: "Конструктор блокчейн-решений и смарт-контрактов без программирования.",
+        whatIs: "No-code платформа для создания собственных токенов, смарт-контрактов и блокчейн-приложений в визуальном интерфейсе.",
+        howItWorks: [
+          "Позволяет запускать Web3-продукты за считанные минуты без найма команды разработчиков."
+        ],
+        links: [{ label: "Подробнее в канале", url: "https://t.me/magnet_k/65" }]
+      },
+      {
+        category: "Экосистема Magnet",
+        title: "Блокчейн-лотереи",
+        short: "Прозрачные розыгрыши на блокчейне с проверяемой честностью.",
+        whatIs: "Сервис лотерей на базе смарт-контрактов, где результаты розыгрышей определяются алгоритмом блокчейна.",
+        howItWorks: [
+          "Участники приобретают билеты и могут выигрывать криптовалюту и токены Pulse."
+        ],
+        links: [{ label: "Подробнее в канале", url: "https://t.me/magnet_k/77" }]
+      },
+      {
+        category: "Экосистема Magnet",
+        title: "Конструктор Блокчейн-лотерей",
+        short: "Инструмент для создания собственных блокчейн-лотерей и розыгрышей.",
+        whatIs: "Конструктор, позволяющий участникам запускать собственные лотереи в экосистеме Magnet без сложной технической настройки.",
+        howItWorks: [
+          "Вы задаете параметры розыгрыша, а смарт-контракт обеспечивает прозрачность проведения."
+        ],
+        links: []
+      },
+      {
+        category: "Экосистема Magnet",
+        title: "Betting (ставки на курс криптовалют)",
+        short: "Прогнозирование и ставки на движение курсов криптовалют.",
+        whatIs: "Инструмент для тех, кто следит за рынком криптовалют и готов прогнозировать рост или снижение цены выбранного актива на заданном интервале.",
+        howItWorks: [
+          "Выбираете торговую пару, направление движения курса и фиксируете прогноз."
+        ],
+        links: [{ label: "Подробнее в канале", url: "https://t.me/magnet_k/86" }]
+      },
+      {
+        category: "Экосистема Magnet",
+        title: "Арбитраж криптовалюты",
+        short: "Заработок на разнице курсов криптовалютных активов на разных площадках.",
+        whatIs: "Арбитражный модуль экосистемы Magnet, автоматизирующий поиск и реализацию ценовых расхождений между биржами и пулами ликвидности.",
+        howItWorks: [
+          "Алгоритм отслеживает разницу курсов и совершает сделки по покупке дешевле и продаже дороже.",
+          "Часть оборота участвует в формировании общих дивидендов экосистемы."
+        ],
+        links: [{ label: "Подробнее в канале", url: "https://t.me/magnet_k/89" }]
+      },
+      {
+        category: "Экосистема Magnet",
+        title: "DEX биржа",
+        short: "Децентрализованная биржа экосистемы Magnet для прямого обмена токенов.",
+        whatIs: "DEX (Decentralized Exchange) - биржа без посредников, где обмен токенов происходит напрямую через ваш криптокошелёк и смарт-контракты.",
+        howItWorks: [
+          "Вы сохраняете полный контроль над своими средствами в кошельке.",
+          "Быстрый обмен токенов экосистемы и популярных криптовалют."
+        ],
+        links: [{ label: "Подробнее в канале", url: "https://t.me/magnet_k/904" }]
+      },
+      {
+        category: "Экосистема Magnet",
+        title: "Фарминг и стейкинг",
+        short: "Блокировка токенов Magnet или NFT для регулярных наград и участие в пулах фарминга.",
+        whatIs: "В стейкинге вы блокируете токены Magnet или NFT и регулярно получаете награды в крипте; в фарминге - «замораживаете» токены в пулах ликвидности и получаете токены других криптопроектов (новых игр или стартапов).",
+        howItWorks: [
+          "Стейкинг: удерживаете MGT или NFT на платформе -> получаете регулярные начисления.",
+          "Фарминг: предоставляете ликвидность -> автоматически зарабатываете токены партнерских криптопроектов."
+        ],
+        links: [{ label: "Подробнее в канале", url: "https://t.me/magnet_k/524" }]
+      },
+      {
+        category: "Экосистема Magnet",
+        title: "Инструменты автоматизации, работы с трафиком на базе ИИ",
+        short: "Софт на базе ИИ для продвижения и трафика: Telegram soft, WhatsApp soft и Twitter soft.",
+        whatIs: "Набор программных инструментов для автоматизации привлечения трафика, коммуникаций и масштабирования партнерских сетей в ключевых соцсетях и мессенджерах.",
+        howItWorks: [
+          "Помогает автоматизировать рутинные действия по поиску и прогреву аудитории в Telegram, WhatsApp и Twitter (X)."
+        ],
+        links: [{ label: "Подробнее в канале", url: "https://t.me/magnet_k/531" }]
+      },
+      {
+        category: "Экосистема Magnet",
+        title: "Magnet Vip account",
+        short: "Расширенный VIP-формат участия с дополнительными возможностями в экосистеме.",
+        whatIs: "Дополнительный обзор возможностей и преимуществ VIP-аккаунта в экосистеме Magnet.",
+        howItWorks: [
+          "Открывает усиленные условия работы с инструментами платформы."
+        ],
+        links: [{ label: "Подробнее в канале", url: "https://t.me/magnet_k/826" }]
+      },
+      {
+        category: "Экосистема Magnet",
+        title: "Smart Link ссылка",
+        short: "Умная реферальная ссылка для удобного приглашения партнеров и отслеживания переходов.",
+        whatIs: "Smart Link - интеллектуальная ссылка, которая корректно направляет пользователя на нужную страницу или бот и закрепляет его за вами в партнерской системе.",
+        howItWorks: [
+          "Упрощает онбординг новичков и повышает конверсию из просмотра в регистрацию."
+        ],
+        links: [{ label: "Подробнее в канале", url: "https://t.me/magnet_k/830" }]
+      },
+      {
+        category: "Экосистема Magnet",
+        title: "AI-invest assistant",
+        short: "Инвестиционный помощник на базе искусственного интеллекта.",
+        whatIs: "ИИ-ассистент, помогающий анализировать рыночную ситуацию, подбирать подходящие стратегии и ориентироваться в инструментах платформы.",
+        howItWorks: [
+          "Анализирует данные и подсказывает рациональные сценарии действий под ваши задачи."
+        ],
+        links: [{ label: "Подробнее в канале", url: "https://t.me/magnet_k/810" }]
+      },
+      {
+        category: "Экосистема Magnet",
+        title: "LandNFT и вышки",
+        short: "Земельные NFT-активы и инфраструктурные вышки в экосистеме Magnet.",
+        whatIs: "LandNFT и вышки - это особый класс цифровых активов экосистемы, связанный с владением виртуальной инфраструктурой и получением вознаграждений.",
+        howItWorks: [
+          "Владельцы земельных NFT и вышек участвуют в распределении профильных наград экосистемы."
+        ],
+        links: [{ label: "Подробнее в канале", url: "https://t.me/magnet_k/905" }]
+      },
+      {
+        category: "Экосистема Magnet",
+        title: "Index Magnet",
+        short: "Индексный криптоинструмент экосистемы Magnet.",
+        whatIs: "Index Magnet - индексный продукт, объединяющий несколько перспективных криптоактивов в одном инструменте, чтобы снизить риски одного токена.",
+        howItWorks: [
+          "Позволяет инвестировать сразу в сбалансированный портфель вместо покупки каждой монеты вручную."
+        ],
+        links: [{ label: "Подробнее в канале", url: "https://t.me/magnet_k/907" }]
+      },
+      {
+        category: "Экосистема Magnet",
+        title: "Дивиденды от мирового оборота Magnet",
+        short: "Процент от всех транзакций в экосистеме (арбитраж, ставки и др.) распределяется автоматически.",
+        whatIs: "Механизм пассивного распределения части прибыли от работы всех продуктов платформы (арбитража, ставок, комиссий и других сервисов).",
+        howItWorks: [
+          "Процент от транзакций всей экосистемы формирует общий пул.",
+          "Средства из пула автоматически распределяются между участниками и командой."
+        ],
+        links: []
+      },
+      {
+        category: "Экосистема Magnet",
+        title: "NFT Marketplace",
+        short: "Площадка для покупки, продажи и обмена NFT-активов экосистемы.",
+        whatIs: "Специализированный маркетплейс экосистемы, где участники могут свободно выставлять на продажу или приобретать нужные NFT-активы.",
+        howItWorks: [
+          "Позволяет монетизировать прокачанные NFT или купить готовый NFT нужного уровня у других участников."
+        ],
+        links: []
+      },
+      {
+        category: "Экосистема Magnet",
+        title: "Prediction Magnet - ставки на события",
+        short: "Платформа прогнозов и ставок на реальные и рыночные события (2 разбора в канале).",
+        whatIs: "Prediction Magnet - платформа прогнозов, где участники делают ставки на исход конкретных событий и получают вознаграждение при точном прогнозе.",
+        howItWorks: [
+          "Выбираете интересующее событие и вариант исхода.",
+          "Распределение выигрышей работает прозрачно на базе смарт-контрактов."
+        ],
+        links: [
+          { label: "Подробнее в канале · пост 1", url: "https://t.me/magnet_k/931?single" },
+          { label: "Подробнее в канале · пост 2", url: "https://t.me/magnet_k/934" }
+        ]
+      },
+
+      // === ОБУЧЕНИЕ ===
+      {
+        category: "Обучение",
+        title: "Криптословарик",
+        short: "Базовый словарь криптовалютных терминов для уверенного старта новичков.",
+        whatIs: "Подборка ключевых понятий мира блокчейна, кошельков, токенов и DeFi, объясненных простым человеческим языком.",
+        howItWorks: [
+          "Помогает новичкам быстро освоить терминологию и не путаться в инструкциях."
+        ],
+        links: [{ label: "Подробнее в канале", url: "https://t.me/magnet_k/393" }]
+      }
+    ];
+
+    const categories = ["Все разделы", ...TOPIC_ORDER];
+    let activeCategory = "Все разделы";
+    let searchQuery = "";
+    const collapsedTopics = new Set(TOPIC_ORDER);
+    const expandedCards = new Set();
+
+    const tabsEl = document.getElementById("tabs");
+    const contentEl = document.getElementById("content");
+    const searchInput = document.getElementById("searchInput");
+    const expandAllBtn = document.getElementById("expandAllBtn");
+    const collapseAllBtn = document.getElementById("collapseAllBtn");
+
+    function openTelegramLink(url) {
+      hapticImpact("medium");
+      if (tg && url.startsWith("https://t.me/")) {
+        tg.openTelegramLink(url);
+      } else if (tg) {
+        tg.openLink(url);
+      } else {
+        window.open(url, "_blank");
+      }
+    }
+
+    function renderTabs() {
+      tabsEl.innerHTML = "";
+      categories.forEach(cat => {
+        const btn = document.createElement("button");
+        btn.className = "tab" + (cat === activeCategory ? " active" : "");
+        btn.textContent = cat;
+        btn.onclick = () => {
+          hapticImpact("light");
+          activeCategory = cat;
+          if (cat !== "Все разделы") {
+            collapsedTopics.delete(cat);
+          }
+          renderTabs();
+          renderGroupedContent();
+        };
+        tabsEl.appendChild(btn);
+      });
+    }
+
+    function createCardElement(item, cardKey) {
+      const isOpen = expandedCards.has(cardKey);
+      const card = document.createElement("div");
+      card.className = "card" + (isOpen ? " open" : "");
+
+      const hasPosts = item.links && item.links.length > 0;
+      const postHint = hasPosts
+        ? (item.links.length > 1 ? `В базе + ${item.links.length} поста` : "В базе + пост в канале")
+        : "В базе знаний";
+
+      const stepsHtml = (item.howItWorks || [])
+        .map(step => `<li>${step}</li>`)
+        .join("");
+
+      const linksHtml = hasPosts
+        ? item.links.map(l => `<a class="channel-btn" href="${l.url}" data-url="${l.url}">${l.label} -></a>`).join("")
+        : `<div class="channel-btn disabled">Подробный пост в канале готовится</div>`;
+
+      card.innerHTML = `
+        <div class="card-summary">
+          <div class="card-top">
+            <div class="card-title">${item.title}</div>
+            <span class="card-badge ${item.status ? 'soon' : ''}">${item.status || "База знаний"}</span>
+          </div>
+          <div class="card-short">${item.short}</div>
+          <div class="card-footer">
+            <span class="expand-label">${isOpen ? "Свернуть разбор ▲" : "Раскрыть разбор ▼"}</span>
+            <span class="post-indicator">${postHint}</span>
+          </div>
+        </div>
+        <div class="card-details">
+          <div class="kb-block">
+            <div class="kb-label">Что это простыми словами</div>
+            <div class="kb-text">${item.whatIs}</div>
+          </div>
+          ${stepsHtml ? `
+          <div class="kb-block">
+            <div class="kb-label">Как это работает и что даёт</div>
+            <ul class="kb-list">${stepsHtml}</ul>
+          </div>
+          ` : ""}
+          <div class="card-actions">
+            ${linksHtml}
+            <button class="collapse-btn" type="button">Свернуть карточку ▲</button>
+          </div>
+        </div>
+      `;
+
+      const toggleCard = () => {
+        hapticImpact("light");
+        if (expandedCards.has(cardKey)) {
+          expandedCards.delete(cardKey);
+        } else {
+          expandedCards.add(cardKey);
+        }
+        renderGroupedContent();
+      };
+
+      card.querySelector(".card-summary").addEventListener("click", toggleCard);
+      card.querySelector(".collapse-btn").addEventListener("click", (e) => {
+        e.stopPropagation();
+        hapticImpact("light");
+        expandedCards.delete(cardKey);
+        renderGroupedContent();
+      });
+
+      card.querySelectorAll("a.channel-btn").forEach(a => {
+        a.addEventListener("click", (e) => {
+          e.preventDefault();
+          e.stopPropagation();
+          openTelegramLink(a.getAttribute("data-url"));
+        });
+      });
+
+      return card;
+    }
+
+    function renderGroupedContent() {
+      const q = searchQuery.trim().toLowerCase();
+
+      const filtered = ITEMS.filter(item => {
+        const matchCat = activeCategory === "Все разделы" || item.category === activeCategory;
+        const matchSearch = !q ||
+          item.title.toLowerCase().includes(q) ||
+          item.short.toLowerCase().includes(q) ||
+          item.whatIs.toLowerCase().includes(q) ||
+          item.category.toLowerCase().includes(q);
+        return matchCat && matchSearch;
+      });
+
+      if (filtered.length === 0) {
+        contentEl.innerHTML = `<div class="empty">По запросу «${searchQuery}» ничего не найдено. Попробуйте другое слово или выберите «Все разделы».</div>`;
+        return;
+      }
+
+      contentEl.innerHTML = "";
+
+      const topicsToRender = activeCategory === "Все разделы"
+        ? TOPIC_ORDER
+        : [activeCategory];
+
+      topicsToRender.forEach(topicName => {
+        const topicItems = filtered.filter(i => i.category === topicName);
+        if (topicItems.length === 0) return;
+
+        const isCollapsed = q ? false : collapsedTopics.has(topicName);
+        const tone = TOPIC_TONE_MAP[topicName] || "cyan";
+
+        const groupEl = document.createElement("div");
+        groupEl.className = "topic-group" + (isCollapsed ? " collapsed" : "");
+        groupEl.setAttribute("data-tone", tone);
+
+        const headerBtn = document.createElement("button");
+        headerBtn.type = "button";
+        headerBtn.className = "topic-header";
+        headerBtn.innerHTML = `
+          <div class="topic-header-left">
+            <span class="topic-chevron">▼</span>
+            <span class="topic-title">${topicName}</span>
+          </div>
+          <span class="topic-count">${topicItems.length} ${topicItems.length === 1 ? "пункт" : (topicItems.length < 5 ? "пункта" : "пунктов")}</span>
+        `;
+
+        headerBtn.addEventListener("click", () => {
+          hapticImpact("light");
+          if (collapsedTopics.has(topicName)) {
+            collapsedTopics.delete(topicName);
+          } else {
+            collapsedTopics.add(topicName);
+          }
+          renderGroupedContent();
+        });
+
+        const bodyEl = document.createElement("div");
+        bodyEl.className = "topic-body";
+
+        const listEl = document.createElement("div");
+        listEl.className = "cards";
+
+        topicItems.forEach((item, idx) => {
+          const cardKey = `${topicName}__${item.title}__${idx}`;
+          listEl.appendChild(createCardElement(item, cardKey));
+        });
+
+        bodyEl.appendChild(listEl);
+        groupEl.appendChild(headerBtn);
+        groupEl.appendChild(bodyEl);
+        contentEl.appendChild(groupEl);
+      });
+    }
+
+    expandAllBtn.addEventListener("click", () => {
+      hapticImpact("light");
+      TOPIC_ORDER.forEach(t => collapsedTopics.delete(t));
+      renderGroupedContent();
+    });
+
+    collapseAllBtn.addEventListener("click", () => {
+      hapticImpact("light");
+      TOPIC_ORDER.forEach(t => collapsedTopics.add(t));
+      expandedCards.clear();
+      renderGroupedContent();
+    });
+
+    searchInput.addEventListener("input", (e) => {
+      searchQuery = e.target.value;
+      renderGroupedContent();
+    });
+
+    document.querySelectorAll(".reg-btn").forEach(btn => {
+      btn.addEventListener("click", (e) => {
+        e.preventDefault();
+        openTelegramLink(btn.getAttribute("href"));
+      });
+    });
+
+    renderTabs();
+    renderGroupedContent();
   </script>
 </body>
 </html>
+```[cite: 4]
+
+Как обновить файл на GitHub:
+
+* Откройте ваш репозиторий `maryza7-magnet/magnet_mini_apps`, нажмите на `index.html`, затем на иконку карандаша (**Edit this file**) в правом верхнем углу окна кода.
+
+* Выделите весь старый текст (`Ctrl + A`), вставьте код выше (`Ctrl + V`) и нажмите зелёную кнопку **Commit changes**.
+
+* Через 1-2 минуты обновите ссылку GitHub Pages и проверьте запуск в Telegram — если что-то пойдёт не так, сразу напишите.
