@@ -22,8 +22,8 @@
       --glow-cyan: 0 6px 20px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.06);
       --glow-purple: 0 6px 22px rgba(0, 0, 0, 0.50), inset 0 1px 0 rgba(255, 255, 255, 0.07);
       --text-main: #FFFFFF;
-      --text-muted: rgba(255, 255, 255, 0.74);
-      --text-dim: rgba(255, 255, 255, 0.52);
+      --text-muted: rgba(255, 255, 255, 0.76);
+      --text-dim: rgba(255, 255, 255, 0.56);
       --title-grad: linear-gradient(90deg, #7DD3FC 0%, #C4B5FD 55%, #E879F9 100%);
       --cyan: #22D3EE;
       --cyan-light: #67E8F9;
@@ -53,8 +53,8 @@
       --glow-cyan: 0 6px 16px -6px rgba(2, 132, 199, 0.14);
       --glow-purple: 0 6px 16px -6px rgba(124, 58, 237, 0.14);
       --text-main: #0F172A;
-      --text-muted: rgba(15, 23, 42, 0.74);
-      --text-dim: rgba(15, 23, 42, 0.54);
+      --text-muted: rgba(15, 23, 42, 0.76);
+      --text-dim: rgba(15, 23, 42, 0.56);
       --title-grad: linear-gradient(90deg, #0284C7 0%, #6D28D9 60%, #A21CAF 100%);
       --cyan: #0284C7;
       --cyan-light: #0369A1;
@@ -71,7 +71,12 @@
     :root {
       --safe-top: env(safe-area-inset-top, 0px);
       --safe-bottom: env(safe-area-inset-bottom, 0px);
-      --nav-height: 64px;
+      --nav-height: 68px;
+      --fs-body: 14px;
+      --fs-card-title: 19px;
+      --fs-sub: 13px;
+      --fs-btn: 13px;
+      --fs-nav: 12px;
     }
 
     * {
@@ -86,12 +91,13 @@
       background-color: var(--bg-base);
       background-image: var(--bg-grad);
       color: var(--text-main);
-      line-height: 1.38;
+      font-size: var(--fs-body);
+      line-height: 1.42;
       min-height: 100dvh;
       overflow-x: hidden;
     }
 
-    /* Заставка: чистая дуга горизонта планеты и подъём к логотипу без вертикальных лучей и тяжёлых фильтров */
+    /* Заставка: чистая дуга горизонта планеты и подъём к логотипу */
     .splash-overlay {
       position: fixed;
       inset: 0;
@@ -205,7 +211,7 @@
       width: 100%;
       max-width: 540px;
       margin: 0 auto;
-      padding: calc(8px + var(--safe-top)) 12px calc(var(--nav-height) + 14px + var(--safe-bottom));
+      padding: calc(8px + var(--safe-top)) 12px calc(var(--nav-height) + 16px + var(--safe-bottom));
     }
 
     .app-topbar {
@@ -214,7 +220,7 @@
       justify-content: space-between;
       gap: 8px;
       margin-bottom: 8px;
-      min-height: 30px;
+      min-height: 32px;
     }
 
     .topbar-right {
@@ -228,12 +234,12 @@
       display: none;
       align-items: center;
       gap: 4px;
-      padding: 5px 10px;
+      padding: 6px 12px;
       border-radius: 999px;
       background: var(--purple-soft);
       border: 1px solid var(--border-purple);
       color: var(--text-main);
-      font-size: 11px;
+      font-size: 12px;
       font-weight: 700;
       cursor: pointer;
     }
@@ -246,12 +252,12 @@
       display: inline-flex;
       align-items: center;
       gap: 5px;
-      padding: 5px 10px;
+      padding: 6px 11px;
       border-radius: 999px;
       background: var(--surface-1);
       border: 1px solid var(--border-subtle);
       color: var(--text-main);
-      font-size: 11px;
+      font-size: 12px;
       font-weight: 700;
       cursor: pointer;
       white-space: nowrap;
@@ -264,7 +270,7 @@
     }
 
     .hero-box.home-spaced {
-      margin-bottom: 18px;
+      margin-bottom: 14px;
     }
 
     .hero-logo-link {
@@ -276,7 +282,7 @@
     }
 
     .hero-box.home-spaced .hero-logo-link {
-      margin-bottom: 14px;
+      margin-bottom: 10px;
     }
 
     .hero-logo-img {
@@ -309,17 +315,17 @@
     }
 
     .hero-intro-title {
-      font-size: 14px;
+      font-size: 15px;
       font-weight: 750;
       line-height: 1.38;
-      margin-bottom: 6px;
+      margin-bottom: 5px;
       background: var(--title-grad);
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
     }
 
     .hero-intro-sub {
-      font-size: 12.5px;
+      font-size: 13.5px;
       font-weight: 600;
       line-height: 1.38;
       color: var(--text-muted);
@@ -333,6 +339,27 @@
       display: block;
     }
 
+    /* Общая плашка РЕГИСТРАЦИЯ над двумя шагами */
+    .registration-group-box {
+      background: var(--surface-1);
+      border: 1px solid var(--border-purple);
+      border-radius: 20px;
+      padding: 12px;
+      box-shadow: var(--glow-purple);
+    }
+
+    .registration-group-title {
+      text-align: center;
+      font-size: 14px;
+      font-weight: 900;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      margin-bottom: 10px;
+      background: var(--title-grad);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
     .main-cards-stack {
       display: flex;
       flex-direction: column;
@@ -341,14 +368,14 @@
 
     .start-card {
       position: relative;
-      border-radius: 18px;
+      border-radius: 16px;
       padding: 13px 14px;
       border: 1px solid var(--border-subtle);
       overflow: hidden;
     }
 
     .start-card.cyan-card {
-      background: var(--surface-1);
+      background: var(--surface-2);
       border-color: var(--border-cyan);
       box-shadow: var(--glow-cyan);
     }
@@ -369,7 +396,7 @@
     }
 
     .step-label {
-      font-size: 10.5px;
+      font-size: 11.5px;
       font-weight: 800;
       letter-spacing: 0.08em;
       text-transform: uppercase;
@@ -381,7 +408,7 @@
       align-items: center;
       padding: 3px 9px;
       border-radius: 999px;
-      font-size: 10px;
+      font-size: 11px;
       font-weight: 700;
     }
 
@@ -398,9 +425,9 @@
     }
 
     .card-h2 {
-      font-size: 18px;
+      font-size: var(--fs-card-title);
       font-weight: 800;
-      line-height: 1.18;
+      line-height: 1.2;
       margin-bottom: 5px;
     }
 
@@ -427,7 +454,7 @@
     }
 
     .start-call-beam.cyan {
-      font-size: 12.5px;
+      font-size: var(--fs-sub);
       font-weight: 400;
       background: linear-gradient(90deg, #67E8F9 0%, #22D3EE 55%, #A5F3FC 100%);
       -webkit-background-clip: text;
@@ -435,7 +462,7 @@
     }
 
     .start-call-beam.purple {
-      font-size: 12.5px;
+      font-size: var(--fs-sub);
       font-weight: 400;
       background: linear-gradient(90deg, #C084FC 0%, #D8B4FE 50%, #F0ABFC 100%);
       -webkit-background-clip: text;
@@ -459,10 +486,10 @@
       align-items: center;
       justify-content: center;
       width: 100%;
-      padding: 8px 11px;
+      padding: 9px 12px;
       border-radius: 10px;
       text-decoration: none;
-      font-size: 12px;
+      font-size: var(--fs-btn);
       font-weight: 750;
       background: linear-gradient(90deg, #22D3EE 0%, #67E8F9 100%);
       color: var(--cyan-ink);
@@ -475,10 +502,10 @@
       align-items: center;
       justify-content: center;
       width: 100%;
-      padding: 8px 11px;
+      padding: 9px 12px;
       border-radius: 10px;
       text-decoration: none;
-      font-size: 12px;
+      font-size: var(--fs-btn);
       font-weight: 750;
       background: linear-gradient(90deg, #A78BFA 0%, #C084FC 55%, #F0ABFC 100%);
       color: #12081F;
@@ -491,12 +518,12 @@
       align-items: center;
       justify-content: center;
       width: 100%;
-      padding: 8px 11px;
+      padding: 9px 12px;
       border-radius: 10px;
       background: var(--surface-chip);
       border: 1px solid var(--border-subtle);
       color: var(--text-main);
-      font-size: 11.5px;
+      font-size: var(--fs-btn);
       font-weight: 650;
       cursor: pointer;
     }
@@ -509,9 +536,9 @@
       background: var(--surface-1);
       border: 1px solid var(--border-purple);
       border-radius: 16px;
-      padding: 12px;
+      padding: 13px;
       box-shadow: var(--glow-purple);
-      font-size: 12px;
+      font-size: var(--fs-body);
     }
 
     .detail-screen-card.cyan-mode {
@@ -519,13 +546,57 @@
       box-shadow: var(--glow-cyan);
     }
 
+    /* Компактная вёрстка для экрана Партнёрство, чтобы всё входило на экран */
+    .detail-screen-card.partner-compact {
+      padding: 11px 12px;
+      font-size: 12px;
+      line-height: 1.32;
+    }
+
+    .detail-screen-card.partner-compact .detail-title {
+      font-size: 16px;
+      margin-bottom: 5px;
+    }
+
+    .detail-screen-card.partner-compact .detail-lead {
+      font-size: 12px;
+      margin-bottom: 5px;
+    }
+
+    .detail-screen-card.partner-compact .detail-list-box {
+      padding: 7px 9px;
+      margin-bottom: 7px;
+    }
+
+    .detail-screen-card.partner-compact .detail-points {
+      font-size: 11.5px;
+      line-height: 1.32;
+    }
+
+    .detail-screen-card.partner-compact .detail-points li {
+      margin-bottom: 3px;
+    }
+
+    .detail-screen-card.partner-compact .anchor-box {
+      padding: 6px 9px;
+      margin-bottom: 7px;
+      font-size: 11px;
+      line-height: 1.3;
+    }
+
+    .detail-screen-card.partner-compact .btn-purple,
+    .detail-screen-card.partner-compact .btn-more {
+      padding: 7px 10px;
+      font-size: 12px;
+    }
+
     .detail-kicker {
-      font-size: 10px;
+      font-size: 11px;
       font-weight: 800;
       letter-spacing: 0.07em;
       text-transform: uppercase;
       color: var(--purple-light);
-      margin-bottom: 2px;
+      margin-bottom: 3px;
     }
 
     .detail-screen-card.cyan-mode .detail-kicker {
@@ -533,35 +604,35 @@
     }
 
     .detail-title {
-      font-size: 16px;
+      font-size: 18px;
       font-weight: 800;
-      margin-bottom: 7px;
+      margin-bottom: 8px;
     }
 
     .detail-lead {
-      font-size: 11.5px;
-      line-height: 1.35;
+      font-size: var(--fs-body);
+      line-height: 1.38;
       color: var(--text-main);
-      margin-bottom: 6px;
+      margin-bottom: 8px;
     }
 
     .detail-list-box {
       background: var(--surface-chip);
       border: 1px solid var(--border-subtle);
-      border-radius: 11px;
-      padding: 8px 10px;
-      margin-bottom: 8px;
+      border-radius: 12px;
+      padding: 9px 11px;
+      margin-bottom: 10px;
     }
 
     .detail-points {
-      padding-left: 15px;
-      font-size: 11.5px;
-      line-height: 1.35;
+      padding-left: 16px;
+      font-size: 13.5px;
+      line-height: 1.4;
       color: var(--text-muted);
     }
 
     .detail-points li {
-      margin-bottom: 4px;
+      margin-bottom: 5px;
     }
 
     .detail-points li:last-child {
@@ -574,8 +645,8 @@
       border-radius: 5px;
       font-weight: 800;
       color: #FFFFFF;
-      background: rgba(192, 132, 252, 0.28);
-      border: 1px solid rgba(216, 180, 254, 0.55);
+      background: rgba(192, 132, 252, 0.30);
+      border: 1px solid rgba(216, 180, 254, 0.58);
     }
 
     :root[data-theme="light"] .stat-highlight {
@@ -588,10 +659,10 @@
       background: var(--surface-chip);
       border: 1px dashed var(--border-subtle);
       border-radius: 10px;
-      padding: 7px 10px;
-      margin-bottom: 8px;
-      font-size: 11px;
-      line-height: 1.34;
+      padding: 8px 11px;
+      margin-bottom: 10px;
+      font-size: 12.5px;
+      line-height: 1.38;
       color: var(--text-dim);
       word-break: break-word;
     }
@@ -603,7 +674,7 @@
     .detail-actions-col {
       display: grid;
       grid-template-columns: 1fr 1fr;
-      gap: 6px;
+      gap: 7px;
     }
 
     .detail-actions-col .full-span {
@@ -613,7 +684,7 @@
     .guide-queue-list {
       display: flex;
       flex-direction: column;
-      gap: 7px;
+      gap: 8px;
       margin-bottom: 10px;
     }
 
@@ -622,23 +693,23 @@
       align-items: center;
       justify-content: space-between;
       gap: 8px;
-      padding: 8px 10px;
+      padding: 9px 11px;
       border-radius: 11px;
       background: var(--surface-chip);
       border: 1px solid var(--border-subtle);
     }
 
     .guide-queue-title {
-      font-size: 12px;
+      font-size: 13.5px;
       font-weight: 700;
       color: var(--text-main);
     }
 
     .guide-queue-badge {
       flex: 0 0 auto;
-      font-size: 10px;
+      font-size: 11px;
       font-weight: 700;
-      padding: 2px 7px;
+      padding: 3px 8px;
       border-radius: 999px;
       background: var(--surface-2);
       border: 1px solid var(--border-subtle);
@@ -649,7 +720,7 @@
       background: var(--surface-1);
       border: 1px solid var(--border-subtle);
       border-radius: 16px;
-      padding: 11px;
+      padding: 12px;
       margin-bottom: 10px;
     }
 
@@ -663,20 +734,20 @@
       left: 11px;
       top: 50%;
       transform: translateY(-50%);
-      width: 14px;
-      height: 14px;
+      width: 15px;
+      height: 15px;
       color: var(--text-dim);
       pointer-events: none;
     }
 
     .search-field {
       width: 100%;
-      padding: 9px 11px 9px 34px;
+      padding: 9px 12px 9px 35px;
       border-radius: 11px;
       background: var(--surface-2);
       border: 1px solid var(--border-subtle);
       color: var(--text-main);
-      font-size: 13px;
+      font-size: 14px;
       outline: none;
     }
 
@@ -691,19 +762,19 @@
     }
 
     .topic-select-label {
-      font-size: 11px;
+      font-size: 12px;
       font-weight: 700;
       color: var(--text-dim);
     }
 
     .topic-select {
       width: 100%;
-      padding: 9px 11px;
+      padding: 9px 12px;
       border-radius: 11px;
       background: var(--surface-2);
       border: 1px solid var(--border-subtle);
       color: var(--text-main);
-      font-size: 12.5px;
+      font-size: 13.5px;
       font-weight: 650;
       outline: none;
     }
@@ -716,8 +787,8 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      margin: 10px 2px 6px;
-      font-size: 11.5px;
+      margin: 12px 2px 6px;
+      font-size: 12.5px;
       font-weight: 800;
       text-transform: uppercase;
       letter-spacing: 0.04em;
@@ -725,102 +796,67 @@
     }
 
     .topic-group-count {
-      font-size: 11px;
+      font-size: 12px;
       color: var(--text-dim);
     }
 
     .kb-cards-list {
       display: flex;
       flex-direction: column;
-      gap: 8px;
+      gap: 7px;
     }
 
+    /* Компактные карточки внутри категорий без лишнего текста в списке */
     .kb-item-card {
       background: var(--surface-1);
       border: 1px solid var(--border-subtle);
-      border-radius: 14px;
-      padding: 11px 12px;
+      border-radius: 13px;
+      padding: 10px 12px;
     }
 
     .kb-item-top {
       display: flex;
-      align-items: flex-start;
-      justify-content: space-between;
-      gap: 8px;
-      margin-bottom: 4px;
-    }
-
-    .kb-item-title {
-      font-size: 13.5px;
-      font-weight: 750;
-    }
-
-    .kb-item-tag {
-      flex: 0 0 auto;
-      font-size: 10px;
-      font-weight: 700;
-      padding: 2px 7px;
-      border-radius: 999px;
-      background: var(--purple-soft);
-      border: 1px solid var(--border-purple);
-      color: var(--purple-light);
-    }
-
-    .kb-item-tag.soon {
-      background: var(--surface-chip);
-      border-color: var(--border-subtle);
-      color: var(--text-dim);
-    }
-
-    .kb-item-short {
-      font-size: 12.5px;
-      color: var(--text-muted);
-      margin-bottom: 8px;
-    }
-
-    .kb-item-foot {
-      display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 8px;
-      padding-top: 7px;
-      border-top: 1px solid var(--border-subtle);
+    }
+
+    .kb-item-title {
+      font-size: 14px;
+      font-weight: 700;
+      flex: 1 1 auto;
     }
 
     .kb-open-btn {
+      flex: 0 0 auto;
       padding: 6px 11px;
       border-radius: 9px;
       background: var(--cyan-soft);
       border: 1px solid var(--border-cyan);
       color: var(--text-main);
-      font-size: 11.5px;
+      font-size: 12px;
       font-weight: 700;
       cursor: pointer;
-    }
-
-    .kb-item-meta {
-      font-size: 11px;
-      color: var(--text-dim);
     }
 
     .detail-block {
       background: var(--surface-chip);
       border: 1px solid var(--border-subtle);
       border-radius: 11px;
-      padding: 9px 11px;
+      padding: 10px 12px;
       margin-bottom: 8px;
     }
 
     .detail-block-label {
-      font-size: 10px;
+      font-size: 11px;
       font-weight: 750;
       text-transform: uppercase;
       color: var(--purple-light);
-      margin-bottom: 2px;
+      margin-bottom: 3px;
     }
 
     .detail-block-text {
-      font-size: 12px;
+      font-size: 13.5px;
       color: var(--text-main);
     }
 
@@ -835,10 +871,10 @@
       display: flex;
       align-items: center;
       justify-content: center;
-      padding: 9px 12px;
+      padding: 10px 12px;
       border-radius: 10px;
       text-decoration: none;
-      font-size: 12px;
+      font-size: 13px;
       font-weight: 700;
       background: linear-gradient(90deg, rgba(34, 211, 238, 0.20) 0%, rgba(168, 85, 247, 0.22) 100%);
       border: 1px solid var(--border-cyan);
@@ -855,7 +891,7 @@
     .contact-links-list {
       display: flex;
       flex-direction: column;
-      gap: 7px;
+      gap: 8px;
       margin-top: 6px;
     }
 
@@ -863,18 +899,18 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      padding: 9px 11px;
+      padding: 10px 12px;
       border-radius: 11px;
       background: var(--surface-2);
       border: 1px solid var(--border-subtle);
       color: var(--text-main);
       text-decoration: none;
-      font-size: 12px;
+      font-size: 13.5px;
       font-weight: 700;
     }
 
     .contact-link-card span.sub {
-      font-size: 10.5px;
+      font-size: 12px;
       color: var(--text-dim);
       font-weight: 600;
     }
@@ -886,7 +922,7 @@
       background: var(--surface-1);
       border: 1px solid var(--border-subtle);
       color: var(--text-muted);
-      font-size: 12.5px;
+      font-size: 13.5px;
     }
 
     .bottom-nav {
@@ -897,7 +933,7 @@
       z-index: 40;
       background: var(--nav-bg);
       border-top: 1px solid var(--border-subtle);
-      padding: 5px 6px calc(5px + var(--safe-bottom));
+      padding: 6px 6px calc(6px + var(--safe-bottom));
     }
 
     .bottom-nav-inner {
@@ -919,10 +955,15 @@
       background: transparent;
       border: 1px solid transparent;
       color: var(--text-dim);
-      font-size: 10.5px;
+      font-size: var(--fs-nav);
       font-weight: 700;
       cursor: pointer;
       min-width: 0;
+    }
+
+    .nav-btn span:first-child {
+      font-size: 14px;
+      line-height: 1.1;
     }
 
     .nav-btn span:last-child {
@@ -986,42 +1027,45 @@
 
     <!-- ГЛАВНЫЙ ЭКРАН -->
     <section id="screenHome" class="screen active" aria-label="Главная">
-      <div class="main-cards-stack">
-        <article class="start-card cyan-card">
-          <div class="step-top-row">
-            <span class="step-label" data-i18n="step01">Шаг 01</span>
-            <span class="tag-chip cyan" data-i18n="tagCrypto">Бот · без вложений</span>
-          </div>
-          <h2 class="card-h2">Crypto Magnet</h2>
-          <div class="beam-row">
-            <span class="beacon-dot cyan"></span>
-            <span class="start-call-beam cyan" data-i18n="beamCrypto">Лёгкий вход. Бесплатный старт без вложений.</span>
-          </div>
-          <div class="card-actions-row">
-            <a class="btn-cyan" href="https://t.me/Magnet_Crypto_bot/start?startapp=66dc834497ac04a0545eceed" data-i18n="openBot">
-              Открыть бота ->
-            </a>
-            <button id="openDetailCrypto" class="btn-more" type="button" data-i18n="more">Подробнее</button>
-          </div>
-        </article>
+      <div class="registration-group-box">
+        <div class="registration-group-title" data-i18n="regGroupTitle">РЕГИСТРАЦИЯ</div>
+        <div class="main-cards-stack">
+          <article class="start-card cyan-card">
+            <div class="step-top-row">
+              <span class="step-label" data-i18n="step01">Шаг 01</span>
+              <span class="tag-chip cyan" data-i18n="tagCrypto">Бот · без вложений</span>
+            </div>
+            <h2 class="card-h2">Crypto Magnet</h2>
+            <div class="beam-row">
+              <span class="beacon-dot cyan"></span>
+              <span class="start-call-beam cyan" data-i18n="beamCrypto">Лёгкий вход. Бесплатный старт без вложений.</span>
+            </div>
+            <div class="card-actions-row">
+              <a class="btn-cyan" href="https://t.me/Magnet_Crypto_bot/start?startapp=66dc834497ac04a0545eceed" data-i18n="openBot">
+                Открыть бота ->
+              </a>
+              <button id="openDetailCrypto" class="btn-more" type="button" data-i18n="more">Подробнее</button>
+            </div>
+          </article>
 
-        <article class="start-card purple-card">
-          <div class="step-top-row">
-            <span class="step-label" data-i18n="step02">Шаг 02</span>
-            <span class="tag-chip purple" data-i18n="tagPartner">Сайт · статусный NFT</span>
-          </div>
-          <h2 class="card-h2" data-i18n="titlePartner">Партнёрство в Magnet</h2>
-          <div class="beam-row">
-            <span class="beacon-dot purple"></span>
-            <span class="start-call-beam purple" data-i18n="beamPartner">Система постоянного дохода</span>
-          </div>
-          <div class="card-actions-row">
-            <a class="btn-purple" href="https://magnet-finance.space/?refUid=DTDELKW" data-i18n="becomePartner">
-              Стать партнёром ->
-            </a>
-            <button id="openDetailPartner" class="btn-more" type="button" data-i18n="more">Подробнее</button>
-          </div>
-        </article>
+          <article class="start-card purple-card">
+            <div class="step-top-row">
+              <span class="step-label" data-i18n="step02">Шаг 02</span>
+              <span class="tag-chip purple" data-i18n="tagPartner">Сайт · статусный NFT</span>
+            </div>
+            <h2 class="card-h2" data-i18n="titlePartner">Партнёрство в Magnet</h2>
+            <div class="beam-row">
+              <span class="beacon-dot purple"></span>
+              <span class="start-call-beam purple" data-i18n="beamPartner">Система постоянного дохода</span>
+            </div>
+            <div class="card-actions-row">
+              <a class="btn-purple" href="https://magnet-finance.space/?refUid=DTDELKW" data-i18n="becomePartner">
+                Стать партнёром ->
+              </a>
+              <button id="openDetailPartner" class="btn-more" type="button" data-i18n="more">Подробнее</button>
+            </div>
+          </article>
+        </div>
       </div>
     </section>
 
@@ -1053,15 +1097,15 @@
 
     <!-- ВНУТРЕННИЙ ЭКРАН ПОДРОБНЕЕ: ПАРТНЁРСТВО В MAGNET -->
     <section id="screenDetailPartner" class="screen" aria-label="Подробнее о партнёрстве в Magnet">
-      <div class="detail-screen-card">
+      <div class="detail-screen-card partner-compact">
         <div class="detail-kicker" data-i18n="step02">Шаг 02</div>
         <h2 class="detail-title" data-i18n="titlePartner">Партнёрство в Magnet</h2>
         <p class="detail-lead" data-i18n-html="pmLead">Покупка статусного NFT от 10 долларов, который открывает доступ к:</p>
         <div class="detail-list-box">
           <ul class="detail-points">
-            <li data-i18n-html="pmBullet1">экосистеме продуктов <span class="stat-highlight">57+</span></li>
-            <li data-i18n-html="pmBullet2">партнёрским программам (<span class="stat-highlight">100%</span> в сеть) <span class="stat-highlight">2+</span></li>
-            <li data-i18n-html="pmBullet3">накоплению токенов на перспективу роста <span class="stat-highlight">3+</span></li>
+            <li data-i18n-html="pmBullet1">экосистеме продуктов <span class="stat-highlight">57+</span> (обучение, децентрализованные сервисы, стейкинг, фарминг и инструменты развития)</li>
+            <li data-i18n-html="pmBullet2">партнёрским программам (<span class="stat-highlight">100%</span> в сеть) <span class="stat-highlight">2+</span> для командного дохода и масштабирования</li>
+            <li data-i18n-html="pmBullet3">накоплению токенов на перспективу роста <span class="stat-highlight">3+</span> (активы экосистемы и прокачка возможностей)</li>
           </ul>
         </div>
         <div class="anchor-box" id="instruction-magnet">
@@ -1096,9 +1140,9 @@
     </section>
 
     <!-- ЭКРАН ИНСТРУКЦИИ -->
-    <section id="screenInstructions" class="screen" aria-label="Инструкции">
+    <section id="screenInstructions" class="screen" aria-label="Инструкция">
       <div class="detail-screen-card">
-        <div class="detail-kicker" data-i18n="navInstructions">Инструкции</div>
+        <div class="detail-kicker" data-i18n="navInstructions">Инструкция</div>
         <h2 class="detail-title" data-i18n="instrPageTitle">Список инструкций</h2>
         <div class="guide-queue-list">
           <div class="guide-queue-item">
@@ -1176,7 +1220,7 @@
       </button>
       <button id="navInstructions" class="nav-btn" type="button">
         <span>✦</span>
-        <span data-i18n="navInstructions">Инструкции</span>
+        <span data-i18n="navInstructions">Инструкция</span>
       </button>
       <button id="navContacts" class="nav-btn" type="button">
         <span>✉</span>
@@ -1225,6 +1269,7 @@
     const DICT = {
       ru: {
         back: "← Назад",
+        regGroupTitle: "РЕГИСТРАЦИЯ",
         introTitle: "Экосистема возможностей для роста дохода, капитала и бизнеса в криптосфере.",
         introSub: "От бесплатного старта без вложений до системы постоянного дохода.",
         step01: "Шаг 01",
@@ -1242,9 +1287,9 @@
         cm3: "Разовый доход после листинга токена MGT на биржах",
         cm4: "Партнёрская программа",
         pmLead: "Покупка статусного NFT от 10 долларов, который открывает доступ к:",
-        pmBullet1: 'экосистеме продуктов <span class="stat-highlight">57+</span>',
-        pmBullet2: 'партнёрским программам (<span class="stat-highlight">100%</span> в сеть) <span class="stat-highlight">2+</span>',
-        pmBullet3: 'накоплению токенов на перспективу роста <span class="stat-highlight">3+</span>',
+        pmBullet1: 'экосистеме продуктов <span class="stat-highlight">57+</span> (обучение, децентрализованные сервисы, стейкинг, фарминг и инструменты развития)',
+        pmBullet2: 'партнёрским программам (<span class="stat-highlight">100%</span> в сеть) <span class="stat-highlight">2+</span> для командного дохода и масштабирования',
+        pmBullet3: 'накоплению токенов на перспективу роста <span class="stat-highlight">3+</span> (активы экосистемы и прокачка возможностей)',
         shortInstrLabel: "Краткая инструкция:",
         cmShortInstr: "запустите бота по кнопке ниже, подтвердите пригласителя и откройте подробную инструкцию.",
         pmShortInstr: "регистрация в качестве партнёра на сайте Magnet, подключение кошелька и оплата NFT от $10 с учётом комиссии сети.",
@@ -1252,7 +1297,7 @@
         helpBtn: "Помощь",
         navHome: "Главная",
         navKb: "База знаний",
-        navInstructions: "Инструкции",
+        navInstructions: "Инструкция",
         navContacts: "Контакты",
         searchPh: "Поиск по базе знаний...",
         selectTopic: "Выберите тему",
@@ -1275,6 +1320,7 @@
       },
       en: {
         back: "← Back",
+        regGroupTitle: "REGISTRATION",
         introTitle: "An ecosystem of opportunities for growing income, capital, and business in crypto.",
         introSub: "From a free start with no investment to an ongoing income system.",
         step01: "Step 01",
@@ -1292,9 +1338,9 @@
         cm3: "One-time income after MGT token exchange listing",
         cm4: "Referral / partner program",
         pmLead: "Purchase of a status NFT from $10, unlocking access to:",
-        pmBullet1: 'ecosystem of products <span class="stat-highlight">57+</span>',
-        pmBullet2: 'partner programs (<span class="stat-highlight">100%</span> to network) <span class="stat-highlight">2+</span>',
-        pmBullet3: 'token accumulation for growth potential <span class="stat-highlight">3+</span>',
+        pmBullet1: 'ecosystem of products <span class="stat-highlight">57+</span> (learning, decentralized services, staking, farming, and growth tools)',
+        pmBullet2: 'partner programs (<span class="stat-highlight">100%</span> to network) <span class="stat-highlight">2+</span> for team income and scaling',
+        pmBullet3: 'token accumulation for growth potential <span class="stat-highlight">3+</span> (ecosystem assets and feature upgrades)',
         shortInstrLabel: "Quick guide:",
         cmShortInstr: "launch the bot below, confirm your inviter, and open the detailed guide.",
         pmShortInstr: "register as a partner on the Magnet website, connect your wallet, and pay for the NFT from $10 including network gas.",
@@ -1302,7 +1348,7 @@
         helpBtn: "Help",
         navHome: "Home",
         navKb: "Knowledge",
-        navInstructions: "Guides",
+        navInstructions: "Guide",
         navContacts: "Contacts",
         searchPh: "Search knowledge base...",
         selectTopic: "Select topic",
@@ -2095,20 +2141,10 @@
         groupItems.forEach(it => {
           const card = document.createElement("div");
           card.className = "kb-item-card";
-          const hasLinks = it.links && it.links.length > 0;
-          const meta = hasLinks
-            ? (it.links.length > 1 ? `В базе + ${it.links.length} поста` : "В базе + пост")
-            : "В базе знаний";
-
           card.innerHTML = `
             <div class="kb-item-top">
               <div class="kb-item-title">${it.title}</div>
-              <span class="kb-item-tag ${it.status ? "soon" : ""}">${it.status || "База знаний"}</span>
-            </div>
-            <div class="kb-item-short">${it.short}</div>
-            <div class="kb-item-foot">
               <button class="kb-open-btn" type="button">${DICT[currentLang].more}</button>
-              <span class="kb-item-meta">${meta}</span>
             </div>
           `;
           card.querySelector(".kb-open-btn").addEventListener("click", () => openKbItemDetail(it));
