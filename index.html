@@ -7,49 +7,56 @@
   <script src="https://telegram.org/js/telegram-web-app.js"></script>
   <style>
     :root[data-theme="dark"] {
-      --bg-base: #090A0F;
+      --bg-base: #07080D;
       --bg-grad:
-        radial-gradient(ellipse 80% 45% at 50% -10%, rgba(139, 92, 246, 0.16), transparent 65%),
-        radial-gradient(ellipse 55% 40% at 90% 15%, rgba(56, 189, 248, 0.08), transparent 60%),
-        linear-gradient(180deg, #090A0F 0%, #0C0E16 100%);
-      --surface-1: rgba(17, 19, 28, 0.88);
-      --surface-2: rgba(22, 25, 37, 0.92);
-      --surface-subtle: rgba(255, 255, 255, 0.035);
-      --border-hairline: rgba(255, 255, 255, 0.08);
-      --border-strong: rgba(255, 255, 255, 0.14);
-      --text-primary: #F8FAFC;
-      --text-secondary: rgba(248, 250, 252, 0.72);
-      --text-tertiary: rgba(248, 250, 252, 0.48);
-      --accent-primary: #A78BFA;
-      --accent-secondary: #38BDF8;
-      --accent-soft: rgba(167, 139, 250, 0.12);
-      --accent-border: rgba(167, 139, 250, 0.32);
-      --shadow-elevated: 0 12px 32px -12px rgba(0, 0, 0, 0.65);
-      --shadow-card: 0 2px 10px rgba(0, 0, 0, 0.35);
-      --logo-glow: drop-shadow(0 4px 18px rgba(168, 85, 247, 0.24));
+        radial-gradient(circle at 18% 12%, rgba(139, 92, 246, 0.24) 0%, transparent 45%),
+        radial-gradient(circle at 82% 18%, rgba(34, 211, 238, 0.16) 0%, transparent 48%),
+        radial-gradient(circle at 50% 85%, rgba(168, 85, 247, 0.14) 0%, transparent 55%),
+        linear-gradient(180deg, #07080D 0%, #0A0C14 100%);
+      --card-bg: rgba(13, 15, 24, 0.82);
+      --card-grad: linear-gradient(165deg, rgba(24, 21, 41, 0.92) 0%, rgba(13, 15, 24, 0.90) 60%, rgba(11, 13, 21, 0.94) 100%);
+      --sub-box-bg: rgba(255, 255, 255, 0.025);
+      --sub-box-border: rgba(255, 255, 255, 0.08);
+      --border-neutral: rgba(255, 255, 255, 0.10);
+      --border-cyan: rgba(34, 211, 238, 0.45);
+      --border-purple: rgba(167, 139, 250, 0.48);
+      --glow-cyan: 0 0 28px rgba(34, 211, 238, 0.14), inset 0 1px 0 rgba(255, 255, 255, 0.06);
+      --glow-purple: 0 0 32px rgba(167, 139, 250, 0.18), inset 0 1px 0 rgba(255, 255, 255, 0.07);
+      --text-main: #FFFFFF;
+      --text-muted: rgba(255, 255, 255, 0.72);
+      --text-dim: rgba(255, 255, 255, 0.48);
+      --cyan: #22D3EE;
+      --cyan-soft: rgba(34, 211, 238, 0.13);
+      --purple: #C084FC;
+      --purple-vivid: #A855F7;
+      --purple-soft: rgba(168, 85, 247, 0.16);
+      --logo-filter: drop-shadow(0 0 18px rgba(34, 211, 238, 0.35)) drop-shadow(0 0 28px rgba(168, 85, 247, 0.35));
     }
 
     :root[data-theme="light"] {
-      --bg-base: #F6F7FA;
+      --bg-base: #F4F5FA;
       --bg-grad:
-        radial-gradient(ellipse 80% 40% at 50% -10%, rgba(124, 58, 237, 0.08), transparent 65%),
-        radial-gradient(ellipse 50% 35% at 92% 12%, rgba(14, 165, 233, 0.06), transparent 60%),
-        linear-gradient(180deg, #F6F7FA 0%, #EFF1F6 100%);
-      --surface-1: #FFFFFF;
-      --surface-2: #F9FAFC;
-      --surface-subtle: rgba(15, 23, 42, 0.03);
-      --border-hairline: rgba(15, 23, 42, 0.08);
-      --border-strong: rgba(15, 23, 42, 0.14);
-      --text-primary: #0F172A;
-      --text-secondary: rgba(15, 23, 42, 0.72);
-      --text-tertiary: rgba(15, 23, 42, 0.48);
-      --accent-primary: #7C3AED;
-      --accent-secondary: #0284C7;
-      --accent-soft: rgba(124, 58, 237, 0.07);
-      --accent-border: rgba(124, 58, 237, 0.25);
-      --shadow-elevated: 0 12px 28px -12px rgba(15, 23, 42, 0.12);
-      --shadow-card: 0 2px 8px rgba(15, 23, 42, 0.04);
-      --logo-glow: drop-shadow(0 2px 10px rgba(124, 58, 237, 0.14));
+        radial-gradient(circle at 18% 12%, rgba(139, 92, 246, 0.10) 0%, transparent 45%),
+        radial-gradient(circle at 82% 18%, rgba(14, 165, 233, 0.10) 0%, transparent 48%),
+        linear-gradient(180deg, #F4F5FA 0%, #ECEEF7 100%);
+      --card-bg: rgba(255, 255, 255, 0.90);
+      --card-grad: linear-gradient(165deg, rgba(255, 255, 255, 0.96) 0%, rgba(248, 247, 255, 0.92) 100%);
+      --sub-box-bg: rgba(15, 23, 42, 0.03);
+      --sub-box-border: rgba(15, 23, 42, 0.09);
+      --border-neutral: rgba(15, 23, 42, 0.10);
+      --border-cyan: rgba(2, 132, 199, 0.42);
+      --border-purple: rgba(124, 58, 237, 0.42);
+      --glow-cyan: 0 8px 24px -8px rgba(2, 132, 199, 0.16);
+      --glow-purple: 0 8px 24px -8px rgba(124, 58, 237, 0.18);
+      --text-main: #0F172A;
+      --text-muted: rgba(15, 23, 42, 0.74);
+      --text-dim: rgba(15, 23, 42, 0.50);
+      --cyan: #0284C7;
+      --cyan-soft: rgba(2, 132, 199, 0.10);
+      --purple: #7C3AED;
+      --purple-vivid: #7C3AED;
+      --purple-soft: rgba(124, 58, 237, 0.10);
+      --logo-filter: drop-shadow(0 4px 14px rgba(124, 58, 237, 0.18));
     }
 
     :root {
@@ -65,600 +72,860 @@
     }
 
     body {
-      font-family: -apple-system, BlinkMacSystemFont, "Inter", "SF Pro Text", "Segoe UI", Roboto, sans-serif;
+      font-family: -apple-system, BlinkMacSystemFont, "Inter", "SF Pro Display", "Segoe UI", Roboto, sans-serif;
       background-color: var(--bg-base);
       background-image: var(--bg-grad);
       background-attachment: fixed;
-      color: var(--text-primary);
-      line-height: 1.52;
+      color: var(--text-main);
+      line-height: 1.5;
       min-height: 100vh;
       overflow-x: hidden;
-      -webkit-font-smoothing: antialiased;
       transition: background-color 0.25s ease, color 0.25s ease;
     }
 
-    .container {
-      max-width: 640px;
+    .app-container {
+      max-width: 960px;
       margin: 0 auto;
-      padding: calc(16px + var(--safe-top)) 14px calc(48px + var(--safe-bottom));
+      padding: calc(18px + var(--safe-top)) 16px calc(52px + var(--safe-bottom));
     }
 
-    /* Премиальная шапка с логотипом */
-    .header-card {
-      background: var(--surface-1);
-      border: 1px solid var(--border-hairline);
-      border-radius: 18px;
-      padding: 16px 18px 18px;
-      margin-bottom: 12px;
-      box-shadow: var(--shadow-elevated);
+    /* Верхняя панель с переключателем темы */
+    .top-bar {
+      display: flex;
+      justify-content: flex-end;
+      margin-bottom: 6px;
     }
 
-    .header-top {
+    .theme-switch {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: var(--card-bg);
+      border: 1px solid var(--border-neutral);
+      color: var(--text-muted);
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: border-color 0.2s ease, color 0.2s ease;
+    }
+
+    .theme-switch:hover {
+      border-color: var(--purple);
+      color: var(--text-main);
+    }
+
+    /* Герой-блок как на референсе */
+    .hero-header {
+      text-align: center;
+      max-width: 660px;
+      margin: 0 auto 26px;
+    }
+
+    .hero-logo-link {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      text-decoration: none;
+      margin-bottom: 14px;
+      min-height: 44px;
+    }
+
+    .hero-logo-img {
+      height: 44px;
+      width: auto;
+      max-width: 240px;
+      object-fit: contain;
+      display: block;
+      filter: var(--logo-filter);
+    }
+
+    .hero-logo-fallback {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 22px;
+      font-weight: 900;
+      letter-spacing: 0.06em;
+      background: linear-gradient(90deg, #67E8F9 0%, #C084FC 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      filter: var(--logo-filter);
+    }
+
+    .hero-title {
+      font-size: clamp(28px, 5vw, 44px);
+      font-weight: 800;
+      line-height: 1.12;
+      letter-spacing: -0.025em;
+      margin-bottom: 10px;
+    }
+
+    .hero-title-accent {
+      background: linear-gradient(90deg, #67E8F9 0%, #C084FC 55%, #F0ABFC 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .hero-subtitle {
+      font-size: 14px;
+      color: var(--text-muted);
+      line-height: 1.55;
+    }
+
+    /* Две главные карточки как на референсе */
+    .featured-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px;
+      margin-bottom: 14px;
+    }
+
+    @media (max-width: 720px) {
+      .featured-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .featured-card {
+      background: var(--card-grad);
+      border: 1px solid var(--border-neutral);
+      border-radius: 22px;
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease, transform 0.15s ease;
+    }
+
+    .featured-card[data-theme-card="cyan"] {
+      border-color: var(--border-cyan);
+      box-shadow: var(--glow-cyan);
+    }
+
+    .featured-card[data-theme-card="purple"].active-glow,
+    .featured-card[data-theme-card="purple"]:hover {
+      border-color: var(--border-purple);
+      box-shadow: var(--glow-purple);
+    }
+
+    .featured-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+
+    .card-mini-logo {
+      display: inline-flex;
+      align-items: center;
+      padding: 5px 10px;
+      border-radius: 10px;
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid var(--border-neutral);
+    }
+
+    .card-mini-logo img {
+      height: 20px;
+      width: auto;
+      object-fit: contain;
+      display: block;
+      filter: var(--logo-filter);
+    }
+
+    .card-mini-logo-fallback {
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 0.05em;
+      color: var(--text-main);
+    }
+
+    .pill-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 11px;
+      border-radius: 999px;
+      font-size: 10.5px;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      white-space: nowrap;
+    }
+
+    .pill-badge.cyan {
+      background: var(--cyan-soft);
+      border: 1px solid var(--border-cyan);
+      color: var(--cyan);
+    }
+
+    .pill-badge.purple {
+      background: var(--purple-soft);
+      border: 1px solid var(--border-purple);
+      color: var(--purple);
+    }
+
+    .pill-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: currentColor;
+    }
+
+    .featured-meta-note {
+      font-size: 11.5px;
+      color: var(--text-dim);
+      font-weight: 500;
+    }
+
+    .featured-title {
+      font-size: 24px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      margin-bottom: 8px;
+      line-height: 1.18;
+    }
+
+    .featured-title .hl-cyan {
+      color: var(--cyan);
+    }
+
+    .featured-title .hl-purple {
+      color: var(--purple);
+    }
+
+    .featured-desc {
+      font-size: 13.5px;
+      color: var(--text-muted);
+      margin-bottom: 18px;
+      line-height: 1.52;
+    }
+
+    .mini-boxes {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-bottom: 18px;
+    }
+
+    .mini-box {
+      background: var(--sub-box-bg);
+      border: 1px solid var(--sub-box-border);
+      border-radius: 13px;
+      padding: 11px 12px;
+    }
+
+    .mini-box-label {
+      font-size: 11px;
+      color: var(--text-dim);
+      margin-bottom: 3px;
+    }
+
+    .mini-box-val {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--text-main);
+    }
+
+    .mini-box-val.cyan {
+      color: var(--cyan);
+    }
+
+    .mini-box-val.purple {
+      color: var(--purple);
+    }
+
+    .featured-actions {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 10px;
+      align-items: stretch;
+    }
+
+    .cta-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 12px 16px;
+      border-radius: 13px;
+      text-decoration: none;
+      font-size: 13.5px;
+      font-weight: 700;
+      cursor: pointer;
+      border: none;
+      transition: transform 0.14s ease, filter 0.18s ease;
+    }
+
+    .cta-btn:active {
+      transform: scale(0.98);
+    }
+
+    .cta-btn.cyan-solid {
+      background: linear-gradient(90deg, #22D3EE 0%, #38BDF8 100%);
+      color: #061018;
+      box-shadow: 0 6px 20px rgba(34, 211, 238, 0.25);
+    }
+
+    .cta-btn.purple-solid {
+      background: linear-gradient(90deg, #A855F7 0%, #C084FC 100%);
+      color: #FFFFFF;
+      box-shadow: 0 6px 20px rgba(168, 85, 247, 0.28);
+    }
+
+    .secondary-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 12px 16px;
+      border-radius: 13px;
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid var(--border-neutral);
+      color: var(--text-main);
+      font-size: 13px;
+      font-weight: 650;
+      cursor: pointer;
+      transition: border-color 0.18s ease, background-color 0.18s ease;
+    }
+
+    .secondary-btn:hover {
+      border-color: var(--purple);
+      background: var(--purple-soft);
+    }
+
+    /* Нижняя строка состояния как на референсе */
+    .status-strip {
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 12px;
-      padding-bottom: 14px;
-      margin-bottom: 14px;
-      border-bottom: 1px solid var(--border-hairline);
+      padding: 12px 16px;
+      border-radius: 14px;
+      background: var(--card-bg);
+      border: 1px solid var(--border-neutral);
+      margin-bottom: 22px;
+      font-size: 12.5px;
+      color: var(--text-muted);
     }
 
-    .logo-link {
-      display: inline-flex;
+    .status-left {
+      display: flex;
       align-items: center;
-      text-decoration: none;
-      max-width: 72%;
-      min-height: 34px;
+      gap: 9px;
     }
 
-    .logo-img {
-      height: 34px;
-      width: auto;
-      max-width: 100%;
-      object-fit: contain;
-      display: block;
-      filter: var(--logo-glow);
-    }
-
-    .logo-fallback {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      font-size: 16px;
-      font-weight: 800;
-      letter-spacing: 0.04em;
-      color: var(--text-primary);
-      filter: var(--logo-glow);
-    }
-
-    .theme-btn {
+    .status-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--purple);
+      box-shadow: 0 0 8px var(--purple);
       flex: 0 0 auto;
-      display: inline-flex;
+    }
+
+    .status-tag {
+      padding: 4px 10px;
+      border-radius: 8px;
+      background: var(--sub-box-bg);
+      border: 1px solid var(--sub-box-border);
+      font-size: 11.5px;
+      font-weight: 650;
+      color: var(--text-main);
+      white-space: nowrap;
+    }
+
+    /* Блок всей базы знаний */
+    .kb-section-wrap {
+      background: var(--card-bg);
+      border: 1px solid var(--border-neutral);
+      border-radius: 22px;
+      padding: 18px;
+      box-shadow: var(--glow-purple);
+    }
+
+    .kb-header-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+
+    .kb-heading {
+      font-size: 18px;
+      font-weight: 800;
+      letter-spacing: -0.015em;
+    }
+
+    .kb-controls {
+      display: flex;
       align-items: center;
       gap: 6px;
-      padding: 7px 12px;
-      border-radius: 10px;
-      background: var(--surface-subtle);
-      border: 1px solid var(--border-strong);
-      color: var(--text-secondary);
-      font-size: 12px;
+    }
+
+    .mini-action-btn {
+      padding: 6px 11px;
+      border-radius: 9px;
+      background: var(--sub-box-bg);
+      border: 1px solid var(--sub-box-border);
+      color: var(--text-muted);
+      font-size: 11.5px;
       font-weight: 600;
       cursor: pointer;
-      transition: border-color 0.2s ease, color 0.2s ease, background-color 0.2s ease;
     }
 
-    .theme-btn:hover {
-      border-color: var(--accent-primary);
-      color: var(--text-primary);
+    .mini-action-btn:hover {
+      border-color: var(--cyan);
+      color: var(--text-main);
     }
 
-    .header-kicker {
-      font-size: 11px;
-      font-weight: 600;
-      letter-spacing: 0.09em;
-      text-transform: uppercase;
-      color: var(--accent-primary);
-      margin-bottom: 6px;
-    }
-
-    .header-card h1 {
-      font-size: 20px;
-      font-weight: 700;
-      letter-spacing: -0.02em;
-      color: var(--text-primary);
-      margin-bottom: 5px;
-    }
-
-    .header-card p {
-      font-size: 13px;
-      color: var(--text-secondary);
-    }
-
-    /* Лаконичные кнопки входа */
-    .actions-row {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 10px;
-      margin-bottom: 14px;
-    }
-
-    .action-btn {
-      display: flex;
-      flex-direction: column;
-      justify-content: center;
-      text-decoration: none;
-      padding: 12px 14px;
-      border-radius: 14px;
-      background: var(--surface-1);
-      border: 1px solid var(--border-hairline);
-      color: var(--text-primary);
-      box-shadow: var(--shadow-card);
-      transition: transform 0.15s ease, border-color 0.2s ease;
-    }
-
-    .action-btn:active {
-      transform: scale(0.985);
-    }
-
-    .action-btn.primary {
-      border-color: var(--accent-border);
-      background: linear-gradient(180deg, var(--accent-soft) 0%, var(--surface-1) 100%);
-    }
-
-    .action-btn-title {
-      font-size: 13px;
-      font-weight: 650;
-      letter-spacing: -0.01em;
-      margin-bottom: 2px;
-    }
-
-    .action-btn-sub {
-      font-size: 11.5px;
-      color: var(--text-tertiary);
-    }
-
-    /* Поиск и фильтры */
-    .search-box {
+    .search-input-box {
       position: relative;
-      margin-bottom: 10px;
+      margin-bottom: 12px;
     }
 
-    .search-box svg {
+    .search-input-box svg {
       position: absolute;
       left: 13px;
       top: 50%;
       transform: translateY(-50%);
       width: 15px;
       height: 15px;
-      color: var(--text-tertiary);
+      color: var(--text-dim);
       pointer-events: none;
     }
 
-    .search-field {
+    .search-input {
       width: 100%;
-      padding: 10px 14px 10px 38px;
-      border-radius: 12px;
-      background: var(--surface-1);
-      border: 1px solid var(--border-hairline);
-      color: var(--text-primary);
+      padding: 11px 14px 11px 38px;
+      border-radius: 13px;
+      background: var(--sub-box-bg);
+      border: 1px solid var(--sub-box-border);
+      color: var(--text-main);
       font-size: 13.5px;
       outline: none;
-      transition: border-color 0.2s ease;
     }
 
-    .search-field::placeholder {
-      color: var(--text-tertiary);
+    .search-input::placeholder {
+      color: var(--text-dim);
     }
 
-    .search-field:focus {
-      border-color: var(--accent-primary);
+    .search-input:focus {
+      border-color: var(--cyan);
     }
 
-    .tabs-bar {
+    .tabs-list {
       display: flex;
-      gap: 6px;
+      gap: 7px;
       overflow-x: auto;
-      padding-bottom: 4px;
-      margin-bottom: 10px;
+      padding-bottom: 6px;
+      margin-bottom: 14px;
       scrollbar-width: none;
     }
 
-    .tabs-bar::-webkit-scrollbar {
+    .tabs-list::-webkit-scrollbar {
       display: none;
     }
 
-    .tab-pill {
+    .topic-tab {
       flex: 0 0 auto;
-      padding: 6px 12px;
+      padding: 7px 13px;
       border-radius: 999px;
-      background: var(--surface-1);
-      border: 1px solid var(--border-hairline);
-      color: var(--text-secondary);
+      background: var(--sub-box-bg);
+      border: 1px solid var(--sub-box-border);
+      color: var(--text-muted);
       font-size: 12px;
-      font-weight: 550;
+      font-weight: 600;
       cursor: pointer;
       transition: all 0.18s ease;
     }
 
-    .tab-pill.active {
-      background: var(--accent-soft);
-      border-color: var(--accent-primary);
-      color: var(--text-primary);
-      font-weight: 650;
+    .topic-tab.active {
+      background: var(--cyan-soft);
+      border-color: var(--border-cyan);
+      color: var(--text-main);
     }
 
-    .controls-bar {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      margin-bottom: 14px;
-      font-size: 12px;
-      color: var(--text-tertiary);
+    .group-block {
+      margin-bottom: 12px;
+      border-radius: 16px;
+      background: var(--sub-box-bg);
+      border: 1px solid var(--sub-box-border);
+      overflow: hidden;
     }
 
-    .ghost-btn {
-      padding: 5px 10px;
-      border-radius: 8px;
-      background: transparent;
-      border: 1px solid var(--border-hairline);
-      color: var(--text-secondary);
-      font-size: 11.5px;
-      font-weight: 550;
-      cursor: pointer;
-      transition: border-color 0.18s ease, color 0.18s ease;
-    }
-
-    .ghost-btn:hover {
-      border-color: var(--border-strong);
-      color: var(--text-primary);
-    }
-
-    /* Благородные цветные акценты плашек разделов */
-    .section-group {
-      margin-bottom: 14px;
-      --rail-color: var(--accent-primary);
-      --tint-bg: var(--surface-1);
-      --tint-border: var(--border-hairline);
-      --label-color: var(--text-primary);
-    }
-
-    .section-group[data-accent="violet"] {
-      --rail-color: #8B5CF6;
-      --tint-bg: linear-gradient(90deg, rgba(139, 92, 246, 0.11) 0%, var(--surface-1) 55%);
-      --tint-border: rgba(139, 92, 246, 0.24);
-      --label-color: var(--accent-primary);
-    }
-
-    .section-group[data-accent="sky"] {
-      --rail-color: #0EA5E9;
-      --tint-bg: linear-gradient(90deg, rgba(14, 165, 233, 0.11) 0%, var(--surface-1) 55%);
-      --tint-border: rgba(14, 165, 233, 0.24);
-      --label-color: var(--accent-secondary);
-    }
-
-    .section-group[data-accent="emerald"] {
-      --rail-color: #10B981;
-      --tint-bg: linear-gradient(90deg, rgba(16, 185, 129, 0.11) 0%, var(--surface-1) 55%);
-      --tint-border: rgba(16, 185, 129, 0.24);
-      --label-color: #10B981;
-    }
-
-    .section-group[data-accent="amber"] {
-      --rail-color: #D97706;
-      --tint-bg: linear-gradient(90deg, rgba(217, 119, 6, 0.11) 0%, var(--surface-1) 55%);
-      --tint-border: rgba(217, 119, 6, 0.24);
-      --label-color: #D97706;
-    }
-
-    .section-group[data-accent="rose"] {
-      --rail-color: #E11D48;
-      --tint-bg: linear-gradient(90deg, rgba(225, 29, 72, 0.10) 0%, var(--surface-1) 55%);
-      --tint-border: rgba(225, 29, 72, 0.22);
-      --label-color: #E11D48;
-    }
-
-    .section-trigger {
+    .group-header-btn {
       width: 100%;
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 10px;
       padding: 12px 14px;
-      border-radius: 13px;
-      background: var(--tint-bg);
-      border: 1px solid var(--tint-border);
-      border-left: 3px solid var(--rail-color);
+      background: transparent;
+      border: none;
+      color: var(--text-main);
       cursor: pointer;
       text-align: left;
-      box-shadow: var(--shadow-card);
-      transition: border-color 0.2s ease, transform 0.15s ease;
     }
 
-    .section-trigger:hover {
-      border-color: var(--rail-color);
-    }
-
-    .section-trigger-left {
+    .group-header-left {
       display: flex;
       align-items: center;
-      gap: 9px;
-      min-width: 0;
-    }
-
-    .section-caret {
-      font-size: 10px;
-      color: var(--rail-color);
-      transition: transform 0.2s ease;
-      flex: 0 0 auto;
-    }
-
-    .section-group.collapsed .section-caret {
-      transform: rotate(-90deg);
-    }
-
-    .section-name {
-      font-size: 12.5px;
-      font-weight: 700;
-      letter-spacing: 0.04em;
-      text-transform: uppercase;
-      color: var(--label-color);
-    }
-
-    .section-meta {
-      font-size: 11.5px;
-      font-weight: 550;
-      color: var(--text-tertiary);
-      white-space: nowrap;
-    }
-
-    .section-panel {
-      padding-top: 8px;
-      display: block;
-    }
-
-    .section-group.collapsed .section-panel {
-      display: none;
-    }
-
-    /* Раскрывающиеся карточки */
-    .item-list {
-      display: flex;
-      flex-direction: column;
       gap: 8px;
     }
 
-    .item-card {
-      background: var(--surface-1);
-      border: 1px solid var(--border-hairline);
-      border-radius: 14px;
-      box-shadow: var(--shadow-card);
-      overflow: hidden;
-      transition: border-color 0.2s ease;
+    .group-arrow {
+      font-size: 10px;
+      color: var(--cyan);
+      transition: transform 0.2s ease;
     }
 
-    .item-card.open {
-      border-color: var(--border-strong);
+    .group-block.collapsed .group-arrow {
+      transform: rotate(-90deg);
     }
 
-    .item-head {
-      padding: 13px 15px;
-      cursor: pointer;
+    .group-title {
+      font-size: 13px;
+      font-weight: 750;
+      letter-spacing: 0.02em;
+      text-transform: uppercase;
+      color: var(--text-main);
     }
 
-    .item-title-row {
+    .group-count {
+      font-size: 11.5px;
+      color: var(--text-dim);
+      font-weight: 600;
+    }
+
+    .group-body {
+      padding: 0 12px 12px;
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+    }
+
+    @media (max-width: 680px) {
+      .group-body {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .group-block.collapsed .group-body {
+      display: none;
+    }
+
+    .kb-card {
+      background: var(--card-grad);
+      border: 1px solid var(--border-neutral);
+      border-radius: 16px;
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .kb-card.open {
+      grid-column: 1 / -1;
+      border-color: var(--border-purple);
+      box-shadow: var(--glow-purple);
+    }
+
+    .kb-card-top {
       display: flex;
       align-items: flex-start;
       justify-content: space-between;
-      gap: 10px;
-      margin-bottom: 4px;
+      gap: 8px;
+      margin-bottom: 6px;
     }
 
-    .item-title {
+    .kb-card-title {
       font-size: 14.5px;
-      font-weight: 650;
-      letter-spacing: -0.01em;
-      color: var(--text-primary);
+      font-weight: 750;
+      color: var(--text-main);
     }
 
-    .item-tag {
+    .kb-card-badge {
       flex: 0 0 auto;
-      font-size: 11px;
-      font-weight: 600;
+      font-size: 10.5px;
+      font-weight: 700;
       padding: 2px 8px;
-      border-radius: 6px;
-      background: var(--surface-subtle);
-      border: 1px solid var(--border-hairline);
-      color: var(--text-secondary);
+      border-radius: 999px;
+      background: var(--purple-soft);
+      border: 1px solid var(--border-purple);
+      color: var(--purple);
     }
 
-    .item-tag.muted {
-      color: var(--text-tertiary);
+    .kb-card-badge.soon {
+      background: var(--sub-box-bg);
+      border-color: var(--sub-box-border);
+      color: var(--text-dim);
     }
 
-    .item-summary {
-      font-size: 13px;
-      color: var(--text-secondary);
-      margin-bottom: 9px;
+    .kb-card-short {
+      font-size: 12.5px;
+      color: var(--text-muted);
+      margin-bottom: 12px;
     }
 
-    .item-foot {
+    .kb-card-footer {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      padding-top: 8px;
-      border-top: 1px solid var(--border-hairline);
-      font-size: 12px;
+      gap: 8px;
+      padding-top: 9px;
+      border-top: 1px solid var(--sub-box-border);
     }
 
-    .item-toggle-text {
-      font-weight: 600;
-      color: var(--accent-primary);
-    }
-
-    .item-source-hint {
-      color: var(--text-tertiary);
-    }
-
-    .item-body {
-      display: none;
-      padding: 0 15px 15px;
-      border-top: 1px solid var(--border-hairline);
-      background: var(--surface-2);
-    }
-
-    .item-card.open .item-body {
-      display: block;
-    }
-
-    .detail-box {
-      margin-top: 11px;
-      padding: 11px 12px;
-      border-radius: 10px;
-      background: var(--surface-1);
-      border: 1px solid var(--border-hairline);
-    }
-
-    .detail-label {
-      font-size: 10.5px;
-      font-weight: 700;
-      letter-spacing: 0.06em;
-      text-transform: uppercase;
-      color: var(--text-tertiary);
-      margin-bottom: 4px;
-    }
-
-    .detail-copy {
-      font-size: 13px;
-      color: var(--text-primary);
-    }
-
-    .detail-list {
-      padding-left: 16px;
-      font-size: 12.5px;
-      color: var(--text-secondary);
-    }
-
-    .detail-list li {
-      margin-bottom: 4px;
-    }
-
-    .detail-actions {
-      display: flex;
-      flex-direction: column;
-      gap: 7px;
-      margin-top: 11px;
-    }
-
-    .post-link {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      padding: 10px 12px;
-      border-radius: 10px;
-      text-decoration: none;
-      font-size: 12.5px;
-      font-weight: 600;
-      background: var(--accent-soft);
-      border: 1px solid var(--accent-border);
-      color: var(--text-primary);
-      transition: border-color 0.18s ease;
-    }
-
-    .post-link.disabled {
-      background: var(--surface-subtle);
-      border: 1px dashed var(--border-hairline);
-      color: var(--text-tertiary);
-      pointer-events: none;
-    }
-
-    .close-card-btn {
-      padding: 7px 10px;
+    .kb-more-btn {
+      padding: 6px 11px;
       border-radius: 9px;
-      background: transparent;
-      border: 1px solid var(--border-hairline);
-      color: var(--text-secondary);
-      font-size: 11.5px;
-      font-weight: 550;
+      background: var(--sub-box-bg);
+      border: 1px solid var(--border-neutral);
+      color: var(--cyan);
+      font-size: 12px;
+      font-weight: 700;
       cursor: pointer;
     }
 
-    .empty-state {
+    .kb-more-btn:hover {
+      border-color: var(--border-cyan);
+    }
+
+    .kb-post-meta {
+      font-size: 11px;
+      color: var(--text-dim);
+    }
+
+    .kb-card-details {
+      display: none;
+      margin-top: 12px;
+      padding-top: 12px;
+      border-top: 1px solid var(--sub-box-border);
+    }
+
+    .kb-card.open .kb-card-details {
+      display: block;
+    }
+
+    .detail-panel {
+      background: var(--sub-box-bg);
+      border: 1px solid var(--sub-box-border);
+      border-radius: 12px;
+      padding: 11px 12px;
+      margin-bottom: 9px;
+    }
+
+    .detail-panel-title {
+      font-size: 10.5px;
+      font-weight: 750;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--purple);
+      margin-bottom: 4px;
+    }
+
+    .detail-panel-text {
+      font-size: 13px;
+      color: var(--text-main);
+    }
+
+    .detail-panel-list {
+      padding-left: 16px;
+      font-size: 12.5px;
+      color: var(--text-muted);
+    }
+
+    .detail-panel-list li {
+      margin-bottom: 4px;
+    }
+
+    .detail-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 10px;
+    }
+
+    .ext-link-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 9px 14px;
+      border-radius: 11px;
+      text-decoration: none;
+      font-size: 12.5px;
+      font-weight: 700;
+      background: linear-gradient(90deg, rgba(34, 211, 238, 0.20) 0%, rgba(168, 85, 247, 0.22) 100%);
+      border: 1px solid var(--border-cyan);
+      color: var(--text-main);
+    }
+
+    .ext-link-btn.disabled {
+      background: var(--sub-box-bg);
+      border: 1px dashed var(--sub-box-border);
+      color: var(--text-dim);
+      pointer-events: none;
+    }
+
+    .empty-msg {
       text-align: center;
-      padding: 28px 16px;
-      border-radius: 14px;
-      background: var(--surface-1);
-      border: 1px solid var(--border-hairline);
-      color: var(--text-secondary);
+      padding: 24px 14px;
+      color: var(--text-muted);
       font-size: 13.5px;
     }
 
-    .site-footer {
-      margin-top: 24px;
+    .footer-caption {
       text-align: center;
+      margin-top: 20px;
       font-size: 11.5px;
-      color: var(--text-tertiary);
+      color: var(--text-dim);
     }
   </style>
 </head>
 <body>
-  <div id="top" class="container">
-    <header class="header-card">
-      <div class="header-top">
-        <a class="logo-link" href="#top" aria-label="MAGNET Decentralized Blockchain Platform">
-          <img
-            class="logo-img"
-            src="magnet-logo.png"
-            alt="MAGNET - Decentralized Blockchain Platform"
-            onerror="this.style.display='none'; document.getElementById('logoFallback').style.display='inline-flex';"
-          />
-          <span id="logoFallback" class="logo-fallback" style="display:none;">∞ MAGNET</span>
-        </a>
+  <div id="top" class="app-container">
+    <div class="top-bar">
+      <button id="themeToggle" class="theme-switch" type="button" aria-label="Переключить тему">
+        <span id="themeIcon">☀️</span>
+        <span id="themeText">Светлая</span>
+      </button>
+    </div>
 
-        <button id="themeBtn" class="theme-btn" type="button" aria-label="Переключить тему">
-          <span id="themeIcon">☀️</span>
-          <span id="themeLabel">Светлая</span>
-        </button>
-      </div>
-
-      <div class="header-kicker">БАЗА ЗНАНИЙ</div>
-      <h1>Экосистема Magnet</h1>
-      <p>Нажмите на плашку раздела или на карточку инструмента, чтобы раскрыть подробный разбор и ссылки.</p>
+    <header class="hero-header">
+      <a class="hero-logo-link" href="#top" aria-label="MAGNET Decentralized Blockchain Platform">
+        <img
+          class="hero-logo-img"
+          src="magnet-logo.png"
+          alt="MAGNET - Decentralized Blockchain Platform"
+          onerror="this.style.display='none'; document.getElementById('heroLogoFallback').style.display='inline-flex';"
+        />
+        <span id="heroLogoFallback" class="hero-logo-fallback" style="display:none;">∞ MAGNET</span>
+      </a>
+      <h1 class="hero-title">
+        База знаний <span class="hero-title-accent">Magnet</span>
+      </h1>
+      <p class="hero-subtitle">
+        Выберите направление для старта в Telegram Mini App — быстрый вход в Crypto Magnet или переход к базе знаний и партнёрским программам с механикой начислений.
+      </p>
     </header>
 
-    <div class="actions-row">
-      <a class="action-btn primary" href="https://t.me/Magnet_Crypto_bot/start?startapp=66dc834497ac04a0545eceed">
-        <span class="action-btn-title">Регистрация в Crypto Magnet</span>
-        <span class="action-btn-sub">Бот и Аирдроп →</span>
-      </a>
-      <a class="action-btn" href="https://magnet-finance.space/?refUid=DTDELKW">
-        <span class="action-btn-title">Регистрация на сайте Magnet</span>
-        <span class="action-btn-sub">Платформа и кабинет →</span>
-      </a>
-    </div>
+    <section class="featured-grid" aria-label="Ключевые направления">
+      <!-- Левая карточка: Crypto Magnet -->
+      <article id="cardCryptoMagnet" class="featured-card" data-theme-card="cyan">
+        <div>
+          <div class="featured-top">
+            <div class="card-mini-logo">
+              <img
+                src="magnet-logo.png"
+                alt="MAGNET"
+                onerror="this.style.display='none'; this.nextElementSibling.style.display='inline';"
+              />
+              <span class="card-mini-logo-fallback" style="display:none;">∞ MAGNET</span>
+            </div>
+            <span class="pill-badge cyan"><span class="pill-dot"></span> МИНИ-ПРИЛОЖЕНИЕ И АИРДРОП</span>
+          </div>
 
-    <div class="search-box">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-        <circle cx="11" cy="11" r="7"></circle>
-        <line x1="20" y1="20" x2="16.2" y2="16.2"></line>
-      </svg>
-      <input id="searchField" class="search-field" type="text" placeholder="Поиск по разделам и инструментам (Стейкинг, Pulse, Apex Era)..." />
-    </div>
+          <h2 class="featured-title">Crypto <span class="hl-cyan">Magnet</span></h2>
+          <p class="featured-desc">
+            Инструмент в Telegram для накопления наград Аирдропа, выполнения регулярных активностей и формирования первой команды участников.
+          </p>
 
-    <div id="tabsBar" class="tabs-bar"></div>
+          <div class="mini-boxes">
+            <div class="mini-box">
+              <div class="mini-box-label">Формат входа</div>
+              <div class="mini-box-val">Telegram Mini App</div>
+            </div>
+            <div class="mini-box">
+              <div class="mini-box-label">Основной фокус</div>
+              <div class="mini-box-val cyan">Аирдроп и команда</div>
+            </div>
+          </div>
+        </div>
 
-    <div class="controls-bar">
-      <span>Разделы раскрываются по нажатию</span>
-      <div style="display:flex; gap:6px;">
-        <button id="expandAllBtn" class="ghost-btn" type="button">Раскрыть все</button>
-        <button id="collapseAllBtn" class="ghost-btn" type="button">Свернуть все</button>
+        <div class="featured-actions">
+          <a
+            class="cta-btn cyan-solid"
+            href="https://t.me/Magnet_Crypto_bot/start?startapp=66dc834497ac04a0545eceed"
+          >
+            Запустить Crypto Magnet →
+          </a>
+          <button id="moreCryptoBtn" class="secondary-btn" type="button">Подробнее</button>
+        </div>
+      </article>
+
+      <!-- Правая карточка: Партнёрство и сайт Magnet -->
+      <article id="cardPartnership" class="featured-card active-glow" data-theme-card="purple">
+        <div>
+          <div class="featured-top">
+            <span class="pill-badge purple"><span class="pill-dot"></span> ПАРТНЁРСКАЯ СЕТЬ</span>
+            <span class="featured-meta-note">3 направления</span>
+          </div>
+
+          <h2 class="featured-title">Партнёр<span class="hl-purple">ство</span></h2>
+          <p class="featured-desc">
+            Многоуровневое развитие структуры через направления 100% дохода, Apex Era и SandBox с начислением Unit Coin для крафтинга инструментов.
+          </p>
+
+          <div class="mini-boxes">
+            <div class="mini-box">
+              <div class="mini-box-label">Ключевые модули</div>
+              <div class="mini-box-val">Apex Era и SandBox</div>
+            </div>
+            <div class="mini-box">
+              <div class="mini-box-label">Усиление активов</div>
+              <div class="mini-box-val purple">Unit Coin и крафтинг</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="featured-actions">
+          <a
+            class="cta-btn purple-solid"
+            href="https://magnet-finance.space/?refUid=DTDELKW"
+          >
+            Открыть партнёрство →
+          </a>
+          <button id="morePartnerBtn" class="secondary-btn" type="button">Подробнее</button>
+        </div>
+      </article>
+    </section>
+
+    <div class="status-strip">
+      <div class="status-left">
+        <span class="status-dot"></span>
+        <span id="statusText">Активная карточка «Партнёрство» — мягкое свечение и подсветка контура.</span>
       </div>
+      <span id="statusTag" class="status-tag">Партнёрство</span>
     </div>
 
-    <div id="contentArea"></div>
+    <section id="knowledgeBaseSection" class="kb-section-wrap" aria-label="База знаний по экосистеме Magnet">
+      <div class="kb-header-row">
+        <h2 class="kb-heading">Все разделы базы знаний</h2>
+        <div class="kb-controls">
+          <button id="expandAllBtn" class="mini-action-btn" type="button">Раскрыть все</button>
+          <button id="collapseAllBtn" class="mini-action-btn" type="button">Свернуть все</button>
+        </div>
+      </div>
 
-    <footer class="site-footer">
-      База знаний по экосистеме Magnet.
+      <div class="search-input-box">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <circle cx="11" cy="11" r="7"></circle>
+          <line x1="20" y1="20" x2="16.2" y2="16.2"></line>
+        </svg>
+        <input id="searchInput" class="search-input" type="text" placeholder="Поиск по разделам и инструментам (Стейкинг, Pulse, Apex Era)..." />
+      </div>
+
+      <div id="tabsContainer" class="tabs-list"></div>
+      <div id="kbContent"></div>
+    </section>
+
+    <footer class="footer-caption">
+      База знаний Magnet.
     </footer>
   </div>
 
@@ -668,12 +935,12 @@
       tg.ready();
       tg.expand();
       try {
-        if (typeof tg.setHeaderColor === "function") tg.setHeaderColor("#090A0F");
-        if (typeof tg.setBackgroundColor === "function") tg.setBackgroundColor("#090A0F");
+        if (typeof tg.setHeaderColor === "function") tg.setHeaderColor("#07080D");
+        if (typeof tg.setBackgroundColor === "function") tg.setBackgroundColor("#07080D");
       } catch (e) {}
     }
 
-    function haptic(style = "light") {
+    function triggerHaptic(style = "light") {
       try {
         if (tg && tg.HapticFeedback && typeof tg.HapticFeedback.impactOccurred === "function") {
           tg.HapticFeedback.impactOccurred(style);
@@ -681,47 +948,75 @@
       } catch (e) {}
     }
 
-    const htmlRoot = document.documentElement;
-    const themeBtn = document.getElementById("themeBtn");
-    const themeIcon = document.getElementById("themeIcon");
-    const themeLabel = document.getElementById("themeLabel");
+    function openUrl(url) {
+      triggerHaptic("medium");
+      if (tg && url.startsWith("https://t.me/")) {
+        tg.openTelegramLink(url);
+      } else if (tg) {
+        tg.openLink(url);
+      } else {
+        window.open(url, "_blank");
+      }
+    }
 
-    function applyTheme(theme) {
+    // Переключение темы
+    const htmlRoot = document.documentElement;
+    const themeToggle = document.getElementById("themeToggle");
+    const themeIcon = document.getElementById("themeIcon");
+    const themeText = document.getElementById("themeText");
+
+    function setTheme(theme) {
       htmlRoot.setAttribute("data-theme", theme);
       if (theme === "light") {
         themeIcon.textContent = "🌙";
-        themeLabel.textContent = "Тёмная";
+        themeText.textContent = "Тёмная";
       } else {
         themeIcon.textContent = "☀️";
-        themeLabel.textContent = "Светлая";
+        themeText.textContent = "Светлая";
       }
-      try { localStorage.setItem("magnet_theme", theme); } catch (e) {}
+      try { localStorage.setItem("magnet_kb_theme", theme); } catch (e) {}
     }
 
-    const savedTheme = (() => {
-      try { return localStorage.getItem("magnet_theme"); } catch (e) { return null; }
+    const initialTheme = (() => {
+      try { return localStorage.getItem("magnet_kb_theme"); } catch (e) { return null; }
     })();
-    applyTheme(savedTheme === "light" ? "light" : "dark");
+    setTheme(initialTheme === "light" ? "light" : "dark");
 
-    themeBtn.addEventListener("click", () => {
-      haptic("light");
-      const current = htmlRoot.getAttribute("data-theme");
-      applyTheme(current === "dark" ? "light" : "dark");
+    themeToggle.addEventListener("click", () => {
+      triggerHaptic("light");
+      setTheme(htmlRoot.getAttribute("data-theme") === "dark" ? "light" : "dark");
     });
 
-    const TOPICS = [
-      { name: "Презентация Magnet в PDF", accent: "sky" },
-      { name: "Общая информация", accent: "violet" },
-      { name: "Партнёрские программы", accent: "rose" },
-      { name: "Аирдроп", accent: "emerald" },
-      { name: "Токены Magnet, Boost и NFT", accent: "amber" },
-      { name: "Инструкции, как подключить кошелёк", accent: "sky" },
-      { name: "Экосистема Magnet", accent: "violet" },
-      { name: "Обучение", accent: "emerald" }
-    ];
+    // Подсветка активной карточки и переход к нужному разделу базы знаний
+    const cardCryptoMagnet = document.getElementById("cardCryptoMagnet");
+    const cardPartnership = document.getElementById("cardPartnership");
+    const statusText = document.getElementById("statusText");
+    const statusTag = document.getElementById("statusTag");
 
-    const TOPIC_ORDER = TOPICS.map(t => t.name);
-    const TOPIC_ACCENT_MAP = Object.fromEntries(TOPICS.map(t => [t.name, t.accent]));
+    function setActiveCard(which) {
+      if (which === "crypto") {
+        cardCryptoMagnet.classList.add("active-glow");
+        cardPartnership.classList.remove("active-glow");
+        statusText.textContent = "Активная карточка «Crypto Magnet» — вход в Telegram Mini App и раздел Аирдропа.";
+        statusTag.textContent = "Crypto Magnet";
+      } else {
+        cardPartnership.classList.add("active-glow");
+        cardCryptoMagnet.classList.remove("active-glow");
+        statusText.textContent = "Активная карточка «Партнёрство» — мягкое свечение и подсветка контура.";
+        statusTag.textContent = "Партнёрство";
+      }
+    }
+
+    const TOPIC_ORDER = [
+      "Презентация Magnet в PDF",
+      "Общая информация",
+      "Партнёрские программы",
+      "Аирдроп",
+      "Токены Magnet, Boost и NFT",
+      "Инструкции, как подключить кошелёк",
+      "Экосистема Magnet",
+      "Обучение"
+    ];
 
     const ITEMS = [
       // === ПРЕЗЕНТАЦИЯ MAGNET В PDF ===
@@ -846,7 +1141,7 @@
         short: "Быстрый старт в боте Crypto Magnet для участия в Аирдропе и формирования команды.",
         whatIs: "Точка входа в мини-приложение Crypto Magnet, где участники запускают активности, собирают награды Аирдропа и приглашают партнеров.",
         howItWorks: [
-          "Перейдите в бот по кнопке ниже или через верхнюю кнопку «Регистрация в Crypto Magnet».",
+          "Перейдите в бот по кнопке ниже или через верхнюю карточку «Crypto Magnet».",
           "Начните накапливать баллы и награды без вложений."
         ],
         links: [{ label: "Открыть бота Crypto Magnet", url: "https://t.me/Magnet_Crypto_bot/start?startapp=66dc834497ac04a0545eceed" }]
@@ -1210,230 +1505,241 @@
       }
     ];
 
-    const categories = ["Все разделы", ...TOPIC_ORDER];
-    let activeCategory = "Все разделы";
-    let searchQuery = "";
-    const collapsedSections = new Set(TOPIC_ORDER);
-    const expandedCards = new Set();
-
-    const tabsBar = document.getElementById("tabsBar");
-    const contentArea = document.getElementById("contentArea");
-    const searchField = document.getElementById("searchField");
+    const tabsContainer = document.getElementById("tabsContainer");
+    const kbContent = document.getElementById("kbContent");
+    const searchInput = document.getElementById("searchInput");
     const expandAllBtn = document.getElementById("expandAllBtn");
     const collapseAllBtn = document.getElementById("collapseAllBtn");
 
-    function openExternalUrl(url) {
-      haptic("medium");
-      if (tg && url.startsWith("https://t.me/")) {
-        tg.openTelegramLink(url);
-      } else if (tg) {
-        tg.openLink(url);
-      } else {
-        window.open(url, "_blank");
-      }
+    let activeTopic = "Все разделы";
+    let searchText = "";
+    const collapsedGroups = new Set(TOPIC_ORDER);
+    const openCards = new Set();
+
+    function jumpToTopic(topicName, cardWhich) {
+      triggerHaptic("light");
+      setActiveCard(cardWhich);
+      activeTopic = topicName;
+      collapsedGroups.delete(topicName);
+      renderTabs();
+      renderKnowledgeBase();
+      document.getElementById("knowledgeBaseSection").scrollIntoView({ behavior: "smooth", block: "start" });
     }
 
+    document.getElementById("moreCryptoBtn").addEventListener("click", () => {
+      jumpToTopic("Аирдроп", "crypto");
+    });
+
+    document.getElementById("morePartnerBtn").addEventListener("click", () => {
+      jumpToTopic("Партнёрские программы", "partner");
+    });
+
+    cardCryptoMagnet.addEventListener("click", (e) => {
+      if (e.target.closest("a, button")) return;
+      triggerHaptic("light");
+      setActiveCard("crypto");
+    });
+
+    cardPartnership.addEventListener("click", (e) => {
+      if (e.target.closest("a, button")) return;
+      triggerHaptic("light");
+      setActiveCard("partner");
+    });
+
+    document.querySelectorAll(".featured-actions .cta-btn").forEach(a => {
+      a.addEventListener("click", (e) => {
+        e.preventDefault();
+        openUrl(a.getAttribute("href"));
+      });
+    });
+
     function renderTabs() {
-      tabsBar.innerHTML = "";
-      categories.forEach(cat => {
+      const allTabs = ["Все разделы", ...TOPIC_ORDER];
+      tabsContainer.innerHTML = "";
+      allTabs.forEach(tabName => {
         const btn = document.createElement("button");
         btn.type = "button";
-        btn.className = "tab-pill" + (cat === activeCategory ? " active" : "");
-        btn.textContent = cat;
+        btn.className = "topic-tab" + (tabName === activeTopic ? " active" : "");
+        btn.textContent = tabName;
         btn.addEventListener("click", () => {
-          haptic("light");
-          activeCategory = cat;
-          if (cat !== "Все разделы") {
-            collapsedSections.delete(cat);
+          triggerHaptic("light");
+          activeTopic = tabName;
+          if (tabName !== "Все разделы") {
+            collapsedGroups.delete(tabName);
           }
           renderTabs();
-          renderContent();
+          renderKnowledgeBase();
         });
-        tabsBar.appendChild(btn);
+        tabsContainer.appendChild(btn);
       });
     }
 
-    function buildCard(item, cardKey) {
-      const isOpen = expandedCards.has(cardKey);
+    function createKbCard(item, cardId) {
+      const isOpen = openCards.has(cardId);
       const card = document.createElement("div");
-      card.className = "item-card" + (isOpen ? " open" : "");
+      card.className = "kb-card" + (isOpen ? " open" : "");
 
-      const hasPosts = item.links && item.links.length > 0;
-      const sourceHint = hasPosts
+      const hasLinks = item.links && item.links.length > 0;
+      const postMeta = hasLinks
         ? (item.links.length > 1 ? `В базе + ${item.links.length} поста` : "В базе + пост в канале")
         : "В базе знаний";
 
-      const stepsHtml = (item.howItWorks || [])
-        .map(step => `<li>${step}</li>`)
-        .join("");
-
-      const linksHtml = hasPosts
-        ? item.links.map(l => `<a class="post-link" href="${l.url}" data-url="${l.url}">${l.label} →</a>`).join("")
-        : `<div class="post-link disabled">Подробный пост в канале готовится</div>`;
+      const stepsHtml = (item.howItWorks || []).map(s => `<li>${s}</li>`).join("");
+      const linksHtml = hasLinks
+        ? item.links.map(l => `<a class="ext-link-btn" href="${l.url}" data-url="${l.url}">${l.label} →</a>`).join("")
+        : `<div class="ext-link-btn disabled">Подробный пост в канале готовится</div>`;
 
       card.innerHTML = `
-        <div class="item-head">
-          <div class="item-title-row">
-            <div class="item-title">${item.title}</div>
-            <span class="item-tag ${item.status ? "muted" : ""}">${item.status || "База знаний"}</span>
+        <div>
+          <div class="kb-card-top">
+            <div class="kb-card-title">${item.title}</div>
+            <span class="kb-card-badge ${item.status ? "soon" : ""}">${item.status || "База знаний"}</span>
           </div>
-          <div class="item-summary">${item.short}</div>
-          <div class="item-foot">
-            <span class="item-toggle-text">${isOpen ? "Свернуть разбор ▲" : "Раскрыть разбор ▼"}</span>
-            <span class="item-source-hint">${sourceHint}</span>
-          </div>
+          <div class="kb-card-short">${item.short}</div>
         </div>
-        <div class="item-body">
-          <div class="detail-box">
-            <div class="detail-label">Что это простыми словами</div>
-            <div class="detail-copy">${item.whatIs}</div>
+        <div>
+          <div class="kb-card-footer">
+            <button class="kb-more-btn" type="button">${isOpen ? "Скрыть ▲" : "Подробнее ▼"}</button>
+            <span class="kb-post-meta">${postMeta}</span>
           </div>
-          ${stepsHtml ? `
-          <div class="detail-box">
-            <div class="detail-label">Как это работает и что даёт</div>
-            <ul class="detail-list">${stepsHtml}</ul>
-          </div>
-          ` : ""}
-          <div class="detail-actions">
-            ${linksHtml}
-            <button class="close-card-btn" type="button">Свернуть карточку ▲</button>
+          <div class="kb-card-details">
+            <div class="detail-panel">
+              <div class="detail-panel-title">Что это простыми словами</div>
+              <div class="detail-panel-text">${item.whatIs}</div>
+            </div>
+            ${stepsHtml ? `
+            <div class="detail-panel">
+              <div class="detail-panel-title">Как это работает и что даёт</div>
+              <ul class="detail-panel-list">${stepsHtml}</ul>
+            </div>
+            ` : ""}
+            <div class="detail-links">${linksHtml}</div>
           </div>
         </div>
       `;
 
-      const toggleCard = () => {
-        haptic("light");
-        if (expandedCards.has(cardKey)) {
-          expandedCards.delete(cardKey);
+      const toggleFn = () => {
+        triggerHaptic("light");
+        if (openCards.has(cardId)) {
+          openCards.delete(cardId);
         } else {
-          expandedCards.add(cardKey);
+          openCards.add(cardId);
         }
-        renderContent();
+        renderKnowledgeBase();
       };
 
-      card.querySelector(".item-head").addEventListener("click", toggleCard);
-      card.querySelector(".close-card-btn").addEventListener("click", (e) => {
+      card.querySelector(".kb-more-btn").addEventListener("click", (e) => {
         e.stopPropagation();
-        haptic("light");
-        expandedCards.delete(cardKey);
-        renderContent();
+        toggleFn();
       });
 
-      card.querySelectorAll("a.post-link").forEach(a => {
+      card.addEventListener("click", (e) => {
+        if (e.target.closest("a, button, .kb-card-details")) return;
+        toggleFn();
+      });
+
+      card.querySelectorAll("a.ext-link-btn").forEach(a => {
         a.addEventListener("click", (e) => {
           e.preventDefault();
           e.stopPropagation();
-          openExternalUrl(a.getAttribute("data-url"));
+          openUrl(a.getAttribute("data-url"));
         });
       });
 
       return card;
     }
 
-    function renderContent() {
-      const q = searchQuery.trim().toLowerCase();
-
+    function renderKnowledgeBase() {
+      const q = searchText.trim().toLowerCase();
       const filtered = ITEMS.filter(item => {
-        const matchCat = activeCategory === "Все разделы" || item.category === activeCategory;
-        const matchSearch = !q ||
+        const matchTopic = activeTopic === "Все разделы" || item.category === activeTopic;
+        const matchQuery = !q ||
           item.title.toLowerCase().includes(q) ||
           item.short.toLowerCase().includes(q) ||
           item.whatIs.toLowerCase().includes(q) ||
           item.category.toLowerCase().includes(q);
-        return matchCat && matchSearch;
+        return matchTopic && matchQuery;
       });
 
       if (filtered.length === 0) {
-        contentArea.innerHTML = `<div class="empty-state">По запросу «${searchQuery}» ничего не найдено. Попробуйте другое слово или выберите «Все разделы».</div>`;
+        kbContent.innerHTML = `<div class="empty-msg">По запросу «${searchText}» ничего не найдено. Попробуйте другое слово или выберите «Все разделы».</div>`;
         return;
       }
 
-      contentArea.innerHTML = "";
+      kbContent.innerHTML = "";
+      const topicsToShow = activeTopic === "Все разделы" ? TOPIC_ORDER : [activeTopic];
 
-      const topicsToRender = activeCategory === "Все разделы"
-        ? TOPIC_ORDER
-        : [activeCategory];
+      topicsToShow.forEach(topicName => {
+        const groupItems = filtered.filter(i => i.category === topicName);
+        if (groupItems.length === 0) return;
 
-      topicsToRender.forEach(topicName => {
-        const topicItems = filtered.filter(i => i.category === topicName);
-        if (topicItems.length === 0) return;
-
-        const isCollapsed = q ? false : collapsedSections.has(topicName);
-        const accent = TOPIC_ACCENT_MAP[topicName] || "violet";
-
+        const isCollapsed = q ? false : collapsedGroups.has(topicName);
         const groupEl = document.createElement("div");
-        groupEl.className = "section-group" + (isCollapsed ? " collapsed" : "");
-        groupEl.setAttribute("data-accent", accent);
+        groupEl.className = "group-block" + (isCollapsed ? " collapsed" : "");
 
-        const triggerBtn = document.createElement("button");
-        triggerBtn.type = "button";
-        triggerBtn.className = "section-trigger";
-        triggerBtn.innerHTML = `
-          <div class="section-trigger-left">
-            <span class="section-caret">▼</span>
-            <span class="section-name">${topicName}</span>
+        const headerBtn = document.createElement("button");
+        headerBtn.type = "button";
+        headerBtn.className = "group-header-btn";
+        headerBtn.innerHTML = `
+          <div class="group-header-left">
+            <span class="group-arrow">▼</span>
+            <span class="group-title">${topicName}</span>
           </div>
-          <span class="section-meta">${topicItems.length} ${topicItems.length === 1 ? "пункт" : (topicItems.length < 5 ? "пункта" : "пунктов")}</span>
+          <span class="group-count">${groupItems.length} ${groupItems.length === 1 ? "пункт" : (groupItems.length < 5 ? "пункта" : "пунктов")}</span>
         `;
 
-        triggerBtn.addEventListener("click", () => {
-          haptic("light");
-          if (collapsedSections.has(topicName)) {
-            collapsedSections.delete(topicName);
+        headerBtn.addEventListener("click", () => {
+          triggerHaptic("light");
+          if (collapsedGroups.has(topicName)) {
+            collapsedGroups.delete(topicName);
           } else {
-            collapsedSections.add(topicName);
+            collapsedGroups.add(topicName);
           }
-          renderContent();
+          renderKnowledgeBase();
         });
 
-        const panelEl = document.createElement("div");
-        panelEl.className = "section-panel";
+        const bodyEl = document.createElement("div");
+        bodyEl.className = "group-body";
 
-        const listEl = document.createElement("div");
-        listEl.className = "item-list";
-
-        topicItems.forEach((item, idx) => {
-          const cardKey = `${topicName}__${item.title}__${idx}`;
-          listEl.appendChild(buildCard(item, cardKey));
+        groupItems.forEach((item, idx) => {
+          const cardId = `${topicName}__${item.title}__${idx}`;
+          bodyEl.appendChild(createKbCard(item, cardId));
         });
 
-        panelEl.appendChild(listEl);
-        groupEl.appendChild(triggerBtn);
-        groupEl.appendChild(panelEl);
-        contentArea.appendChild(groupEl);
+        groupEl.appendChild(headerBtn);
+        groupEl.appendChild(bodyEl);
+        kbContent.appendChild(groupEl);
       });
     }
 
     expandAllBtn.addEventListener("click", () => {
-      haptic("light");
-      TOPIC_ORDER.forEach(t => collapsedSections.delete(t));
-      renderContent();
+      triggerHaptic("light");
+      TOPIC_ORDER.forEach(t => collapsedGroups.delete(t));
+      renderKnowledgeBase();
     });
 
     collapseAllBtn.addEventListener("click", () => {
-      haptic("light");
-      TOPIC_ORDER.forEach(t => collapsedSections.add(t));
-      expandedCards.clear();
-      renderContent();
+      triggerHaptic("light");
+      TOPIC_ORDER.forEach(t => collapsedGroups.add(t));
+      openCards.clear();
+      renderKnowledgeBase();
     });
 
-    searchField.addEventListener("input", (e) => {
-      searchQuery = e.target.value;
-      renderContent();
-    });
-
-    document.querySelectorAll(".action-btn").forEach(btn => {
-      btn.addEventListener("click", (e) => {
-        e.preventDefault();
-        openExternalUrl(btn.getAttribute("href"));
-      });
+    searchInput.addEventListener("input", (e) => {
+      searchText = e.target.value;
+      renderKnowledgeBase();
     });
 
     renderTabs();
-    renderContent();
+    renderKnowledgeBase();
   </script>
 </body>
 </html>
-```[cite: 3]
+```[cite: 3, 4]
 
-Если захотите доработать сетку карточек (например, сделать отдельные небольшие квадратные кнопки-инструменты внутри разделов или поменять порядок каких-то карточек) — просто напишите, какой именно раздел так оформить.
+### Что здесь сделано
+* **Главный экран:** повторяет композицию со скриншота — глубокий тёмный фон с мягкими переливами, центрированный логотип `magnet-logo.png`, заголовок **«База знаний Magnet»** (без слова «навигатор»), две карточки («Crypto Magnet» и «Партнёрство») с мини-плашками внутри, кнопками запуска и «Подробнее», а под ними — строка состояния с подсветкой активной карточки[cite: 3, 4].
+* **База знаний ниже:** под строкой состояния собраны все 8 разделов и все карточки из вашего старого файла с поиском, вкладками, кнопками раскрытия и ссылками на посты в канале[cite: 3].
+* **Тема и Telegram:** переключение тёмной и светлой темы сохранено, ссылки открываются через `Telegram.WebApp`, а тактильный отклик работает в Telegram без ошибок.
+
+Вставьте этот код в `index.html` в репозитории на GitHub и посмотрите, как выглядит вживую. Если нужно подправить какие-то детали в верхних карточках или в разделах ниже — напишите, что именно поменять.
