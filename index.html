@@ -93,7 +93,7 @@
       transition: background-color 0.22s ease, color 0.22s ease;
     }
 
-    /* Сюжетная заставка: контур планеты поднимается к центру, загорается звезда, затем проявляется логотип */
+    /* Заставка по мотивам видео: дуга горизонта, звёздный луч по центру и подъём планеты к середине экрана */
     .splash-overlay {
       position: fixed;
       inset: 0;
@@ -101,7 +101,7 @@
       display: flex;
       align-items: center;
       justify-content: center;
-      background: #05060B;
+      background: #020306;
       overflow: hidden;
       transition: opacity 0.45s ease, visibility 0.45s ease;
       cursor: pointer;
@@ -113,135 +113,128 @@
       pointer-events: none;
     }
 
-    .planet-stage {
+    .horizon-scene {
       position: relative;
-      width: 260px;
-      height: 260px;
+      width: 100%;
+      height: 100%;
+      max-width: 540px;
       display: flex;
       align-items: center;
       justify-content: center;
-      animation: planetAscend 2.7s cubic-bezier(0.22, 1, 0.36, 1) forwards;
     }
 
-    @keyframes planetAscend {
-      0% { transform: translateY(34vh) scale(0.76); }
-      55% { transform: translateY(2vh) scale(0.96); }
-      100% { transform: translateY(0) scale(1); }
-    }
-
-    .planet-sphere {
+    .horizon-planet-wrap {
       position: absolute;
-      width: 210px;
-      height: 210px;
-      border-radius: 50%;
-      border: 1.5px solid rgba(103, 232, 249, 0.14);
-      background: radial-gradient(circle at 50% 62%, rgba(34, 211, 238, 0.0) 0%, rgba(15, 23, 42, 0.08) 70%, rgba(5, 6, 11, 0.85) 100%);
-      animation: planetLit 2.7s ease-in-out forwards;
+      left: 50%;
+      top: 50%;
+      width: 460px;
+      height: 460px;
+      transform: translate(-50%, 16%);
+      animation: horizonAscend 2.9s cubic-bezier(0.22, 1, 0.36, 1) forwards;
     }
 
-    @keyframes planetLit {
-      0% {
-        border-color: rgba(103, 232, 249, 0.08);
-        box-shadow: 0 0 0 rgba(34, 211, 238, 0);
-        background: radial-gradient(circle at 50% 62%, rgba(34, 211, 238, 0.0) 0%, rgba(5, 6, 11, 0.9) 100%);
-      }
-      45% {
-        border-color: rgba(103, 232, 249, 0.42);
-        box-shadow: 0 0 18px rgba(34, 211, 238, 0.16);
-        background: radial-gradient(circle at 50% 62%, rgba(34, 211, 238, 0.05) 0%, rgba(10, 14, 28, 0.78) 100%);
-      }
-      80% {
-        border-color: rgba(165, 243, 252, 0.92);
-        box-shadow: 0 0 38px rgba(34, 211, 238, 0.45), inset 0 0 28px rgba(34, 211, 238, 0.22);
-        background: radial-gradient(circle at 50% 58%, rgba(103, 232, 249, 0.24) 0%, rgba(24, 34, 66, 0.55) 68%, rgba(9, 12, 24, 0.86) 100%);
-      }
-      100% {
-        border-color: rgba(165, 243, 252, 0.95);
-        box-shadow: 0 0 46px rgba(34, 211, 238, 0.55), inset 0 0 34px rgba(168, 85, 247, 0.24);
-        background: radial-gradient(circle at 50% 56%, rgba(165, 243, 252, 0.30) 0%, rgba(30, 41, 82, 0.50) 70%, rgba(10, 14, 28, 0.85) 100%);
-      }
+    @keyframes horizonAscend {
+      0% { transform: translate(-50%, 24%) scale(0.92); }
+      48% { transform: translate(-50%, 6%) scale(0.97); }
+      100% { transform: translate(-50%, -8%) scale(1.02); }
     }
 
-    .planet-contour-arc {
-      position: absolute;
-      width: 210px;
-      height: 210px;
+    .horizon-globe {
+      position: relative;
+      width: 100%;
+      height: 100%;
       border-radius: 50%;
-      border: 2.5px solid transparent;
-      border-top-color: #A5F3FC;
-      border-right-color: rgba(103, 232, 249, 0.65);
-      transform: rotate(-35deg);
+      background: radial-gradient(circle at 50% 6%, rgba(165, 243, 252, 0.22) 0%, rgba(18, 26, 46, 0.55) 18%, rgba(4, 6, 12, 0.96) 44%, #020306 70%);
+      box-shadow: 0 -6px 34px rgba(165, 243, 252, 0.24), inset 0 10px 30px rgba(165, 243, 252, 0.14);
       opacity: 0;
-      animation: contourDraw 2.7s ease-out forwards;
+      animation: globeFadeGlow 2.9s ease-in-out forwards;
     }
 
-    @keyframes contourDraw {
-      0% { opacity: 0.05; transform: rotate(-110deg) scale(0.85); }
-      35% { opacity: 0.65; transform: rotate(-55deg) scale(0.96); }
-      75% { opacity: 1; transform: rotate(15deg) scale(1); }
-      100% { opacity: 0.95; transform: rotate(45deg) scale(1); }
+    @keyframes globeFadeGlow {
+      0% { opacity: 0.08; }
+      35% { opacity: 0.55; }
+      75% { opacity: 0.95; }
+      100% { opacity: 1; }
     }
 
-    .star-flare {
+    .horizon-rim {
       position: absolute;
-      width: 14px;
-      height: 14px;
-      border-radius: 50%;
-      background: #FFFFFF;
+      left: 50%;
+      top: 0;
+      width: 340px;
+      height: 76px;
+      transform: translateX(-50%) scaleX(0.35);
+      border-top: 2px solid rgba(255, 255, 255, 0.92);
+      border-radius: 50% 50% 0 0 / 100% 100% 0 0;
+      filter: drop-shadow(0 0 10px rgba(224, 242, 254, 0.85));
       opacity: 0;
-      transform: scale(0.2);
-      box-shadow:
-        0 0 18px 6px rgba(165, 243, 252, 0.9),
-        0 0 48px 18px rgba(34, 211, 238, 0.55),
-        0 0 84px 28px rgba(168, 85, 247, 0.32);
-      animation: starRiseGrow 2.7s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+      animation: rimReveal 2.9s ease-out forwards;
     }
 
-    .star-flare::before,
-    .star-flare::after {
+    @keyframes rimReveal {
+      0% { opacity: 0; transform: translateX(-50%) scaleX(0.18); }
+      28% { opacity: 0.55; transform: translateX(-50%) scaleX(0.55); }
+      68% { opacity: 1; transform: translateX(-50%) scaleX(0.95); }
+      100% { opacity: 1; transform: translateX(-50%) scaleX(1.08); }
+    }
+
+    .horizon-star-cross {
+      position: absolute;
+      left: 50%;
+      top: 0;
+      width: 8px;
+      height: 8px;
+      transform: translate(-50%, -50%) scale(0.1);
+      opacity: 0;
+      animation: starCrossBloom 2.9s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+
+    .horizon-star-cross::before,
+    .horizon-star-cross::after {
       content: "";
       position: absolute;
       left: 50%;
       top: 50%;
       transform: translate(-50%, -50%);
-      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.95), transparent);
       border-radius: 999px;
+      background: radial-gradient(circle, #FFFFFF 0%, rgba(224, 242, 254, 0.85) 35%, transparent 100%);
     }
 
-    .star-flare::before {
-      width: 120px;
-      height: 2px;
+    .horizon-star-cross::before {
+      width: 14px;
+      height: 150px;
+      box-shadow: 0 0 18px rgba(255, 255, 255, 0.9);
     }
 
-    .star-flare::after {
-      width: 2px;
-      height: 120px;
-      background: linear-gradient(180deg, transparent, rgba(255, 255, 255, 0.95), transparent);
+    .horizon-star-cross::after {
+      width: 170px;
+      height: 4px;
+      box-shadow: 0 0 14px rgba(186, 230, 253, 0.85);
     }
 
-    @keyframes starRiseGrow {
-      0%, 42% { opacity: 0; transform: translateY(26px) scale(0.15); }
-      55% { opacity: 0.85; transform: translateY(8px) scale(0.65); }
-      82% { opacity: 1; transform: translateY(-4px) scale(1.35); }
-      100% { opacity: 0.92; transform: translateY(-6px) scale(1.55); }
+    @keyframes starCrossBloom {
+      0%, 22% { opacity: 0; transform: translate(-50%, -50%) scale(0.1); }
+      45% { opacity: 0.9; transform: translate(-50%, -50%) scale(0.75); }
+      78% { opacity: 1; transform: translate(-50%, -50%) scale(1.25); }
+      100% { opacity: 0.95; transform: translate(-50%, -50%) scale(1.38); }
     }
 
     .splash-logo-final {
       position: relative;
-      z-index: 5;
-      height: 52px;
+      z-index: 6;
+      height: 50px;
       width: auto;
       max-width: 220px;
       object-fit: contain;
       opacity: 0;
       transform: scale(0.92);
-      filter: drop-shadow(0 0 24px rgba(165, 243, 252, 0.75));
-      animation: finalLogoShow 2.7s ease-out forwards;
+      filter: drop-shadow(0 0 24px rgba(186, 230, 253, 0.72));
+      animation: finalLogoShow 2.9s ease-out forwards;
     }
 
     @keyframes finalLogoShow {
-      0%, 72% { opacity: 0; transform: scale(0.90); }
-      88% { opacity: 0.85; transform: scale(1.02); }
+      0%, 74% { opacity: 0; transform: scale(0.90); }
+      89% { opacity: 0.85; transform: scale(1.02); }
       100% { opacity: 1; transform: scale(1); }
     }
 
@@ -303,7 +296,11 @@
 
     .hero-box {
       text-align: center;
-      margin-top: 6px;
+      margin-top: 4px;
+      margin-bottom: 12px;
+    }
+
+    .hero-box.home-spaced {
       margin-bottom: 18px;
     }
 
@@ -313,6 +310,9 @@
       justify-content: center;
       text-decoration: none;
       min-height: 40px;
+    }
+
+    .hero-box.home-spaced .hero-logo-link {
       margin-bottom: 14px;
     }
 
@@ -335,6 +335,14 @@
       background: linear-gradient(90deg, #67E8F9 0%, #C084FC 100%);
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
+    }
+
+    .home-only-intro {
+      display: none;
+    }
+
+    .home-only-intro.visible {
+      display: block;
     }
 
     .hero-intro-title {
@@ -471,9 +479,10 @@
       50% { transform: scale(1.25); opacity: 0.72; }
     }
 
+    /* Тонкий градиентный подзаголовок на плашках */
     .start-call-beam.cyan {
       font-size: 12.5px;
-      font-weight: 750;
+      font-weight: 400;
       background: linear-gradient(90deg, #67E8F9 0%, #22D3EE 55%, #A5F3FC 100%);
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
@@ -481,7 +490,7 @@
 
     .start-call-beam.purple {
       font-size: 12.5px;
-      font-weight: 750;
+      font-weight: 400;
       background: linear-gradient(90deg, #C084FC 0%, #D8B4FE 50%, #F0ABFC 100%);
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
@@ -606,13 +615,15 @@
       margin-bottom: 0;
     }
 
+    /* Уменьшенный шрифт краткой инструкции на экранах Подробнее */
     .anchor-box {
       background: var(--surface-chip);
       border: 1px dashed var(--border-subtle);
       border-radius: 11px;
       padding: 10px 12px;
       margin-bottom: 12px;
-      font-size: 13px;
+      font-size: 12px;
+      line-height: 1.4;
       color: var(--text-dim);
       word-break: break-word;
     }
@@ -625,6 +636,41 @@
       display: flex;
       flex-direction: column;
       gap: 8px;
+    }
+
+    .guide-queue-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .guide-queue-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 10px 12px;
+      border-radius: 12px;
+      background: var(--surface-chip);
+      border: 1px solid var(--border-subtle);
+    }
+
+    .guide-queue-title {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--text-main);
+    }
+
+    .guide-queue-badge {
+      flex: 0 0 auto;
+      font-size: 10px;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: var(--surface-2);
+      border: 1px solid var(--border-subtle);
+      color: var(--text-dim);
     }
 
     .kb-controls-card {
@@ -924,12 +970,14 @@
   </style>
 </head>
 <body>
-  <!-- Заставка при входе в приложение -->
+  <!-- Заставка по мотивам видео -->
   <div id="splashOverlay" class="splash-overlay" aria-hidden="true">
-    <div class="planet-stage">
-      <div class="planet-sphere"></div>
-      <div class="planet-contour-arc"></div>
-      <div class="star-flare"></div>
+    <div class="horizon-scene">
+      <div class="horizon-planet-wrap">
+        <div class="horizon-globe"></div>
+        <div class="horizon-rim"></div>
+        <div class="horizon-star-cross"></div>
+      </div>
       <img
         class="splash-logo-final"
         src="magnet-logo.png"
@@ -951,7 +999,7 @@
       </div>
     </div>
 
-    <header class="hero-box">
+    <header id="heroBox" class="hero-box home-spaced">
       <a class="hero-logo-link" href="#top" aria-label="MAGNET">
         <img
           class="hero-logo-img"
@@ -961,8 +1009,10 @@
         />
         <span id="heroLogoFallback" class="hero-logo-fallback" style="display:none;">∞ MAGNET</span>
       </a>
-      <h1 class="hero-intro-title" data-i18n="introTitle">Экосистема возможностей для роста дохода, капитала и бизнеса в криптосфере.</h1>
-      <p class="hero-intro-sub" data-i18n="introSub">От бесплатного старта без вложений до системы постоянного дохода.</p>
+      <div id="homeOnlyIntro" class="home-only-intro visible">
+        <h1 class="hero-intro-title" data-i18n="introTitle">Экосистема возможностей для роста дохода, капитала и бизнеса в криптосфере.</h1>
+        <p class="hero-intro-sub" data-i18n="introSub">От бесплатного старта без вложений до системы постоянного дохода.</p>
+      </div>
     </header>
 
     <!-- ГЛАВНЫЙ ЭКРАН -->
@@ -1038,11 +1088,11 @@
         <h2 class="detail-title" data-i18n="titlePartner">Партнёрство в Magnet</h2>
         <div class="detail-list-box">
           <ul class="detail-points">
-            <li data-i18n="pm1">Регистрация в качестве партнёра на сайте</li>
+            <li data-i18n="pm1">Регистрация в качестве партнёра на сайте Magnet</li>
             <li data-i18n="pm2">Покупка статусного NFT от $10</li>
             <li data-i18n="pm3">Доступ к экосистеме продуктов 57+, партнёрским программам и накоплению токенов</li>
             <li data-i18n="pm4">Две партнёрские программы (100% в сеть)</li>
-            <li data-i18n="pm5">Активный и пассивный / инвестиционный доход</li>
+            <li data-i18n="pm5">Активный / пассивный и инвестиционный доход</li>
           </ul>
         </div>
         <div class="anchor-box" id="instruction-magnet">
@@ -1079,16 +1129,27 @@
     <section id="screenInstructions" class="screen" aria-label="Инструкции">
       <div class="detail-screen-card">
         <div class="detail-kicker" data-i18n="navInstructions">Инструкции</div>
-        <h2 class="detail-title" data-i18n="instrPageTitle">Как подключиться и стартовать</h2>
-        <div class="detail-list-box">
-          <ul class="detail-points">
-            <li data-i18n="ins1">1. Crypto Magnet: откройте бота, подтвердите пригласителя и выполняйте игровые задания.</li>
-            <li data-i18n="ins2">2. Кошелёк: подготовьте криптокошелёк, пополните его в POLS (часть оставьте на газ), при необходимости обменяйте на DAI.</li>
-            <li data-i18n="ins3">3. Партнёрство на сайте: войдите через кошелёк, выберите уровень статусного NFT от $10 и подтвердите оплату.</li>
-          </ul>
+        <h2 class="detail-title" data-i18n="instrPageTitle">Список инструкций</h2>
+        <div class="guide-queue-list">
+          <div class="guide-queue-item">
+            <span class="guide-queue-title" data-i18n="guideRegCrypto">Регистрация в Crypto Magnet</span>
+            <span class="guide-queue-badge" data-i18n="soonBadge">Готовится</span>
+          </div>
+          <div class="guide-queue-item">
+            <span class="guide-queue-title" data-i18n="guideRegMagnet">Регистрация в Magnet</span>
+            <span class="guide-queue-badge" data-i18n="soonBadge">Готовится</span>
+          </div>
+          <div class="guide-queue-item">
+            <span class="guide-queue-title" data-i18n="guideWallet">Как подключить кошелёк</span>
+            <span class="guide-queue-badge" data-i18n="soonBadge">Готовится</span>
+          </div>
+          <div class="guide-queue-item">
+            <span class="guide-queue-title" data-i18n="guideBuyCrypto">Как приобрести криптовалюту</span>
+            <span class="guide-queue-badge" data-i18n="soonBadge">Готовится</span>
+          </div>
         </div>
         <div class="detail-actions-col">
-          <button id="goWalletGuideBtn" class="btn-purple" type="button" data-i18n="openWalletGuide">Открыть разбор по кошельку</button>
+          <button id="goWalletGuideBtn" class="btn-purple" type="button" data-i18n="openWalletGuide">Открыть разбор по кошельку в базе знаний</button>
           <button class="btn-more help-from-detail" type="button" data-i18n="helpBtn">Помощь</button>
         </div>
       </div>
@@ -1098,21 +1159,29 @@
     <section id="screenContacts" class="screen" aria-label="Контакты">
       <div class="detail-screen-card">
         <div class="detail-kicker" data-i18n="navContacts">Контакты</div>
-        <h2 class="detail-title" data-i18n="contactsTitle">Каналы, чаты и помощь</h2>
+        <h2 class="detail-title" data-i18n="contactsTitle">Каналы, обучение и ресурсы Magnet</h2>
         <div class="detail-block">
-          <div class="detail-block-text" data-i18n="contactsDesc">Здесь собраны ссылки на каналы и чаты по Magnet, а также связь для помощи по вопросам старта и регистрации.</div>
+          <div class="detail-block-text" data-i18n="contactsDesc">Открытые каналы и материалы для участников, а также основные ссылки для старта.</div>
         </div>
         <div class="contact-links-list">
-          <a class="contact-link-card" href="https://t.me/magnet_k" data-ext="https://t.me/magnet_k">
-            <span>Канал Magnet</span>
+          <a class="contact-link-card" href="https://t.me/magnet_k">
+            <span data-i18n="contactChannel">Канал</span>
             <span class="sub">Telegram -></span>
           </a>
-          <a class="contact-link-card" href="https://t.me/Magnet_Crypto_bot/start?startapp=66dc834497ac04a0545eceed" data-ext="https://t.me/Magnet_Crypto_bot/start?startapp=66dc834497ac04a0545eceed">
+          <a class="contact-link-card" href="https://t.me/+5UKBJioxLtc5Zjli">
+            <span data-i18n="contactCreatives">Креативы</span>
+            <span class="sub">Telegram -></span>
+          </a>
+          <a class="contact-link-card" href="https://t.me/magnet_obuchenie">
+            <span data-i18n="contactEducation">Обучение</span>
+            <span class="sub">Telegram -></span>
+          </a>
+          <a class="contact-link-card" href="https://t.me/Magnet_Crypto_bot/start?startapp=66dc834497ac04a0545eceed">
             <span>Crypto Magnet Bot</span>
             <span class="sub">Mini App -></span>
           </a>
-          <a class="contact-link-card" href="https://magnet-finance.space/?refUid=DTDELKW" data-ext="https://magnet-finance.space/?refUid=DTDELKW">
-            <span>Сайт партнёрства Magnet</span>
+          <a class="contact-link-card" href="https://magnet-finance.space/?refUid=DTDELKW">
+            <span data-i18n="contactSite">Сайт Magnet</span>
             <span class="sub">Web -></span>
           </a>
         </div>
@@ -1162,7 +1231,7 @@
       splashOverlay.classList.add("hidden");
     }
     splashOverlay.addEventListener("click", hideSplash);
-    setTimeout(hideSplash, 2750);
+    setTimeout(hideSplash, 2950);
 
     function haptic(style = "light") {
       try {
@@ -1202,11 +1271,11 @@
         cm2: "Простые задания в игровом формате в удобное время",
         cm3: "Разовый доход после листинга токена MGT на биржах",
         cm4: "Партнёрская программа",
-        pm1: "Регистрация в качестве партнёра на сайте",
+        pm1: "Регистрация в качестве партнёра на сайте Magnet",
         pm2: "Покупка статусного NFT от $10",
         pm3: "Доступ к экосистеме продуктов 57+, партнёрским программам и накоплению токенов",
         pm4: "Две партнёрские программы (100% в сеть)",
-        pm5: "Активный и пассивный / инвестиционный доход",
+        pm5: "Активный / пассивный и инвестиционный доход",
         shortInstrLabel: "Краткая инструкция:",
         cmShortInstr: "запустите бота по кнопке ниже, подтвердите вашего пригласителя и ознакомьтесь с подробной инструкцией в разделе «Инструкции».",
         pmShortInstr: "перейдите на сайт по кнопке ниже, подключите кошелёк и оплатите выбранный уровень NFT с учётом комиссии сети. Если нужна подготовка с кошельком или пополнением - посмотрите раздел «Инструкции» или нажмите «Помощь».",
@@ -1218,13 +1287,19 @@
         searchPh: "Поиск по базе знаний...",
         selectTopic: "Выберите тему",
         allTopics: "Все темы",
-        instrPageTitle: "Как подключиться и стартовать",
-        ins1: "1. Crypto Magnet: откройте бота, подтвердите пригласителя и выполняйте игровые задания.",
-        ins2: "2. Кошелёк: подготовьте криптокошелёк, пополните его в POLS (часть оставьте на газ), при необходимости обменяйте на DAI.",
-        ins3: "3. Партнёрство на сайте: войдите через кошелёк, выберите уровень статусного NFT от $10 и подтвердите оплату.",
-        openWalletGuide: "Открыть разбор по кошельку",
-        contactsTitle: "Каналы, чаты и помощь",
-        contactsDesc: "Здесь собраны ссылки на каналы и чаты по Magnet, а также связь для помощи по вопросам старта и регистрации.",
+        instrPageTitle: "Список инструкций",
+        guideRegCrypto: "Регистрация в Crypto Magnet",
+        guideRegMagnet: "Регистрация в Magnet",
+        guideWallet: "Как подключить кошелёк",
+        guideBuyCrypto: "Как приобрести криптовалюту",
+        soonBadge: "Готовится",
+        openWalletGuide: "Открыть разбор по кошельку в базе знаний",
+        contactsTitle: "Каналы, обучение и ресурсы Magnet",
+        contactsDesc: "Открытые каналы и материалы для участников, а также основные ссылки для старта.",
+        contactChannel: "Канал",
+        contactCreatives: "Креативы",
+        contactEducation: "Обучение",
+        contactSite: "Сайт Magnet",
         themeLight: "Светлая",
         themeDark: "Тёмная"
       },
@@ -1246,11 +1321,11 @@
         cm2: "Simple game-format tasks at a convenient time",
         cm3: "One-time income after MGT token exchange listing",
         cm4: "Referral / partner program",
-        pm1: "Partner registration on the website",
+        pm1: "Partner registration on the Magnet website",
         pm2: "Status NFT starting from $10",
         pm3: "Access to 57+ ecosystem products, partner programs, and token accumulation",
         pm4: "Two partner programs (100% to network)",
-        pm5: "Active and passive / investment income",
+        pm5: "Active / passive and investment income",
         shortInstrLabel: "Quick guide:",
         cmShortInstr: "launch the bot below, confirm your inviter, and check the full guide in the Guides tab.",
         pmShortInstr: "open the site below, connect your wallet, and pay for the selected NFT tier including network gas. If you need help with a wallet or funding, open Guides or tap Help.",
@@ -1262,13 +1337,19 @@
         searchPh: "Search knowledge base...",
         selectTopic: "Select topic",
         allTopics: "All topics",
-        instrPageTitle: "How to connect and start",
-        ins1: "1. Crypto Magnet: launch the bot, confirm your inviter, and complete game tasks.",
-        ins2: "2. Wallet: set up a crypto wallet, fund it with POLS (keep some for gas), and swap to DAI if needed.",
-        ins3: "3. Website partnership: connect your wallet, pick a status NFT tier from $10, and confirm payment.",
-        openWalletGuide: "Open wallet guide",
-        contactsTitle: "Channels, chats and help",
-        contactsDesc: "Links to Magnet channels, chats, and help for onboarding and registration.",
+        instrPageTitle: "Guides list",
+        guideRegCrypto: "Registration in Crypto Magnet",
+        guideRegMagnet: "Registration in Magnet",
+        guideWallet: "How to connect a wallet",
+        guideBuyCrypto: "How to buy cryptocurrency",
+        soonBadge: "Coming soon",
+        openWalletGuide: "Open wallet guide in knowledge base",
+        contactsTitle: "Magnet channels, training and links",
+        contactsDesc: "Open channels and training materials along with key links to get started.",
+        contactChannel: "Channel",
+        contactCreatives: "Creatives",
+        contactEducation: "Training",
+        contactSite: "Magnet Website",
         themeLight: "Light",
         themeDark: "Dark"
       }
@@ -1287,6 +1368,8 @@
     const langBtn = document.getElementById("langBtn");
     const searchInput = document.getElementById("searchInput");
     const topicSelect = document.getElementById("topicSelect");
+    const heroBox = document.getElementById("heroBox");
+    const homeOnlyIntro = document.getElementById("homeOnlyIntro");
 
     function updateThemeButtonLabel() {
       const isLight = document.documentElement.getAttribute("data-theme") === "light";
@@ -1847,6 +1930,10 @@
     function showScreen(name) {
       Object.values(screens).forEach(s => s.classList.remove("active"));
       if (screens[name]) screens[name].classList.add("active");
+
+      const isHome = name === "home";
+      homeOnlyIntro.classList.toggle("visible", isHome);
+      heroBox.classList.toggle("home-spaced", isHome);
 
       const isSubScreen = name === "detailCrypto" || name === "detailPartner" || name === "kbDetail";
       backBtn.classList.toggle("visible", isSubScreen);
