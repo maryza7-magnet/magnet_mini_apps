@@ -24,6 +24,7 @@
       --text-main: #FFFFFF;
       --text-muted: rgba(255, 255, 255, 0.74);
       --text-dim: rgba(255, 255, 255, 0.52);
+      --title-grad: linear-gradient(90deg, #7DD3FC 0%, #C4B5FD 55%, #E879F9 100%);
       --cyan: #22D3EE;
       --cyan-light: #67E8F9;
       --cyan-ink: #061018;
@@ -54,6 +55,7 @@
       --text-main: #0F172A;
       --text-muted: rgba(15, 23, 42, 0.74);
       --text-dim: rgba(15, 23, 42, 0.54);
+      --title-grad: linear-gradient(90deg, #0284C7 0%, #6D28D9 60%, #A21CAF 100%);
       --cyan: #0284C7;
       --cyan-light: #0369A1;
       --cyan-ink: #FFFFFF;
@@ -302,7 +304,7 @@
     .hero-box {
       text-align: center;
       margin-top: 6px;
-      margin-bottom: 14px;
+      margin-bottom: 18px;
     }
 
     .hero-logo-link {
@@ -311,7 +313,7 @@
       justify-content: center;
       text-decoration: none;
       min-height: 40px;
-      margin-bottom: 8px;
+      margin-bottom: 14px;
     }
 
     .hero-logo-img {
@@ -336,17 +338,19 @@
     }
 
     .hero-intro-title {
-      font-size: 15.5px;
-      font-weight: 800;
-      line-height: 1.3;
-      margin-bottom: 4px;
-      color: var(--text-main);
+      font-size: 14px;
+      font-weight: 750;
+      line-height: 1.38;
+      margin-bottom: 6px;
+      background: var(--title-grad);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
     }
 
     .hero-intro-sub {
       font-size: 12.5px;
       font-weight: 600;
-      line-height: 1.35;
+      line-height: 1.38;
       color: var(--text-muted);
     }
 
@@ -957,7 +961,7 @@
         />
         <span id="heroLogoFallback" class="hero-logo-fallback" style="display:none;">∞ MAGNET</span>
       </a>
-      <h1 class="hero-intro-title" data-i18n="introTitle">Magnet - экосистема возможностей для роста дохода, капитала и бизнеса в криптосфере.</h1>
+      <h1 class="hero-intro-title" data-i18n="introTitle">Экосистема возможностей для роста дохода, капитала и бизнеса в криптосфере.</h1>
       <p class="hero-intro-sub" data-i18n="introSub">От бесплатного старта без вложений до системы постоянного дохода.</p>
     </header>
 
@@ -1182,7 +1186,7 @@
     const DICT = {
       ru: {
         back: "← Назад",
-        introTitle: "Magnet - экосистема возможностей для роста дохода, капитала и бизнеса в криптосфере.",
+        introTitle: "Экосистема возможностей для роста дохода, капитала и бизнеса в криптосфере.",
         introSub: "От бесплатного старта без вложений до системы постоянного дохода.",
         step01: "Шаг 01",
         step02: "Шаг 02",
@@ -1226,7 +1230,7 @@
       },
       en: {
         back: "← Back",
-        introTitle: "Magnet - an ecosystem of opportunities for growing income, capital, and business in crypto.",
+        introTitle: "An ecosystem of opportunities for growing income, capital, and business in crypto.",
         introSub: "From a free start with no investment to an ongoing income system.",
         step01: "Step 01",
         step02: "Step 02",
