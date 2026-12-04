@@ -3,67 +3,58 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
-  <title>Magnet - Навигатор по экосистеме</title>
+  <title>Magnet - База знаний</title>
   <script src="https://telegram.org/js/telegram-web-app.js"></script>
   <style>
     :root[data-theme="dark"] {
-      --bg-base: #0E1018;
+      --bg-base: #090A0F;
       --bg-grad:
-        radial-gradient(circle at 12% 8%, rgba(147, 51, 234, 0.28) 0%, transparent 42%),
-        radial-gradient(circle at 88% 18%, rgba(6, 182, 212, 0.22) 0%, transparent 45%),
-        radial-gradient(circle at 20% 75%, rgba(45, 212, 191, 0.14) 0%, transparent 48%),
-        radial-gradient(circle at 85% 88%, rgba(147, 51, 234, 0.22) 0%, transparent 45%);
-      --card-bg: rgba(14, 16, 24, 0.78);
-      --card-grad: linear-gradient(145deg, rgba(32, 25, 54, 0.9) 0%, rgba(23, 21, 41, 0.85) 55%, rgba(19, 18, 36, 0.9) 100%);
-      --surface-soft: rgba(255, 255, 255, 0.06);
-      --border-subtle: rgba(216, 180, 254, 0.2);
-      --border-card: rgba(216, 180, 254, 0.18);
-      --text-main: #FFFFFF;
-      --text-muted: rgba(255, 255, 255, 0.75);
-      --text-dim: rgba(255, 255, 255, 0.52);
-      --modal-bg: linear-gradient(160deg, #201936 0%, #171529 50%, #131224 100%);
-      --kb-bg: rgba(14, 16, 24, 0.65);
-      --shadow-card: 0 6px 24px rgba(0, 0, 0, 0.32), inset 0 1px 0 rgba(255, 255, 255, 0.08);
-      --logo-filter: drop-shadow(0 0 14px rgba(34, 211, 238, 0.35)) drop-shadow(0 0 22px rgba(167, 139, 250, 0.35));
+        radial-gradient(ellipse 80% 45% at 50% -10%, rgba(139, 92, 246, 0.16), transparent 65%),
+        radial-gradient(ellipse 55% 40% at 90% 15%, rgba(56, 189, 248, 0.08), transparent 60%),
+        linear-gradient(180deg, #090A0F 0%, #0C0E16 100%);
+      --surface-1: rgba(17, 19, 28, 0.88);
+      --surface-2: rgba(22, 25, 37, 0.92);
+      --surface-subtle: rgba(255, 255, 255, 0.035);
+      --border-hairline: rgba(255, 255, 255, 0.08);
+      --border-strong: rgba(255, 255, 255, 0.14);
+      --text-primary: #F8FAFC;
+      --text-secondary: rgba(248, 250, 252, 0.72);
+      --text-tertiary: rgba(248, 250, 252, 0.48);
+      --accent-primary: #A78BFA;
+      --accent-secondary: #38BDF8;
+      --accent-soft: rgba(167, 139, 250, 0.12);
+      --accent-border: rgba(167, 139, 250, 0.32);
+      --shadow-elevated: 0 12px 32px -12px rgba(0, 0, 0, 0.65);
+      --shadow-card: 0 2px 10px rgba(0, 0, 0, 0.35);
+      --logo-glow: drop-shadow(0 4px 18px rgba(168, 85, 247, 0.24));
     }
 
     :root[data-theme="light"] {
-      --bg-base: #F4F5FB;
+      --bg-base: #F6F7FA;
       --bg-grad:
-        radial-gradient(circle at 12% 8%, rgba(147, 51, 234, 0.12) 0%, transparent 42%),
-        radial-gradient(circle at 88% 18%, rgba(34, 211, 238, 0.14) 0%, transparent 45%),
-        radial-gradient(circle at 20% 75%, rgba(45, 212, 191, 0.10) 0%, transparent 48%),
-        radial-gradient(circle at 85% 88%, rgba(167, 139, 250, 0.12) 0%, transparent 45%);
-      --card-bg: rgba(255, 255, 255, 0.86);
-      --card-grad: linear-gradient(145deg, rgba(255, 255, 255, 0.94) 0%, rgba(247, 245, 255, 0.88) 55%, rgba(240, 248, 255, 0.92) 100%);
-      --surface-soft: rgba(15, 23, 42, 0.05);
-      --border-subtle: rgba(124, 58, 237, 0.18);
-      --border-card: rgba(124, 58, 237, 0.15);
-      --text-main: #0F172A;
-      --text-muted: rgba(15, 23, 42, 0.76);
-      --text-dim: rgba(15, 23, 42, 0.54);
-      --modal-bg: linear-gradient(160deg, #FFFFFF 0%, #F7F5FF 55%, #EFF9FF 100%);
-      --kb-bg: rgba(244, 245, 251, 0.85);
-      --shadow-card: 0 6px 20px rgba(30, 27, 75, 0.08), inset 0 1px 0 rgba(255, 255, 255, 0.9);
-      --logo-filter: drop-shadow(0 0 10px rgba(34, 211, 238, 0.25)) drop-shadow(0 2px 12px rgba(124, 58, 237, 0.22));
+        radial-gradient(ellipse 80% 40% at 50% -10%, rgba(124, 58, 237, 0.08), transparent 65%),
+        radial-gradient(ellipse 50% 35% at 92% 12%, rgba(14, 165, 233, 0.06), transparent 60%),
+        linear-gradient(180deg, #F6F7FA 0%, #EFF1F6 100%);
+      --surface-1: #FFFFFF;
+      --surface-2: #F9FAFC;
+      --surface-subtle: rgba(15, 23, 42, 0.03);
+      --border-hairline: rgba(15, 23, 42, 0.08);
+      --border-strong: rgba(15, 23, 42, 0.14);
+      --text-primary: #0F172A;
+      --text-secondary: rgba(15, 23, 42, 0.72);
+      --text-tertiary: rgba(15, 23, 42, 0.48);
+      --accent-primary: #7C3AED;
+      --accent-secondary: #0284C7;
+      --accent-soft: rgba(124, 58, 237, 0.07);
+      --accent-border: rgba(124, 58, 237, 0.25);
+      --shadow-elevated: 0 12px 28px -12px rgba(15, 23, 42, 0.12);
+      --shadow-card: 0 2px 8px rgba(15, 23, 42, 0.04);
+      --logo-glow: drop-shadow(0 2px 10px rgba(124, 58, 237, 0.14));
     }
 
     :root {
-      --cyan-main: #22D3EE;
-      --cyan-light: #67E8F9;
-      --cyan-text: #A5F3FC;
-      --purple-main: #A78BFA;
-      --purple-glow: #C084FC;
-      --purple-border: #D8B4FE;
-      --fuchsia-text: #F0ABFC;
       --safe-top: env(safe-area-inset-top, 0px);
       --safe-bottom: env(safe-area-inset-bottom, 0px);
-    }
-
-    :root[data-theme="light"] {
-      --cyan-text: #0284C7;
-      --fuchsia-text: #7E22CE;
-      --purple-main: #7C3AED;
     }
 
     * {
@@ -74,673 +65,601 @@
     }
 
     body {
-      font-family: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      font-family: -apple-system, BlinkMacSystemFont, "Inter", "SF Pro Text", "Segoe UI", Roboto, sans-serif;
       background-color: var(--bg-base);
       background-image: var(--bg-grad);
       background-attachment: fixed;
-      color: var(--text-main);
-      line-height: 1.5;
+      color: var(--text-primary);
+      line-height: 1.52;
       min-height: 100vh;
       overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
       transition: background-color 0.25s ease, color 0.25s ease;
     }
 
-    .app-wrap {
+    .container {
       max-width: 640px;
       margin: 0 auto;
-      padding: calc(14px + var(--safe-top)) 14px calc(44px + var(--safe-bottom));
-      position: relative;
-      z-index: 1;
+      padding: calc(16px + var(--safe-top)) 14px calc(48px + var(--safe-bottom));
     }
 
-    /* Шапка */
-    .hero {
-      background: var(--card-grad);
-      backdrop-filter: blur(24px);
-      -webkit-backdrop-filter: blur(24px);
-      border: 1px solid var(--border-subtle);
-      border-radius: 20px;
-      padding: 16px;
+    /* Премиальная шапка с логотипом */
+    .header-card {
+      background: var(--surface-1);
+      border: 1px solid var(--border-hairline);
+      border-radius: 18px;
+      padding: 16px 18px 18px;
       margin-bottom: 12px;
-      position: relative;
-      overflow: hidden;
-      box-shadow: var(--shadow-card);
+      box-shadow: var(--shadow-elevated);
     }
 
-    .hero-top {
+    .header-top {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 10px;
-      margin-bottom: 12px;
+      gap: 12px;
+      padding-bottom: 14px;
+      margin-bottom: 14px;
+      border-bottom: 1px solid var(--border-hairline);
     }
 
-    .brand-logo-wrap {
-      display: flex;
-      align-items: center;
-      min-height: 36px;
-    }
-
-    .brand-logo-img {
-      max-height: 36px;
-      max-width: 210px;
-      width: auto;
-      height: auto;
-      object-fit: contain;
-      filter: var(--logo-filter);
-      display: block;
-      transition: transform 0.2s ease, filter 0.2s ease;
-    }
-
-    .brand-logo-img:hover {
-      transform: scale(1.02);
-      filter: drop-shadow(0 0 18px rgba(34, 211, 238, 0.5)) drop-shadow(0 0 28px rgba(167, 139, 250, 0.48));
-    }
-
-    .brand-logo-fallback {
+    .logo-link {
       display: inline-flex;
       align-items: center;
-      gap: 8px;
-      font-size: 18px;
-      font-weight: 900;
-      letter-spacing: 0.5px;
-      background: linear-gradient(90deg, #E879F9 0%, #A78BFA 55%, #22D3EE 100%);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-      filter: var(--logo-filter);
+      text-decoration: none;
+      max-width: 72%;
+      min-height: 34px;
     }
 
-    .theme-toggle {
+    .logo-img {
+      height: 34px;
+      width: auto;
+      max-width: 100%;
+      object-fit: contain;
+      display: block;
+      filter: var(--logo-glow);
+    }
+
+    .logo-fallback {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 16px;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      color: var(--text-primary);
+      filter: var(--logo-glow);
+    }
+
+    .theme-btn {
       flex: 0 0 auto;
       display: inline-flex;
       align-items: center;
       gap: 6px;
       padding: 7px 12px;
-      border-radius: 999px;
-      background: var(--surface-soft);
-      border: 1px solid var(--border-subtle);
-      color: var(--text-main);
+      border-radius: 10px;
+      background: var(--surface-subtle);
+      border: 1px solid var(--border-strong);
+      color: var(--text-secondary);
       font-size: 12px;
-      font-weight: 700;
+      font-weight: 600;
       cursor: pointer;
-      transition: all 0.2s ease;
+      transition: border-color 0.2s ease, color 0.2s ease, background-color 0.2s ease;
     }
 
-    .theme-toggle:hover {
-      border-color: var(--cyan-main);
+    .theme-btn:hover {
+      border-color: var(--accent-primary);
+      color: var(--text-primary);
     }
 
-    .hero-badge {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
+    .header-kicker {
       font-size: 11px;
-      font-weight: 700;
-      letter-spacing: 0.6px;
+      font-weight: 600;
+      letter-spacing: 0.09em;
       text-transform: uppercase;
-      color: var(--cyan-text);
-      background: rgba(34, 211, 238, 0.12);
-      border: 1px solid rgba(34, 211, 238, 0.35);
-      padding: 4px 10px;
-      border-radius: 999px;
-      margin-bottom: 8px;
+      color: var(--accent-primary);
+      margin-bottom: 6px;
     }
 
-    .hero-dot {
-      width: 6px;
-      height: 6px;
-      border-radius: 50%;
-      background: var(--cyan-main);
-      box-shadow: 0 0 8px var(--cyan-main);
-    }
-
-    .hero h1 {
+    .header-card h1 {
       font-size: 20px;
-      font-weight: 800;
-      letter-spacing: -0.3px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      color: var(--text-primary);
       margin-bottom: 5px;
-      color: var(--text-main);
     }
 
-    .hero p {
+    .header-card p {
       font-size: 13px;
-      color: var(--text-muted);
+      color: var(--text-secondary);
     }
 
-    /* Кнопки регистрации */
-    .reg-grid {
+    /* Лаконичные кнопки входа */
+    .actions-row {
       display: grid;
       grid-template-columns: 1fr 1fr;
-      gap: 9px;
+      gap: 10px;
       margin-bottom: 14px;
     }
 
-    .reg-btn {
+    .action-btn {
       display: flex;
       flex-direction: column;
-      align-items: center;
       justify-content: center;
-      text-align: center;
       text-decoration: none;
-      padding: 11px 10px;
+      padding: 12px 14px;
       border-radius: 14px;
+      background: var(--surface-1);
+      border: 1px solid var(--border-hairline);
+      color: var(--text-primary);
+      box-shadow: var(--shadow-card);
+      transition: transform 0.15s ease, border-color 0.2s ease;
+    }
+
+    .action-btn:active {
+      transform: scale(0.985);
+    }
+
+    .action-btn.primary {
+      border-color: var(--accent-border);
+      background: linear-gradient(180deg, var(--accent-soft) 0%, var(--surface-1) 100%);
+    }
+
+    .action-btn-title {
       font-size: 13px;
-      font-weight: 700;
-      line-height: 1.25;
-      transition: transform 0.15s ease, box-shadow 0.2s ease;
-      backdrop-filter: blur(20px);
-      -webkit-backdrop-filter: blur(20px);
+      font-weight: 650;
+      letter-spacing: -0.01em;
+      margin-bottom: 2px;
     }
 
-    .reg-btn:active {
-      transform: scale(0.97);
+    .action-btn-sub {
+      font-size: 11.5px;
+      color: var(--text-tertiary);
     }
 
-    .reg-btn-crypto {
-      background: linear-gradient(135deg, rgba(34, 211, 238, 0.24) 0%, rgba(6, 182, 212, 0.14) 100%);
-      border: 1px solid rgba(34, 211, 238, 0.55);
-      color: var(--text-main);
-      box-shadow: 0 0 18px rgba(34, 211, 238, 0.18);
-    }
-
-    .reg-btn-crypto span {
-      font-size: 11px;
-      font-weight: 600;
-      color: var(--cyan-text);
-      margin-top: 2px;
-    }
-
-    .reg-btn-site {
-      background: linear-gradient(135deg, rgba(167, 139, 250, 0.24) 0%, rgba(147, 51, 234, 0.14) 100%);
-      border: 1px solid rgba(167, 139, 250, 0.52);
-      color: var(--text-main);
-      box-shadow: 0 0 18px rgba(167, 139, 250, 0.18);
-    }
-
-    .reg-btn-site span {
-      font-size: 11px;
-      font-weight: 600;
-      color: var(--fuchsia-text);
-      margin-top: 2px;
-    }
-
-    /* Поиск */
-    .search-wrap {
+    /* Поиск и фильтры */
+    .search-box {
       position: relative;
-      margin-bottom: 11px;
+      margin-bottom: 10px;
     }
 
-    .search-icon {
+    .search-box svg {
       position: absolute;
       left: 13px;
       top: 50%;
       transform: translateY(-50%);
-      width: 16px;
-      height: 16px;
-      color: var(--cyan-text);
+      width: 15px;
+      height: 15px;
+      color: var(--text-tertiary);
       pointer-events: none;
     }
 
-    .search-input {
+    .search-field {
       width: 100%;
-      background: var(--card-bg);
-      backdrop-filter: blur(20px);
-      -webkit-backdrop-filter: blur(20px);
-      border: 1px solid var(--border-subtle);
-      border-radius: 14px;
-      padding: 11px 14px 11px 38px;
-      color: var(--text-main);
-      font-size: 14px;
+      padding: 10px 14px 10px 38px;
+      border-radius: 12px;
+      background: var(--surface-1);
+      border: 1px solid var(--border-hairline);
+      color: var(--text-primary);
+      font-size: 13.5px;
       outline: none;
-      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+      transition: border-color 0.2s ease;
     }
 
-    .search-input::placeholder {
-      color: var(--text-dim);
+    .search-field::placeholder {
+      color: var(--text-tertiary);
     }
 
-    .search-input:focus {
-      border-color: var(--cyan-main);
-      box-shadow: 0 0 16px rgba(34, 211, 238, 0.2);
+    .search-field:focus {
+      border-color: var(--accent-primary);
     }
 
-    /* Вкладки разделов */
-    .tabs {
+    .tabs-bar {
       display: flex;
-      gap: 7px;
+      gap: 6px;
       overflow-x: auto;
-      padding-bottom: 6px;
+      padding-bottom: 4px;
       margin-bottom: 10px;
       scrollbar-width: none;
     }
 
-    .tabs::-webkit-scrollbar {
+    .tabs-bar::-webkit-scrollbar {
       display: none;
     }
 
-    .tab {
+    .tab-pill {
       flex: 0 0 auto;
-      background: var(--card-bg);
-      backdrop-filter: blur(16px);
-      -webkit-backdrop-filter: blur(16px);
-      color: var(--text-muted);
-      border: 1px solid var(--border-subtle);
+      padding: 6px 12px;
       border-radius: 999px;
-      padding: 7px 13px;
-      font-size: 12.5px;
-      font-weight: 600;
-      cursor: pointer;
-      transition: all 0.2s ease;
-    }
-
-    .tab.active {
-      background: linear-gradient(135deg, rgba(34, 211, 238, 0.26) 0%, rgba(167, 139, 250, 0.28) 100%);
-      color: var(--text-main);
-      border-color: var(--cyan-main);
-      box-shadow: 0 0 14px rgba(34, 211, 238, 0.22);
-    }
-
-    .toolbar-row {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 8px;
-      margin-bottom: 12px;
+      background: var(--surface-1);
+      border: 1px solid var(--border-hairline);
+      color: var(--text-secondary);
       font-size: 12px;
-      color: var(--text-dim);
-    }
-
-    .bulk-btn {
-      background: var(--surface-soft);
-      border: 1px solid var(--border-subtle);
-      color: var(--text-muted);
-      border-radius: 9px;
-      padding: 5px 10px;
-      font-size: 11.5px;
-      font-weight: 600;
+      font-weight: 550;
       cursor: pointer;
+      transition: all 0.18s ease;
     }
 
-    .bulk-btn:hover {
-      border-color: var(--purple-main);
-      color: var(--text-main);
+    .tab-pill.active {
+      background: var(--accent-soft);
+      border-color: var(--accent-primary);
+      color: var(--text-primary);
+      font-weight: 650;
     }
 
-    /* Цветные раскрывающиеся плашки разделов */
-    .topic-group {
+    .controls-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
       margin-bottom: 14px;
-      --tone-bg: rgba(34, 211, 238, 0.14);
-      --tone-border: rgba(34, 211, 238, 0.45);
-      --tone-accent: #22D3EE;
-      --tone-title: var(--cyan-text);
+      font-size: 12px;
+      color: var(--text-tertiary);
     }
 
-    .topic-group[data-tone="cyan"] {
-      --tone-bg: linear-gradient(135deg, rgba(6, 182, 212, 0.22) 0%, rgba(34, 211, 238, 0.10) 100%);
-      --tone-border: rgba(34, 211, 238, 0.5);
-      --tone-accent: #22D3EE;
-      --tone-title: var(--cyan-text);
+    .ghost-btn {
+      padding: 5px 10px;
+      border-radius: 8px;
+      background: transparent;
+      border: 1px solid var(--border-hairline);
+      color: var(--text-secondary);
+      font-size: 11.5px;
+      font-weight: 550;
+      cursor: pointer;
+      transition: border-color 0.18s ease, color 0.18s ease;
     }
 
-    .topic-group[data-tone="purple"] {
-      --tone-bg: linear-gradient(135deg, rgba(147, 51, 234, 0.24) 0%, rgba(167, 139, 250, 0.12) 100%);
-      --tone-border: rgba(167, 139, 250, 0.52);
-      --tone-accent: #A78BFA;
-      --tone-title: var(--fuchsia-text);
+    .ghost-btn:hover {
+      border-color: var(--border-strong);
+      color: var(--text-primary);
     }
 
-    .topic-group[data-tone="fuchsia"] {
-      --tone-bg: linear-gradient(135deg, rgba(217, 70, 239, 0.22) 0%, rgba(192, 132, 252, 0.12) 100%);
-      --tone-border: rgba(232, 121, 249, 0.5);
-      --tone-accent: #E879F9;
-      --tone-title: var(--fuchsia-text);
+    /* Благородные цветные акценты плашек разделов */
+    .section-group {
+      margin-bottom: 14px;
+      --rail-color: var(--accent-primary);
+      --tint-bg: var(--surface-1);
+      --tint-border: var(--border-hairline);
+      --label-color: var(--text-primary);
     }
 
-    .topic-group[data-tone="teal"] {
-      --tone-bg: linear-gradient(135deg, rgba(13, 148, 136, 0.24) 0%, rgba(45, 212, 191, 0.12) 100%);
-      --tone-border: rgba(45, 212, 191, 0.5);
-      --tone-accent: #2DD4BF;
-      --tone-title: var(--cyan-text);
+    .section-group[data-accent="violet"] {
+      --rail-color: #8B5CF6;
+      --tint-bg: linear-gradient(90deg, rgba(139, 92, 246, 0.11) 0%, var(--surface-1) 55%);
+      --tint-border: rgba(139, 92, 246, 0.24);
+      --label-color: var(--accent-primary);
     }
 
-    .topic-group[data-tone="indigo"] {
-      --tone-bg: linear-gradient(135deg, rgba(79, 70, 229, 0.24) 0%, rgba(129, 140, 248, 0.12) 100%);
-      --tone-border: rgba(129, 140, 248, 0.5);
-      --tone-accent: #818CF8;
-      --tone-title: var(--fuchsia-text);
+    .section-group[data-accent="sky"] {
+      --rail-color: #0EA5E9;
+      --tint-bg: linear-gradient(90deg, rgba(14, 165, 233, 0.11) 0%, var(--surface-1) 55%);
+      --tint-border: rgba(14, 165, 233, 0.24);
+      --label-color: var(--accent-secondary);
     }
 
-    .topic-header {
+    .section-group[data-accent="emerald"] {
+      --rail-color: #10B981;
+      --tint-bg: linear-gradient(90deg, rgba(16, 185, 129, 0.11) 0%, var(--surface-1) 55%);
+      --tint-border: rgba(16, 185, 129, 0.24);
+      --label-color: #10B981;
+    }
+
+    .section-group[data-accent="amber"] {
+      --rail-color: #D97706;
+      --tint-bg: linear-gradient(90deg, rgba(217, 119, 6, 0.11) 0%, var(--surface-1) 55%);
+      --tint-border: rgba(217, 119, 6, 0.24);
+      --label-color: #D97706;
+    }
+
+    .section-group[data-accent="rose"] {
+      --rail-color: #E11D48;
+      --tint-bg: linear-gradient(90deg, rgba(225, 29, 72, 0.10) 0%, var(--surface-1) 55%);
+      --tint-border: rgba(225, 29, 72, 0.22);
+      --label-color: #E11D48;
+    }
+
+    .section-trigger {
       width: 100%;
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 10px;
-      padding: 11px 14px;
-      border-radius: 14px;
-      background: var(--tone-bg);
-      backdrop-filter: blur(18px);
-      -webkit-backdrop-filter: blur(18px);
-      border: 1px solid var(--tone-border);
-      border-left: 4px solid var(--tone-accent);
+      padding: 12px 14px;
+      border-radius: 13px;
+      background: var(--tint-bg);
+      border: 1px solid var(--tint-border);
+      border-left: 3px solid var(--rail-color);
       cursor: pointer;
       text-align: left;
-      transition: transform 0.15s ease, box-shadow 0.2s ease;
       box-shadow: var(--shadow-card);
+      transition: border-color 0.2s ease, transform 0.15s ease;
     }
 
-    .topic-header:hover {
-      box-shadow: 0 6px 22px rgba(147, 51, 234, 0.16);
+    .section-trigger:hover {
+      border-color: var(--rail-color);
     }
 
-    .topic-header-left {
+    .section-trigger-left {
       display: flex;
       align-items: center;
-      gap: 8px;
+      gap: 9px;
       min-width: 0;
     }
 
-    .topic-chevron {
-      font-size: 12px;
-      color: var(--tone-accent);
-      transition: transform 0.22s ease;
+    .section-caret {
+      font-size: 10px;
+      color: var(--rail-color);
+      transition: transform 0.2s ease;
       flex: 0 0 auto;
     }
 
-    .topic-group.collapsed .topic-chevron {
+    .section-group.collapsed .section-caret {
       transform: rotate(-90deg);
     }
 
-    .topic-title {
-      font-size: 13px;
-      font-weight: 800;
-      letter-spacing: 0.35px;
-      text-transform: uppercase;
-      color: var(--tone-title);
-    }
-
-    .topic-count {
-      font-size: 11.5px;
+    .section-name {
+      font-size: 12.5px;
       font-weight: 700;
-      color: var(--text-muted);
-      background: var(--surface-soft);
-      padding: 2px 8px;
-      border-radius: 999px;
-      white-space: nowrap;
-      flex: 0 0 auto;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: var(--label-color);
     }
 
-    .topic-body {
-      padding-top: 9px;
+    .section-meta {
+      font-size: 11.5px;
+      font-weight: 550;
+      color: var(--text-tertiary);
+      white-space: nowrap;
+    }
+
+    .section-panel {
+      padding-top: 8px;
       display: block;
     }
 
-    .topic-group.collapsed .topic-body {
+    .section-group.collapsed .section-panel {
       display: none;
     }
 
     /* Раскрывающиеся карточки */
-    .cards {
+    .item-list {
       display: flex;
       flex-direction: column;
-      gap: 9px;
+      gap: 8px;
     }
 
-    .card {
-      background: var(--card-grad);
-      backdrop-filter: blur(24px);
-      -webkit-backdrop-filter: blur(24px);
-      border: 1px solid var(--border-card);
-      border-radius: 16px;
-      overflow: hidden;
-      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    .item-card {
+      background: var(--surface-1);
+      border: 1px solid var(--border-hairline);
+      border-radius: 14px;
       box-shadow: var(--shadow-card);
+      overflow: hidden;
+      transition: border-color 0.2s ease;
     }
 
-    .card.open {
-      border-color: var(--tone-accent);
-      box-shadow: 0 8px 26px rgba(147, 51, 234, 0.18);
+    .item-card.open {
+      border-color: var(--border-strong);
     }
 
-    .card-summary {
-      padding: 13px 14px;
+    .item-head {
+      padding: 13px 15px;
       cursor: pointer;
     }
 
-    .card-top {
+    .item-title-row {
       display: flex;
-      justify-content: space-between;
       align-items: flex-start;
-      gap: 8px;
-      margin-bottom: 5px;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 4px;
     }
 
-    .card-title {
-      font-size: 15px;
-      font-weight: 700;
-      color: var(--text-main);
+    .item-title {
+      font-size: 14.5px;
+      font-weight: 650;
+      letter-spacing: -0.01em;
+      color: var(--text-primary);
     }
 
-    .card-badge {
+    .item-tag {
       flex: 0 0 auto;
       font-size: 11px;
-      font-weight: 700;
-      padding: 2px 9px;
-      border-radius: 999px;
-      background: var(--tone-bg);
-      border: 1px solid var(--tone-border);
-      color: var(--tone-title);
-    }
-
-    .card-badge.soon {
-      background: var(--surface-soft);
-      border-color: var(--border-subtle);
-      color: var(--text-dim);
-    }
-
-    .card-short {
-      font-size: 13.5px;
-      color: var(--text-muted);
-      margin-bottom: 8px;
-    }
-
-    .card-footer {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      padding-top: 7px;
-      border-top: 1px solid var(--surface-soft);
-      font-size: 12px;
-      font-weight: 700;
-    }
-
-    .expand-label {
-      color: var(--cyan-text);
-    }
-
-    .post-indicator {
-      color: var(--text-dim);
       font-weight: 600;
+      padding: 2px 8px;
+      border-radius: 6px;
+      background: var(--surface-subtle);
+      border: 1px solid var(--border-hairline);
+      color: var(--text-secondary);
     }
 
-    /* Раскрывающийся блок базы знаний внутри карточки */
-    .card-details {
-      display: none;
-      padding: 0 14px 14px;
-      border-top: 1px solid var(--surface-soft);
+    .item-tag.muted {
+      color: var(--text-tertiary);
     }
 
-    .card.open .card-details {
-      display: block;
-      animation: fadeSlide 0.2s ease;
-    }
-
-    @keyframes fadeSlide {
-      from { opacity: 0; transform: translateY(-4px); }
-      to { opacity: 1; transform: translateY(0); }
-    }
-
-    .kb-block {
-      background: var(--kb-bg);
-      border: 1px solid var(--border-card);
-      border-radius: 12px;
-      padding: 11px 12px;
-      margin-top: 10px;
-    }
-
-    .kb-label {
-      font-size: 11px;
-      font-weight: 800;
-      text-transform: uppercase;
-      letter-spacing: 0.4px;
-      color: var(--purple-main);
-      margin-bottom: 4px;
-    }
-
-    .kb-text {
-      font-size: 13.5px;
-      color: var(--text-main);
-      line-height: 1.5;
-    }
-
-    .kb-list {
-      padding-left: 16px;
+    .item-summary {
       font-size: 13px;
-      color: var(--text-muted);
+      color: var(--text-secondary);
+      margin-bottom: 9px;
     }
 
-    .kb-list li {
+    .item-foot {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-top: 8px;
+      border-top: 1px solid var(--border-hairline);
+      font-size: 12px;
+    }
+
+    .item-toggle-text {
+      font-weight: 600;
+      color: var(--accent-primary);
+    }
+
+    .item-source-hint {
+      color: var(--text-tertiary);
+    }
+
+    .item-body {
+      display: none;
+      padding: 0 15px 15px;
+      border-top: 1px solid var(--border-hairline);
+      background: var(--surface-2);
+    }
+
+    .item-card.open .item-body {
+      display: block;
+    }
+
+    .detail-box {
+      margin-top: 11px;
+      padding: 11px 12px;
+      border-radius: 10px;
+      background: var(--surface-1);
+      border: 1px solid var(--border-hairline);
+    }
+
+    .detail-label {
+      font-size: 10.5px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--text-tertiary);
       margin-bottom: 4px;
     }
 
-    .card-actions {
+    .detail-copy {
+      font-size: 13px;
+      color: var(--text-primary);
+    }
+
+    .detail-list {
+      padding-left: 16px;
+      font-size: 12.5px;
+      color: var(--text-secondary);
+    }
+
+    .detail-list li {
+      margin-bottom: 4px;
+    }
+
+    .detail-actions {
       display: flex;
       flex-direction: column;
       gap: 7px;
       margin-top: 11px;
     }
 
-    .channel-btn {
+    .post-link {
       display: flex;
       align-items: center;
       justify-content: center;
-      gap: 6px;
-      width: 100%;
       padding: 10px 12px;
-      border-radius: 12px;
+      border-radius: 10px;
       text-decoration: none;
-      font-size: 13px;
-      font-weight: 700;
-      background: linear-gradient(135deg, rgba(34, 211, 238, 0.22) 0%, rgba(167, 139, 250, 0.22) 100%);
-      border: 1px solid rgba(34, 211, 238, 0.5);
-      color: var(--text-main);
+      font-size: 12.5px;
+      font-weight: 600;
+      background: var(--accent-soft);
+      border: 1px solid var(--accent-border);
+      color: var(--text-primary);
+      transition: border-color 0.18s ease;
     }
 
-    .channel-btn.disabled {
-      background: var(--surface-soft);
-      border: 1px dashed var(--border-subtle);
-      color: var(--text-dim);
+    .post-link.disabled {
+      background: var(--surface-subtle);
+      border: 1px dashed var(--border-hairline);
+      color: var(--text-tertiary);
       pointer-events: none;
     }
 
-    .collapse-btn {
-      width: 100%;
-      padding: 8px;
-      border-radius: 10px;
-      background: var(--surface-soft);
-      border: 1px solid var(--border-subtle);
-      color: var(--text-muted);
-      font-size: 12px;
-      font-weight: 600;
+    .close-card-btn {
+      padding: 7px 10px;
+      border-radius: 9px;
+      background: transparent;
+      border: 1px solid var(--border-hairline);
+      color: var(--text-secondary);
+      font-size: 11.5px;
+      font-weight: 550;
       cursor: pointer;
     }
 
-    .empty {
+    .empty-state {
       text-align: center;
       padding: 28px 16px;
-      color: var(--text-muted);
-      font-size: 14px;
-      background: var(--card-bg);
-      border: 1px solid var(--border-subtle);
-      border-radius: 16px;
+      border-radius: 14px;
+      background: var(--surface-1);
+      border: 1px solid var(--border-hairline);
+      color: var(--text-secondary);
+      font-size: 13.5px;
     }
 
-    .footer-note {
-      margin-top: 20px;
+    .site-footer {
+      margin-top: 24px;
       text-align: center;
-      font-size: 12px;
-      color: var(--text-dim);
+      font-size: 11.5px;
+      color: var(--text-tertiary);
     }
   </style>
 </head>
 <body>
-  <div class="app-wrap">
-    <!-- Шапка с логотипом Magnet и переключателем темы -->
-    <div class="hero">
-      <div class="hero-top">
-        <div class="brand-logo-wrap">
+  <div id="top" class="container">
+    <header class="header-card">
+      <div class="header-top">
+        <a class="logo-link" href="#top" aria-label="MAGNET Decentralized Blockchain Platform">
           <img
-            id="magnetLogoImg"
-            class="brand-logo-img"
+            class="logo-img"
             src="magnet-logo.png"
             alt="MAGNET - Decentralized Blockchain Platform"
-            onerror="this.style.display='none'; document.getElementById('magnetLogoFallback').style.display='inline-flex';"
+            onerror="this.style.display='none'; document.getElementById('logoFallback').style.display='inline-flex';"
           />
-          <div id="magnetLogoFallback" class="brand-logo-fallback" style="display:none;">
-            <span>∞ MAGNET</span>
-          </div>
-        </div>
+          <span id="logoFallback" class="logo-fallback" style="display:none;">∞ MAGNET</span>
+        </a>
 
-        <button id="themeToggleBtn" class="theme-toggle" type="button" aria-label="Переключить тему">
+        <button id="themeBtn" class="theme-btn" type="button" aria-label="Переключить тему">
           <span id="themeIcon">☀️</span>
           <span id="themeLabel">Светлая</span>
         </button>
       </div>
 
-      <div class="hero-badge"><span class="hero-dot"></span> БАЗА ЗНАНИЙ И НАВИГАТОР</div>
+      <div class="header-kicker">БАЗА ЗНАНИЙ</div>
       <h1>Экосистема Magnet</h1>
-      <p>Нажмите на цветную плашку раздела или на любую карточку, чтобы раскрыть базу знаний прямо на экране.</p>
+      <p>Нажмите на плашку раздела или на карточку инструмента, чтобы раскрыть подробный разбор и ссылки.</p>
+    </header>
+
+    <div class="actions-row">
+      <a class="action-btn primary" href="https://t.me/Magnet_Crypto_bot/start?startapp=66dc834497ac04a0545eceed">
+        <span class="action-btn-title">Регистрация в Crypto Magnet</span>
+        <span class="action-btn-sub">Бот и Аирдроп →</span>
+      </a>
+      <a class="action-btn" href="https://magnet-finance.space/?refUid=DTDELKW">
+        <span class="action-btn-title">Регистрация на сайте Magnet</span>
+        <span class="action-btn-sub">Платформа и кабинет →</span>
+      </a>
     </div>
 
-    <!-- Кнопки регистрации -->
-    <div class="reg-grid">
-      <a class="reg-btn reg-btn-crypto" href="https://t.me/Magnet_Crypto_bot/start?startapp=66dc834497ac04a0545eceed">
-        Регистрация в Crypto Magnet
-        <span>Бот и Аирдроп -></span>
-      </a>
-      <a class="reg-btn reg-btn-site" href="https://magnet-finance.space/?refUid=DTDELKW">
-        Регистрация на сайте Magnet
-        <span>Платформа и кабинет -></span>
-      </a>
-    </div>
-
-    <!-- Поиск -->
-    <div class="search-wrap">
-      <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+    <div class="search-box">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
         <circle cx="11" cy="11" r="7"></circle>
         <line x1="20" y1="20" x2="16.2" y2="16.2"></line>
       </svg>
-      <input id="searchInput" class="search-input" type="text" placeholder="Поиск по разделам и инструментам (Стейкинг, Pulse, Apex Era)..." />
+      <input id="searchField" class="search-field" type="text" placeholder="Поиск по разделам и инструментам (Стейкинг, Pulse, Apex Era)..." />
     </div>
 
-    <!-- Вкладки разделов -->
-    <div class="tabs" id="tabs"></div>
+    <div id="tabsBar" class="tabs-bar"></div>
 
-    <!-- Управление раскрытием разделов -->
-    <div class="toolbar-row">
-      <span id="statusHint">Разделы раскрываются по нажатию</span>
+    <div class="controls-bar">
+      <span>Разделы раскрываются по нажатию</span>
       <div style="display:flex; gap:6px;">
-        <button id="expandAllBtn" class="bulk-btn" type="button">Раскрыть все</button>
-        <button id="collapseAllBtn" class="bulk-btn" type="button">Свернуть все</button>
+        <button id="expandAllBtn" class="ghost-btn" type="button">Раскрыть все</button>
+        <button id="collapseAllBtn" class="ghost-btn" type="button">Свернуть все</button>
       </div>
     </div>
 
-    <!-- Контейнер разделов -->
-    <div id="content"></div>
+    <div id="contentArea"></div>
 
-    <div class="footer-note">
-      Неофициальная база знаний и навигатор по экосистеме Magnet.
-    </div>
+    <footer class="site-footer">
+      База знаний по экосистеме Magnet.
+    </footer>
   </div>
 
   <script>
@@ -749,12 +668,12 @@
       tg.ready();
       tg.expand();
       try {
-        if (typeof tg.setHeaderColor === "function") tg.setHeaderColor("#0E1018");
-        if (typeof tg.setBackgroundColor === "function") tg.setBackgroundColor("#0E1018");
+        if (typeof tg.setHeaderColor === "function") tg.setHeaderColor("#090A0F");
+        if (typeof tg.setBackgroundColor === "function") tg.setBackgroundColor("#090A0F");
       } catch (e) {}
     }
 
-    function hapticImpact(style = "light") {
+    function haptic(style = "light") {
       try {
         if (tg && tg.HapticFeedback && typeof tg.HapticFeedback.impactOccurred === "function") {
           tg.HapticFeedback.impactOccurred(style);
@@ -762,9 +681,8 @@
       } catch (e) {}
     }
 
-    // Переключение тёмной и светлой темы
     const htmlRoot = document.documentElement;
-    const themeToggleBtn = document.getElementById("themeToggleBtn");
+    const themeBtn = document.getElementById("themeBtn");
     const themeIcon = document.getElementById("themeIcon");
     const themeLabel = document.getElementById("themeLabel");
 
@@ -785,26 +703,25 @@
     })();
     applyTheme(savedTheme === "light" ? "light" : "dark");
 
-    themeToggleBtn.addEventListener("click", () => {
-      hapticImpact("light");
+    themeBtn.addEventListener("click", () => {
+      haptic("light");
       const current = htmlRoot.getAttribute("data-theme");
       applyTheme(current === "dark" ? "light" : "dark");
     });
 
-    // Цветные плашки разделов в строгом порядке навигации канала
     const TOPICS = [
-      { name: "Презентация Magnet в PDF", tone: "cyan" },
-      { name: "Общая информация", tone: "purple" },
-      { name: "Партнёрские программы", tone: "fuchsia" },
-      { name: "Аирдроп", tone: "teal" },
-      { name: "Токены Magnet, Boost и NFT", tone: "indigo" },
-      { name: "Инструкции, как подключить кошелёк", tone: "cyan" },
-      { name: "Экосистема Magnet", tone: "purple" },
-      { name: "Обучение", tone: "teal" }
+      { name: "Презентация Magnet в PDF", accent: "sky" },
+      { name: "Общая информация", accent: "violet" },
+      { name: "Партнёрские программы", accent: "rose" },
+      { name: "Аирдроп", accent: "emerald" },
+      { name: "Токены Magnet, Boost и NFT", accent: "amber" },
+      { name: "Инструкции, как подключить кошелёк", accent: "sky" },
+      { name: "Экосистема Magnet", accent: "violet" },
+      { name: "Обучение", accent: "emerald" }
     ];
 
     const TOPIC_ORDER = TOPICS.map(t => t.name);
-    const TOPIC_TONE_MAP = Object.fromEntries(TOPICS.map(t => [t.name, t.tone]));
+    const TOPIC_ACCENT_MAP = Object.fromEntries(TOPICS.map(t => [t.name, t.accent]));
 
     const ITEMS = [
       // === ПРЕЗЕНТАЦИЯ MAGNET В PDF ===
@@ -1296,17 +1213,17 @@
     const categories = ["Все разделы", ...TOPIC_ORDER];
     let activeCategory = "Все разделы";
     let searchQuery = "";
-    const collapsedTopics = new Set(TOPIC_ORDER);
+    const collapsedSections = new Set(TOPIC_ORDER);
     const expandedCards = new Set();
 
-    const tabsEl = document.getElementById("tabs");
-    const contentEl = document.getElementById("content");
-    const searchInput = document.getElementById("searchInput");
+    const tabsBar = document.getElementById("tabsBar");
+    const contentArea = document.getElementById("contentArea");
+    const searchField = document.getElementById("searchField");
     const expandAllBtn = document.getElementById("expandAllBtn");
     const collapseAllBtn = document.getElementById("collapseAllBtn");
 
-    function openTelegramLink(url) {
-      hapticImpact("medium");
+    function openExternalUrl(url) {
+      haptic("medium");
       if (tg && url.startsWith("https://t.me/")) {
         tg.openTelegramLink(url);
       } else if (tg) {
@@ -1317,31 +1234,32 @@
     }
 
     function renderTabs() {
-      tabsEl.innerHTML = "";
+      tabsBar.innerHTML = "";
       categories.forEach(cat => {
         const btn = document.createElement("button");
-        btn.className = "tab" + (cat === activeCategory ? " active" : "");
+        btn.type = "button";
+        btn.className = "tab-pill" + (cat === activeCategory ? " active" : "");
         btn.textContent = cat;
-        btn.onclick = () => {
-          hapticImpact("light");
+        btn.addEventListener("click", () => {
+          haptic("light");
           activeCategory = cat;
           if (cat !== "Все разделы") {
-            collapsedTopics.delete(cat);
+            collapsedSections.delete(cat);
           }
           renderTabs();
-          renderGroupedContent();
-        };
-        tabsEl.appendChild(btn);
+          renderContent();
+        });
+        tabsBar.appendChild(btn);
       });
     }
 
-    function createCardElement(item, cardKey) {
+    function buildCard(item, cardKey) {
       const isOpen = expandedCards.has(cardKey);
       const card = document.createElement("div");
-      card.className = "card" + (isOpen ? " open" : "");
+      card.className = "item-card" + (isOpen ? " open" : "");
 
       const hasPosts = item.links && item.links.length > 0;
-      const postHint = hasPosts
+      const sourceHint = hasPosts
         ? (item.links.length > 1 ? `В базе + ${item.links.length} поста` : "В базе + пост в канале")
         : "В базе знаний";
 
@@ -1350,69 +1268,69 @@
         .join("");
 
       const linksHtml = hasPosts
-        ? item.links.map(l => `<a class="channel-btn" href="${l.url}" data-url="${l.url}">${l.label} -></a>`).join("")
-        : `<div class="channel-btn disabled">Подробный пост в канале готовится</div>`;
+        ? item.links.map(l => `<a class="post-link" href="${l.url}" data-url="${l.url}">${l.label} →</a>`).join("")
+        : `<div class="post-link disabled">Подробный пост в канале готовится</div>`;
 
       card.innerHTML = `
-        <div class="card-summary">
-          <div class="card-top">
-            <div class="card-title">${item.title}</div>
-            <span class="card-badge ${item.status ? 'soon' : ''}">${item.status || "База знаний"}</span>
+        <div class="item-head">
+          <div class="item-title-row">
+            <div class="item-title">${item.title}</div>
+            <span class="item-tag ${item.status ? "muted" : ""}">${item.status || "База знаний"}</span>
           </div>
-          <div class="card-short">${item.short}</div>
-          <div class="card-footer">
-            <span class="expand-label">${isOpen ? "Свернуть разбор ▲" : "Раскрыть разбор ▼"}</span>
-            <span class="post-indicator">${postHint}</span>
+          <div class="item-summary">${item.short}</div>
+          <div class="item-foot">
+            <span class="item-toggle-text">${isOpen ? "Свернуть разбор ▲" : "Раскрыть разбор ▼"}</span>
+            <span class="item-source-hint">${sourceHint}</span>
           </div>
         </div>
-        <div class="card-details">
-          <div class="kb-block">
-            <div class="kb-label">Что это простыми словами</div>
-            <div class="kb-text">${item.whatIs}</div>
+        <div class="item-body">
+          <div class="detail-box">
+            <div class="detail-label">Что это простыми словами</div>
+            <div class="detail-copy">${item.whatIs}</div>
           </div>
           ${stepsHtml ? `
-          <div class="kb-block">
-            <div class="kb-label">Как это работает и что даёт</div>
-            <ul class="kb-list">${stepsHtml}</ul>
+          <div class="detail-box">
+            <div class="detail-label">Как это работает и что даёт</div>
+            <ul class="detail-list">${stepsHtml}</ul>
           </div>
           ` : ""}
-          <div class="card-actions">
+          <div class="detail-actions">
             ${linksHtml}
-            <button class="collapse-btn" type="button">Свернуть карточку ▲</button>
+            <button class="close-card-btn" type="button">Свернуть карточку ▲</button>
           </div>
         </div>
       `;
 
       const toggleCard = () => {
-        hapticImpact("light");
+        haptic("light");
         if (expandedCards.has(cardKey)) {
           expandedCards.delete(cardKey);
         } else {
           expandedCards.add(cardKey);
         }
-        renderGroupedContent();
+        renderContent();
       };
 
-      card.querySelector(".card-summary").addEventListener("click", toggleCard);
-      card.querySelector(".collapse-btn").addEventListener("click", (e) => {
+      card.querySelector(".item-head").addEventListener("click", toggleCard);
+      card.querySelector(".close-card-btn").addEventListener("click", (e) => {
         e.stopPropagation();
-        hapticImpact("light");
+        haptic("light");
         expandedCards.delete(cardKey);
-        renderGroupedContent();
+        renderContent();
       });
 
-      card.querySelectorAll("a.channel-btn").forEach(a => {
+      card.querySelectorAll("a.post-link").forEach(a => {
         a.addEventListener("click", (e) => {
           e.preventDefault();
           e.stopPropagation();
-          openTelegramLink(a.getAttribute("data-url"));
+          openExternalUrl(a.getAttribute("data-url"));
         });
       });
 
       return card;
     }
 
-    function renderGroupedContent() {
+    function renderContent() {
       const q = searchQuery.trim().toLowerCase();
 
       const filtered = ITEMS.filter(item => {
@@ -1426,11 +1344,11 @@
       });
 
       if (filtered.length === 0) {
-        contentEl.innerHTML = `<div class="empty">По запросу «${searchQuery}» ничего не найдено. Попробуйте другое слово или выберите «Все разделы».</div>`;
+        contentArea.innerHTML = `<div class="empty-state">По запросу «${searchQuery}» ничего не найдено. Попробуйте другое слово или выберите «Все разделы».</div>`;
         return;
       }
 
-      contentEl.innerHTML = "";
+      contentArea.innerHTML = "";
 
       const topicsToRender = activeCategory === "Все разделы"
         ? TOPIC_ORDER
@@ -1440,88 +1358,82 @@
         const topicItems = filtered.filter(i => i.category === topicName);
         if (topicItems.length === 0) return;
 
-        const isCollapsed = q ? false : collapsedTopics.has(topicName);
-        const tone = TOPIC_TONE_MAP[topicName] || "cyan";
+        const isCollapsed = q ? false : collapsedSections.has(topicName);
+        const accent = TOPIC_ACCENT_MAP[topicName] || "violet";
 
         const groupEl = document.createElement("div");
-        groupEl.className = "topic-group" + (isCollapsed ? " collapsed" : "");
-        groupEl.setAttribute("data-tone", tone);
+        groupEl.className = "section-group" + (isCollapsed ? " collapsed" : "");
+        groupEl.setAttribute("data-accent", accent);
 
-        const headerBtn = document.createElement("button");
-        headerBtn.type = "button";
-        headerBtn.className = "topic-header";
-        headerBtn.innerHTML = `
-          <div class="topic-header-left">
-            <span class="topic-chevron">▼</span>
-            <span class="topic-title">${topicName}</span>
+        const triggerBtn = document.createElement("button");
+        triggerBtn.type = "button";
+        triggerBtn.className = "section-trigger";
+        triggerBtn.innerHTML = `
+          <div class="section-trigger-left">
+            <span class="section-caret">▼</span>
+            <span class="section-name">${topicName}</span>
           </div>
-          <span class="topic-count">${topicItems.length} ${topicItems.length === 1 ? "пункт" : (topicItems.length < 5 ? "пункта" : "пунктов")}</span>
+          <span class="section-meta">${topicItems.length} ${topicItems.length === 1 ? "пункт" : (topicItems.length < 5 ? "пункта" : "пунктов")}</span>
         `;
 
-        headerBtn.addEventListener("click", () => {
-          hapticImpact("light");
-          if (collapsedTopics.has(topicName)) {
-            collapsedTopics.delete(topicName);
+        triggerBtn.addEventListener("click", () => {
+          haptic("light");
+          if (collapsedSections.has(topicName)) {
+            collapsedSections.delete(topicName);
           } else {
-            collapsedTopics.add(topicName);
+            collapsedSections.add(topicName);
           }
-          renderGroupedContent();
+          renderContent();
         });
 
-        const bodyEl = document.createElement("div");
-        bodyEl.className = "topic-body";
+        const panelEl = document.createElement("div");
+        panelEl.className = "section-panel";
 
         const listEl = document.createElement("div");
-        listEl.className = "cards";
+        listEl.className = "item-list";
 
         topicItems.forEach((item, idx) => {
           const cardKey = `${topicName}__${item.title}__${idx}`;
-          listEl.appendChild(createCardElement(item, cardKey));
+          listEl.appendChild(buildCard(item, cardKey));
         });
 
-        bodyEl.appendChild(listEl);
-        groupEl.appendChild(headerBtn);
-        groupEl.appendChild(bodyEl);
-        contentEl.appendChild(groupEl);
+        panelEl.appendChild(listEl);
+        groupEl.appendChild(triggerBtn);
+        groupEl.appendChild(panelEl);
+        contentArea.appendChild(groupEl);
       });
     }
 
     expandAllBtn.addEventListener("click", () => {
-      hapticImpact("light");
-      TOPIC_ORDER.forEach(t => collapsedTopics.delete(t));
-      renderGroupedContent();
+      haptic("light");
+      TOPIC_ORDER.forEach(t => collapsedSections.delete(t));
+      renderContent();
     });
 
     collapseAllBtn.addEventListener("click", () => {
-      hapticImpact("light");
-      TOPIC_ORDER.forEach(t => collapsedTopics.add(t));
+      haptic("light");
+      TOPIC_ORDER.forEach(t => collapsedSections.add(t));
       expandedCards.clear();
-      renderGroupedContent();
+      renderContent();
     });
 
-    searchInput.addEventListener("input", (e) => {
+    searchField.addEventListener("input", (e) => {
       searchQuery = e.target.value;
-      renderGroupedContent();
+      renderContent();
     });
 
-    document.querySelectorAll(".reg-btn").forEach(btn => {
+    document.querySelectorAll(".action-btn").forEach(btn => {
       btn.addEventListener("click", (e) => {
         e.preventDefault();
-        openTelegramLink(btn.getAttribute("href"));
+        openExternalUrl(btn.getAttribute("href"));
       });
     });
 
     renderTabs();
-    renderGroupedContent();
+    renderContent();
   </script>
 </body>
 </html>
-```[cite: 4]
+```[cite: 3]
 
-Как обновить файл на GitHub:
-
-* Откройте ваш репозиторий `maryza7-magnet/magnet_mini_apps`, нажмите на `index.html`, затем на иконку карандаша (**Edit this file**) в правом верхнем углу окна кода.
-
-* Выделите весь старый текст (`Ctrl + A`), вставьте код выше (`Ctrl + V`) и нажмите зелёную кнопку **Commit changes**.
-
-* Через 1-2 минуты обновите ссылку GitHub Pages и проверьте запуск в Telegram — если что-то пойдёт не так, сразу напишите.
+Если захотите доработать сетку карточек (например, сделать отдельные небольшие квадратные кнопки-инструменты внутри разделов или поменять порядок каких-то карточек) — просто напишите, какой именно раздел так оформить.
