@@ -1,0 +1,773 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <title>Magnet - Crypto Magnet и Партнёрство</title>
+  <!-- Официальный скрипт Telegram Mini Apps -->
+  <script src="https://telegram.org/js/telegram-web-app.js"></script>
+  <!-- Tailwind CSS для адаптивной сетки и утилитарных отступов -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    /* Токены дизайн-системы тёмного glassmorphism */
+    :root {
+      --bg-graphite: #070910;
+      --bg-navy: #0B1020;
+      --card-glass: rgba(14, 16, 24, 0.78);
+      --card-solid: #0E1018;
+      --violet-grad-1: #201936;
+      --violet-grad-2: #171529;
+      --violet-grad-3: #131224;
+
+      --cyan-main: #22D3EE;
+      --cyan-highlight: #67E8F9;
+      --cyan-text: #A5F3FC;
+      --cyan-deep: #06B6D4;
+
+      --purple-main: #A78BFA;
+      --purple-glow: #C084FC;
+      --purple-border: #D8B4FE;
+      --purple-text: #F0ABFC;
+      --purple-spot: #9333EA;
+
+      --teal-spot: #2DD4BF;
+      --text-primary: #FFFFFF;
+      --text-secondary: rgba(255, 255, 255, 0.75);
+
+      /* Безопасные зоны экрана Telegram Mini App */
+      --safe-top: env(safe-area-inset-top, 0px);
+      --safe-right: env(safe-area-inset-right, 0px);
+      --safe-bottom: env(safe-area-inset-bottom, 0px);
+      --safe-left: env(safe-area-inset-left, 0px);
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      min-height: 100vh;
+      font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background-color: var(--bg-graphite);
+      background-image:
+        radial-gradient(ellipse 90% 55% at 50% -12%, rgba(34, 211, 238, 0.14), transparent 65%),
+        radial-gradient(ellipse 75% 50% at 85% 105%, rgba(147, 51, 234, 0.18), transparent 65%),
+        linear-gradient(165deg, var(--bg-graphite) 0%, var(--bg-navy) 52%, #090C16 100%);
+      color: var(--text-primary);
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Учёт safe-area-inset и системных отступов Telegram WebApp */
+    .tma-shell {
+      padding-top: calc(24px + var(--safe-top) + var(--tg-safe-top, 0px));
+      padding-bottom: calc(32px + var(--safe-bottom) + var(--tg-safe-bottom, 0px));
+      padding-left: calc(16px + var(--safe-left) + var(--tg-safe-left, 0px));
+      padding-right: calc(16px + var(--safe-right) + var(--tg-safe-right, 0px));
+    }
+
+    /* Фоновые световые пятна (#9333EA, #2DD4BF, #06B6D4) */
+    .ambient-spot {
+      position: fixed;
+      border-radius: 9999px;
+      pointer-events: none;
+      filter: blur(110px);
+      z-index: 0;
+      will-change: transform, opacity;
+      transition: transform 0.7s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.5s ease;
+    }
+
+    .spot-purple {
+      width: 440px;
+      height: 440px;
+      top: -90px;
+      left: -110px;
+      background: rgba(147, 51, 234, 0.30);
+    }
+
+    .spot-teal {
+      width: 380px;
+      height: 380px;
+      top: 32%;
+      right: -110px;
+      background: rgba(45, 212, 191, 0.18);
+    }
+
+    .spot-cyan {
+      width: 460px;
+      height: 460px;
+      bottom: -140px;
+      left: 24%;
+      background: rgba(6, 182, 212, 0.22);
+    }
+
+    /* Карточка в стиле тёмного glassmorphism */
+    .glass-card {
+      position: relative;
+      border-radius: 24px;
+      background:
+        linear-gradient(155deg, rgba(32, 25, 54, 0.54) 0%, rgba(23, 21, 41, 0.50) 52%, rgba(19, 18, 36, 0.58) 100%),
+        var(--card-glass);
+      backdrop-filter: blur(24px);
+      -webkit-backdrop-filter: blur(24px);
+      padding: 24px;
+      transition:
+        transform 0.32s cubic-bezier(0.22, 1, 0.36, 1),
+        border-color 0.32s ease,
+        box-shadow 0.35s ease;
+      overflow: hidden;
+    }
+
+    @media (min-width: 640px) {
+      .glass-card {
+        padding: 28px;
+      }
+    }
+
+    /* Тонкий градиентный контур */
+    .glass-card::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      border-radius: 24px;
+      padding: 1px;
+      pointer-events: none;
+      -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+      -webkit-mask-composite: xor;
+      mask-composite: exclude;
+      transition: opacity 0.35s ease;
+    }
+
+    /* Динамическое радиальное свечение под курсором / касанием */
+    .pointer-aura {
+      position: absolute;
+      inset: -1px;
+      border-radius: 24px;
+      pointer-events: none;
+      opacity: 0;
+      transition: opacity 0.35s ease;
+      z-index: 0;
+    }
+
+    .glass-card:hover .pointer-aura,
+    .glass-card.is-selected .pointer-aura {
+      opacity: 1;
+    }
+
+    /* Карточка 1: Crypto Magnet (неоновый циан / бирюзовый) */
+    .card-cyan {
+      border: 1px solid rgba(103, 232, 249, 0.28);
+      box-shadow:
+        0 18px 40px -18px rgba(0, 0, 0, 0.78),
+        0 0 28px -8px rgba(34, 211, 238, 0.22),
+        inset 0 1px 0 0 rgba(165, 243, 252, 0.18);
+    }
+
+    .card-cyan::before {
+      background: linear-gradient(135deg, rgba(103, 232, 249, 0.55), rgba(34, 211, 238, 0.12) 45%, rgba(6, 182, 212, 0.32));
+    }
+
+    .card-cyan .pointer-aura {
+      background: radial-gradient(360px circle at var(--mx, 50%) var(--my, 50%), rgba(34, 211, 238, 0.17), transparent 72%);
+    }
+
+    .card-cyan:hover,
+    .card-cyan.is-selected {
+      transform: translateY(-4px);
+      border-color: rgba(103, 232, 249, 0.65);
+      box-shadow:
+        0 26px 56px -16px rgba(0, 0, 0, 0.85),
+        0 18px 48px -6px rgba(34, 211, 238, 0.38),
+        0 0 22px rgba(103, 232, 249, 0.18),
+        inset 0 1px 0 0 rgba(165, 243, 252, 0.34);
+    }
+
+    /* Карточка 2: Партнёрство (фиолетовый / лавандовый / фуксия) */
+    .card-purple {
+      border: 1px solid rgba(216, 180, 254, 0.28);
+      box-shadow:
+        0 18px 40px -18px rgba(0, 0, 0, 0.78),
+        0 0 30px -8px rgba(192, 132, 252, 0.24),
+        inset 0 1px 0 0 rgba(240, 171, 252, 0.18);
+    }
+
+    .card-purple::before {
+      background: linear-gradient(135deg, rgba(216, 180, 254, 0.58), rgba(167, 139, 250, 0.14) 45%, rgba(240, 171, 252, 0.34));
+    }
+
+    .card-purple .pointer-aura {
+      background: radial-gradient(360px circle at var(--mx, 50%) var(--my, 50%), rgba(192, 132, 252, 0.19), transparent 72%);
+    }
+
+    .card-purple:hover,
+    .card-purple.is-selected {
+      transform: translateY(-4px);
+      border-color: rgba(216, 180, 254, 0.72);
+      box-shadow:
+        0 26px 56px -16px rgba(0, 0, 0, 0.85),
+        0 20px 52px -6px rgba(192, 132, 252, 0.42),
+        0 0 24px rgba(167, 139, 250, 0.22),
+        inset 0 1px 0 0 rgba(240, 171, 252, 0.36);
+    }
+
+    /* Градиентные заголовки */
+    .title-cyan {
+      background: linear-gradient(115deg, #FFFFFF 8%, var(--cyan-text) 52%, var(--cyan-highlight) 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    .title-purple {
+      background: linear-gradient(115deg, #FFFFFF 8%, var(--purple-text) 52%, var(--purple-border) 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    /* Кнопки с градиентным свечением */
+    .btn-cyan {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      border-radius: 14px;
+      padding: 13px 18px;
+      min-height: 46px;
+      font-weight: 600;
+      font-size: 0.9375rem;
+      color: #05131A;
+      background: linear-gradient(135deg, var(--cyan-highlight) 0%, var(--cyan-main) 55%, var(--cyan-deep) 100%);
+      border: 1px solid rgba(165, 243, 252, 0.65);
+      box-shadow: 0 8px 24px -4px rgba(34, 211, 238, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.45);
+      cursor: pointer;
+      transition: transform 0.2s ease, box-shadow 0.25s ease, filter 0.2s ease;
+    }
+
+    .btn-cyan:hover {
+      transform: translateY(-1px);
+      filter: brightness(1.06);
+      box-shadow: 0 12px 30px -2px rgba(34, 211, 238, 0.62), 0 0 18px rgba(103, 232, 249, 0.35);
+    }
+
+    .btn-cyan:active {
+      transform: translateY(1px) scale(0.99);
+    }
+
+    .btn-purple {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      border-radius: 14px;
+      padding: 13px 18px;
+      min-height: 46px;
+      font-weight: 600;
+      font-size: 0.9375rem;
+      color: #FFFFFF;
+      background: linear-gradient(135deg, #C084FC 0%, var(--purple-main) 52%, #8B5CF6 100%);
+      border: 1px solid rgba(216, 180, 254, 0.58);
+      box-shadow: 0 8px 26px -4px rgba(167, 139, 250, 0.48), inset 0 1px 0 rgba(255, 255, 255, 0.32);
+      cursor: pointer;
+      transition: transform 0.2s ease, box-shadow 0.25s ease, filter 0.2s ease;
+    }
+
+    .btn-purple:hover {
+      transform: translateY(-1px);
+      filter: brightness(1.07);
+      box-shadow: 0 12px 32px -2px rgba(192, 132, 252, 0.65), 0 0 20px rgba(240, 171, 252, 0.28);
+    }
+
+    .btn-purple:active {
+      transform: translateY(1px) scale(0.99);
+    }
+
+    .btn-secondary-glass {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      border-radius: 14px;
+      padding: 13px 16px;
+      min-height: 46px;
+      font-weight: 500;
+      font-size: 0.875rem;
+      color: var(--text-primary);
+      background: rgba(14, 16, 24, 0.65);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      cursor: pointer;
+      transition: background-color 0.2s ease, border-color 0.2s ease, transform 0.18s ease;
+    }
+
+    .btn-secondary-glass:hover {
+      background: rgba(255, 255, 255, 0.08);
+      border-color: rgba(255, 255, 255, 0.28);
+    }
+
+    .btn-secondary-glass:active {
+      transform: scale(0.98);
+    }
+
+    .text-muted-custom {
+      color: var(--text-secondary);
+    }
+
+    /* Плавное раскрытие информационной панели */
+    .details-panel {
+      display: grid;
+      grid-template-rows: 0fr;
+      transition: grid-template-rows 0.32s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.28s ease;
+      opacity: 0;
+    }
+
+    .details-panel.open {
+      grid-template-rows: 1fr;
+      opacity: 1;
+    }
+
+    .details-inner {
+      overflow: hidden;
+    }
+
+    /* Локальный логотип MAGNET с мягким свечением */
+    .logo-glow-header {
+      filter:
+        drop-shadow(0 0 14px rgba(34, 211, 238, 0.34))
+        drop-shadow(0 0 28px rgba(167, 139, 250, 0.24));
+      transition:
+        transform 0.32s cubic-bezier(0.22, 1, 0.36, 1),
+        filter 0.35s ease;
+    }
+
+    .logo-glow-header:hover {
+      transform: translateY(-2px) scale(1.02);
+      filter:
+        drop-shadow(0 0 20px rgba(34, 211, 238, 0.56))
+        drop-shadow(0 0 38px rgba(192, 132, 252, 0.42));
+    }
+
+    .logo-badge-crypto {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 8px 12px;
+      border-radius: 16px;
+      background: linear-gradient(135deg, rgba(14, 16, 24, 0.85), rgba(32, 25, 54, 0.65));
+      border: 1px solid rgba(103, 232, 249, 0.26);
+      box-shadow: 0 0 24px -6px rgba(34, 211, 238, 0.28);
+      transition: transform 0.28s ease, border-color 0.28s ease, box-shadow 0.32s ease;
+    }
+
+    .glass-card:hover .logo-badge-crypto {
+      transform: translateY(-1px);
+      border-color: rgba(103, 232, 249, 0.52);
+      box-shadow:
+        0 0 28px -4px rgba(34, 211, 238, 0.45),
+        0 0 18px rgba(167, 139, 250, 0.22);
+    }
+
+    .logo-img-crypto {
+      height: 24px;
+      width: auto;
+      max-width: 145px;
+      object-fit: contain;
+      filter: drop-shadow(0 0 10px rgba(34, 211, 238, 0.38));
+    }
+  </style>
+</head>
+<body>
+  <!-- Фоновые световые пятна: фиолетовый (#9333EA), бирюзовый (#2DD4BF), голубой (#06B6D4) -->
+  <div id="spotPurple" class="ambient-spot spot-purple" aria-hidden="true"></div>
+  <div id="spotTeal" class="ambient-spot spot-teal" aria-hidden="true"></div>
+  <div id="spotCyan" class="ambient-spot spot-cyan" aria-hidden="true"></div>
+
+  <div class="tma-shell relative z-10 max-w-5xl mx-auto">
+    <!-- Верхний заголовок с локальным логотипом MAGNET -->
+    <header class="text-center max-w-2xl mx-auto mb-8 sm:mb-12">
+      <div class="flex flex-col items-center justify-center mb-4">
+        <a href="#top" id="headerLogoLink" class="inline-flex items-center justify-center focus:outline-none rounded-2xl px-3 py-1.5" aria-label="MAGNET — Decentralized Blockchain Platform">
+          <img
+            src="./magnet-logo.png"
+            alt="MAGNET — Decentralized Blockchain Platform"
+            class="logo-glow-header h-9 sm:h-11 w-auto max-w-[260px] sm:max-w-[320px] object-contain"
+            onerror="this.style.display='none'; document.getElementById('logoFallbackBadge').classList.remove('hidden');"
+          />
+          <span id="logoFallbackBadge"
+                class="hidden inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full text-xs font-medium tracking-wide"
+                style="background: rgba(14, 16, 24, 0.78); border: 1px solid rgba(167, 139, 250, 0.3); color: var(--purple-border);">
+            <span class="w-2 h-2 rounded-full" style="background: linear-gradient(135deg, #22D3EE, #C084FC);"></span>
+            Экосистема Magnet · поместите magnet-logo.png рядом с index.html
+          </span>
+        </a>
+      </div>
+
+      <h1 class="text-3xl sm:text-5xl font-extrabold tracking-tight mb-3 sm:mb-4"
+          style="background: linear-gradient(120deg, #FFFFFF 15%, #A5F3FC 52%, #F0ABFC 95%); -webkit-background-clip: text; background-clip: text; color: transparent;">
+        Навигатор возможностей Magnet
+      </h1>
+      <p class="text-sm sm:text-base leading-relaxed text-muted-custom">
+        Выберите направление для старта в Telegram Mini App — быстрый вход в Crypto Magnet или развитие в партнёрской программе с прозрачной механикой начислений.
+      </p>
+    </header>
+
+    <!-- Сетка из двух основных карточек -->
+    <main class="grid grid-cols-1 md:grid-cols-2 gap-5 sm:gap-6 lg:gap-8 items-start">
+      <!-- Карточка 1: Crypto Magnet -->
+      <article id="cardCrypto" class="glass-card card-cyan" data-track="Crypto Magnet" tabindex="0">
+        <div class="pointer-aura" aria-hidden="true"></div>
+
+        <div class="relative z-10">
+          <div class="flex flex-wrap items-center justify-between gap-3 mb-5">
+            <div class="logo-badge-crypto" title="MAGNET — Decentralized Blockchain Platform">
+              <img
+                src="./magnet-logo.png"
+                alt="MAGNET — Decentralized Blockchain Platform"
+                class="logo-img-crypto"
+                onerror="this.parentElement.style.display='none';"
+              />
+            </div>
+            <span class="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-wider px-3 py-1 rounded-full"
+                  style="color: var(--cyan-text); background: rgba(34, 211, 238, 0.1); border: 1px solid rgba(103, 232, 249, 0.35);">
+              <span class="w-1.5 h-1.5 rounded-full bg-cyan-300"></span>
+              Мини-приложение и Аирдроп
+            </span>
+          </div>
+
+          <h2 class="text-2xl sm:text-3xl font-bold tracking-tight title-cyan mb-3">
+            Crypto Magnet
+          </h2>
+
+          <p class="text-sm sm:text-base leading-relaxed text-muted-custom mb-6">
+            Инструмент в Telegram для накопления наград Аирдропа, выполнения регулярных активностей и формирования первой команды участников.
+          </p>
+
+          <!-- Компактные метрики -->
+          <div class="grid grid-cols-2 gap-3 mb-6">
+            <div class="rounded-2xl p-3.5" style="background: rgba(14, 16, 24, 0.65); border: 1px solid rgba(103, 232, 249, 0.18);">
+              <div class="text-xs text-muted-custom mb-1">Формат входа</div>
+              <div class="text-sm font-semibold text-white">Telegram Mini App</div>
+            </div>
+            <div class="rounded-2xl p-3.5" style="background: rgba(14, 16, 24, 0.65); border: 1px solid rgba(103, 232, 249, 0.18);">
+              <div class="text-xs text-muted-custom mb-1">Основной фокус</div>
+              <div class="text-sm font-semibold" style="color: var(--cyan-text);">Аирдроп и команда</div>
+            </div>
+          </div>
+
+          <!-- Раскрывающийся блок деталей -->
+          <div id="detailsCrypto" class="details-panel mb-5">
+            <div class="details-inner">
+              <div class="rounded-2xl p-4 text-sm space-y-2"
+                   style="background: rgba(19, 18, 36, 0.85); border: 1px solid rgba(103, 232, 249, 0.28); color: var(--text-secondary);">
+                <div class="font-semibold" style="color: var(--cyan-text);">Как устроена работа в Crypto Magnet:</div>
+                <p>1. Запускаете мини-приложение и активируете базовый профиль участника.</p>
+                <p>2. Собираете награды Аирдропа за регулярные действия и приглашения.</p>
+                <p>3. Переносите накопленный опыт и команду в основные сервисы экосистемы.</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Кнопки управления -->
+          <div class="flex flex-col sm:flex-row gap-3">
+            <button type="button" class="btn-cyan flex-1 action-launch" data-target="Crypto Magnet">
+              <span>Запустить Crypto Magnet</span>
+              <span aria-hidden="true">-&gt;</span>
+            </button>
+            <button type="button" class="btn-secondary-glass toggle-details" data-panel="detailsCrypto" data-card="cardCrypto" aria-expanded="false">
+              <span>Подробнее</span>
+            </button>
+          </div>
+        </div>
+      </article>
+
+      <!-- Карточка 2: Партнёрство -->
+      <article id="cardPartner" class="glass-card card-purple" data-track="Партнёрство" tabindex="0">
+        <div class="pointer-aura" aria-hidden="true"></div>
+
+        <div class="relative z-10">
+          <div class="flex items-center justify-between gap-3 mb-5">
+            <span class="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-wider px-3 py-1 rounded-full"
+                  style="color: var(--purple-text); background: rgba(167, 139, 250, 0.12); border: 1px solid rgba(216, 180, 254, 0.36);">
+              <span class="w-1.5 h-1.5 rounded-full bg-purple-300"></span>
+              Партнёрская сеть
+            </span>
+            <span class="text-xs font-medium text-muted-custom">3 направления</span>
+          </div>
+
+          <h2 class="text-2xl sm:text-3xl font-bold tracking-tight title-purple mb-3">
+            Партнёрство
+          </h2>
+
+          <p class="text-sm sm:text-base leading-relaxed text-muted-custom mb-6">
+            Многоуровневое развитие структуры через направления 100% дохода, Apex Era и SandBox с начислением Unit Coin для крафтинга инструментов.
+          </p>
+
+          <!-- Компактные метрики -->
+          <div class="grid grid-cols-2 gap-3 mb-6">
+            <div class="rounded-2xl p-3.5" style="background: rgba(14, 16, 24, 0.65); border: 1px solid rgba(216, 180, 254, 0.2);">
+              <div class="text-xs text-muted-custom mb-1">Ключевые модули</div>
+              <div class="text-sm font-semibold text-white">Apex Era и SandBox</div>
+            </div>
+            <div class="rounded-2xl p-3.5" style="background: rgba(14, 16, 24, 0.65); border: 1px solid rgba(216, 180, 254, 0.2);">
+              <div class="text-xs text-muted-custom mb-1">Усиление активов</div>
+              <div class="text-sm font-semibold" style="color: var(--purple-text);">Unit Coin и крафтинг</div>
+            </div>
+          </div>
+
+          <!-- Раскрывающийся блок деталей -->
+          <div id="detailsPartner" class="details-panel mb-5">
+            <div class="details-inner">
+              <div class="rounded-2xl p-4 text-sm space-y-2"
+                   style="background: rgba(19, 18, 36, 0.85); border: 1px solid rgba(216, 180, 254, 0.3); color: var(--text-secondary);">
+                <div class="font-semibold" style="color: var(--purple-text);">Ключевые элементы партнёрской модели:</div>
+                <p>1. Распределение вознаграждений по направлениям 100% дохода, Apex Era и SandBox.</p>
+                <p>2. Начисление Unit Coin за активность на платформе для прокачки инструментов.</p>
+                <p>3. Единая реферальная логика и масштабирование командного оборота.</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Кнопки управления -->
+          <div class="flex flex-col sm:flex-row gap-3">
+            <button type="button" class="btn-purple flex-1 action-launch" data-target="Партнёрство">
+              <span>Открыть партнёрство</span>
+              <span aria-hidden="true">-&gt;</span>
+            </button>
+            <button type="button" class="btn-secondary-glass toggle-details" data-panel="detailsPartner" data-card="cardPartner" aria-expanded="false">
+              <span>Подробнее</span>
+            </button>
+          </div>
+        </div>
+      </article>
+    </main>
+
+    <!-- Строка статуса взаимодействия внутри Mini App -->
+    <div id="statusBar"
+         class="mt-6 sm:mt-8 rounded-2xl px-4 py-3.5 text-xs sm:text-sm flex flex-col sm:flex-row items-start sm:items-center justify-between gap-2 transition-all duration-300"
+         style="background: rgba(14, 16, 24, 0.78); backdrop-filter: blur(20px); border: 1px solid rgba(255, 255, 255, 0.1); color: var(--text-secondary);">
+      <div class="flex items-center gap-2.5">
+        <span id="statusDot" class="w-2 h-2 rounded-full shrink-0" style="background: #22D3EE;"></span>
+        <span id="statusMessage">Mini App готов. Нажмите на карточку или кнопку для проверки отклика.</span>
+      </div>
+      <span id="statusBadge" class="text-xs font-medium px-2.5 py-0.5 rounded-full"
+            style="background: rgba(255, 255, 255, 0.06); color: rgba(255, 255, 255, 0.85);">
+        TMA Ready
+      </span>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      try {
+        const tg = window.Telegram && window.Telegram.WebApp ? window.Telegram.WebApp : null;
+
+        const cards = document.querySelectorAll(".glass-card");
+        const spotPurple = document.getElementById("spotPurple");
+        const spotTeal = document.getElementById("spotTeal");
+        const spotCyan = document.getElementById("spotCyan");
+        const statusMessage = document.getElementById("statusMessage");
+        const statusBadge = document.getElementById("statusBadge");
+        const statusDot = document.getElementById("statusDot");
+
+        // Вызов тактильного отклика Telegram WebApp с безопасной проверкой поддержки
+        function triggerHaptic(type, styleOrImpact) {
+          try {
+            if (!tg || !tg.HapticFeedback) return;
+            if (type === "impact") {
+              tg.HapticFeedback.impactOccurred(styleOrImpact || "light");
+            } else if (type === "selection") {
+              tg.HapticFeedback.selectionChanged();
+            } else if (type === "notification") {
+              tg.HapticFeedback.notificationOccurred(styleOrImpact || "success");
+            }
+          } catch (_) {
+            // Игнорируем на устройствах без поддержки HapticFeedback
+          }
+        }
+
+        // Синхронизация системных отступов и цветов Telegram Mini App
+        function syncTelegramSafeArea() {
+          if (!tg) return;
+          const topInset = tg.contentSafeAreaInset && typeof tg.contentSafeAreaInset.top === "number"
+            ? tg.contentSafeAreaInset.top
+            : (tg.safeAreaInset && typeof tg.safeAreaInset.top === "number" ? tg.safeAreaInset.top : 0);
+          const bottomInset = tg.contentSafeAreaInset && typeof tg.contentSafeAreaInset.bottom === "number"
+            ? tg.contentSafeAreaInset.bottom
+            : (tg.safeAreaInset && typeof tg.safeAreaInset.bottom === "number" ? tg.safeAreaInset.bottom : 0);
+          const leftInset = tg.safeAreaInset && typeof tg.safeAreaInset.left === "number" ? tg.safeAreaInset.left : 0;
+          const rightInset = tg.safeAreaInset && typeof tg.safeAreaInset.right === "number" ? tg.safeAreaInset.right : 0;
+
+          document.documentElement.style.setProperty("--tg-safe-top", `${topInset}px`);
+          document.documentElement.style.setProperty("--tg-safe-bottom", `${bottomInset}px`);
+          document.documentElement.style.setProperty("--tg-safe-left", `${leftInset}px`);
+          document.documentElement.style.setProperty("--tg-safe-right", `${rightInset}px`);
+        }
+
+        if (tg) {
+          tg.ready();
+          tg.expand();
+
+          // Настройка цветов шапки и фона под стиль приложения
+          try {
+            if (typeof tg.setBackgroundColor === "function") {
+              tg.setBackgroundColor("#070910");
+            }
+            if (typeof tg.setHeaderColor === "function") {
+              tg.setHeaderColor("#0B1020");
+            }
+            if (typeof tg.setBottomBarColor === "function") {
+              tg.setBottomBarColor("#070910");
+            }
+          } catch (_) {
+            // Игнорируем в старых версиях клиента Telegram
+          }
+
+          syncTelegramSafeArea();
+          tg.onEvent("safeAreaChanged", syncTelegramSafeArea);
+          tg.onEvent("contentSafeAreaChanged", syncTelegramSafeArea);
+          tg.onEvent("viewportChanged", syncTelegramSafeArea);
+        }
+
+        // Обновление текстового индикатора состояния внизу экрана
+        function setStatus(msg, badge, colorHex) {
+          if (statusMessage) statusMessage.textContent = msg;
+          if (statusBadge) statusBadge.textContent = badge;
+          if (statusDot && colorHex) statusDot.style.background = colorHex;
+        }
+
+        // Радиальное свечение и интерактивность карточек
+        cards.forEach((card) => {
+          const aura = card.querySelector(".pointer-aura");
+          const isCyan = card.classList.contains("card-cyan");
+          const accentColor = isCyan ? "#22D3EE" : "#C084FC";
+
+          function updateAuraPosition(clientX, clientY) {
+            if (!aura) return;
+            const rect = card.getBoundingClientRect();
+            const x = clientX - rect.left;
+            const y = clientY - rect.top;
+            aura.style.setProperty("--mx", `${x}px`);
+            aura.style.setProperty("--my", `${y}px`);
+          }
+
+          card.addEventListener("mousemove", (event) => {
+            updateAuraPosition(event.clientX, event.clientY);
+          });
+
+          card.addEventListener("touchmove", (event) => {
+            if (event.touches && event.touches[0]) {
+              updateAuraPosition(event.touches[0].clientX, event.touches[0].clientY);
+            }
+          }, { passive: true });
+
+          card.addEventListener("mouseenter", () => {
+            const label = card.getAttribute("data-track") || "Карточка";
+            setStatus(`Активна карточка «${label}» - мягкое свечение и подсветка контура.`, label, accentColor);
+          });
+
+          card.addEventListener("click", (event) => {
+            if (event.target.closest("button")) return;
+            const wasSelected = card.classList.contains("is-selected");
+            cards.forEach((c) => c.classList.remove("is-selected"));
+            triggerHaptic("selection");
+
+            if (!wasSelected) {
+              card.classList.add("is-selected");
+              const label = card.getAttribute("data-track") || "Карточка";
+              setStatus(`Выбран раздел «${label}». Нажмите «Подробнее» или основную кнопку.`, "Выбрано", accentColor);
+            } else {
+              setStatus("Выделение карточки снято.", "Готово", "#22D3EE");
+            }
+          });
+        });
+
+        // Плавный параллакс фоновых световых пятен при движении указателя
+        window.addEventListener("mousemove", (event) => {
+          const normX = (event.clientX / window.innerWidth - 0.5) * 2;
+          const normY = (event.clientY / window.innerHeight - 0.5) * 2;
+
+          if (spotPurple) {
+            spotPurple.style.transform = `translate3d(${normX * 18}px, ${normY * 14}px, 0)`;
+          }
+          if (spotTeal) {
+            spotTeal.style.transform = `translate3d(${normX * -14}px, ${normY * 16}px, 0)`;
+          }
+          if (spotCyan) {
+            spotCyan.style.transform = `translate3d(${normX * 12}px, ${normY * -15}px, 0)`;
+          }
+        }, { passive: true });
+
+        // Переключение раскрывающихся панелей «Подробнее»
+        document.querySelectorAll(".toggle-details").forEach((btn) => {
+          btn.addEventListener("click", (event) => {
+            event.stopPropagation();
+            const panelId = btn.getAttribute("data-panel");
+            const cardId = btn.getAttribute("data-card");
+            const panel = document.getElementById(panelId);
+            const card = document.getElementById(cardId);
+            if (!panel) return;
+
+            const isOpen = panel.classList.toggle("open");
+            btn.setAttribute("aria-expanded", String(isOpen));
+            triggerHaptic("impact", "light");
+
+            const labelSpan = btn.querySelector("span");
+            if (labelSpan) {
+              labelSpan.textContent = isOpen ? "Скрыть" : "Подробнее";
+            }
+            if (card) {
+              card.classList.toggle("is-selected", isOpen);
+            }
+
+            const trackName = card ? card.getAttribute("data-track") : "раздела";
+            setStatus(
+              isOpen ? `Раскрыто описание для направления «${trackName}».` : `Описание для «${trackName}» свёрнуто.`,
+              isOpen ? "Открыто" : "Свёрнуто",
+              card && card.classList.contains("card-cyan") ? "#22D3EE" : "#C084FC"
+            );
+          });
+        });
+
+        // Обработка нажатий на главные кнопки с HapticFeedback и отправкой данных в Telegram при необходимости
+        document.querySelectorAll(".action-launch").forEach((btn) => {
+          btn.addEventListener("click", (event) => {
+            event.stopPropagation();
+            const target = btn.getAttribute("data-target");
+            triggerHaptic("impact", "medium");
+
+            if (target === "Crypto Magnet") {
+              setStatus("Запущен сценарий Crypto Magnet - подготовка перехода внутри Telegram Mini App.", "Crypto Magnet", "#22D3EE");
+              if (tg && typeof tg.sendData === "function") {
+                try {
+                  tg.sendData(JSON.stringify({ action: "launch", section: "Crypto Magnet" }));
+                } catch (_) {
+                  // sendData работает только при запуске через кнопку клавиатуры бота
+                }
+              }
+            } else {
+              setStatus("Запущен сценарий Партнёрство - открыт обзор направлений 100% дохода, Apex Era и SandBox.", "Партнёрство", "#C084FC");
+              if (tg && typeof tg.sendData === "function") {
+                try {
+                  tg.sendData(JSON.stringify({ action: "launch", section: "Партнёрство" }));
+                } catch (_) {
+                  // sendData работает только при запуске через кнопку клавиатуры бота
+                }
+              }
+            }
+          });
+        });
+      } catch (err) {
+        console.error("Ошибка инициализации Telegram Mini App:", err);
+      }
+    })();
+  </script>
+</body>
+</html>
