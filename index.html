@@ -97,7 +97,7 @@
       overflow-x: hidden;
     }
 
-    /* Заставка: чистая дуга горизонта планеты и подъём к логотипу */
+    /* Современная минималистичная заставка: тонкая дуга горизонта и логотип */
     .splash-overlay {
       position: fixed;
       inset: 0;
@@ -105,7 +105,7 @@
       display: flex;
       align-items: center;
       justify-content: center;
-      background: #000000;
+      background: #05060A;
       overflow: hidden;
       transition: opacity 0.35s ease, visibility 0.35s ease;
       cursor: pointer;
@@ -128,83 +128,60 @@
       justify-content: center;
     }
 
-    .horizon-planet-wrap {
+    .horizon-arc {
       position: absolute;
       left: 50%;
-      top: 50%;
-      width: 720px;
-      height: 720px;
-      transform: translate3d(-50%, 16%, 0);
-      will-change: transform;
-      animation: horizonSweepUp 2.8s cubic-bezier(0.22, 1, 0.36, 1) forwards;
-    }
-
-    @keyframes horizonSweepUp {
-      0% { transform: translate3d(-50%, 22%, 0) scale(0.96); }
-      50% { transform: translate3d(-50%, 8%, 0) scale(1.0); }
-      100% { transform: translate3d(-50%, -12%, 0) scale(1.06); }
-    }
-
-    .horizon-globe {
-      position: relative;
-      width: 100%;
-      height: 100%;
+      top: 56%;
+      width: 680px;
+      height: 680px;
       border-radius: 50%;
-      background:
-        radial-gradient(ellipse 64% 16% at 50% 1%, rgba(255, 255, 255, 0.14) 0%, rgba(215, 228, 245, 0.04) 48%, transparent 76%),
-        radial-gradient(circle at 50% 12%, rgba(255, 255, 255, 0.06) 0%, #050608 26%, #000000 65%);
-      opacity: 0;
-      will-change: opacity;
-      animation: globeReveal 2.8s ease-out forwards;
-    }
-
-    @keyframes globeReveal {
-      0% { opacity: 0; }
-      25% { opacity: 0.55; }
-      70% { opacity: 0.95; }
-      100% { opacity: 1; }
-    }
-
-    .horizon-rim {
-      position: absolute;
-      left: 50%;
-      top: 0;
-      width: 560px;
-      height: 92px;
-      transform: translate3d(-50%, 0, 0) scaleX(0.45);
-      border-top: 1.5px solid rgba(255, 255, 255, 0.9);
-      border-radius: 50% 50% 0 0 / 100% 100% 0 0;
-      -webkit-mask-image: linear-gradient(90deg, transparent 0%, rgba(0, 0, 0, 0.45) 18%, #000 40%, #000 60%, rgba(0, 0, 0, 0.45) 82%, transparent 100%);
-      mask-image: linear-gradient(90deg, transparent 0%, rgba(0, 0, 0, 0.45) 18%, #000 40%, #000 60%, rgba(0, 0, 0, 0.45) 82%, transparent 100%);
+      transform: translate3d(-50%, 6%, 0) scale(0.95);
+      border-top: 1.5px solid rgba(103, 232, 249, 0.78);
+      background: radial-gradient(ellipse 60% 18% at 50% 0%, rgba(168, 85, 247, 0.16) 0%, rgba(34, 211, 238, 0.08) 45%, transparent 75%);
+      -webkit-mask-image: linear-gradient(90deg, transparent 10%, rgba(0, 0, 0, 0.5) 28%, #000 50%, rgba(0, 0, 0, 0.5) 72%, transparent 90%);
+      mask-image: linear-gradient(90deg, transparent 10%, rgba(0, 0, 0, 0.5) 28%, #000 50%, rgba(0, 0, 0, 0.5) 72%, transparent 90%);
       opacity: 0;
       will-change: transform, opacity;
-      animation: rimArcGrow 2.8s ease-out forwards;
+      animation: minimalArcIn 2.2s cubic-bezier(0.22, 1, 0.36, 1) forwards;
     }
 
-    @keyframes rimArcGrow {
-      0% { opacity: 0; transform: translate3d(-50%, 0, 0) scaleX(0.35); }
-      22% { opacity: 0.75; transform: translate3d(-50%, 0, 0) scaleX(0.70); }
-      70% { opacity: 1; transform: translate3d(-50%, 0, 0) scaleX(0.98); }
-      100% { opacity: 0.85; transform: translate3d(-50%, 0, 0) scaleX(1.05); }
+    @keyframes minimalArcIn {
+      0% {
+        opacity: 0;
+        transform: translate3d(-50%, 14%, 0) scale(0.90);
+      }
+      45% {
+        opacity: 0.9;
+        transform: translate3d(-50%, 2%, 0) scale(0.98);
+      }
+      100% {
+        opacity: 0.65;
+        transform: translate3d(-50%, -4%, 0) scale(1.03);
+      }
     }
 
     .splash-logo-final {
       position: relative;
       z-index: 6;
-      height: 52px;
+      height: 48px;
       width: auto;
-      max-width: 220px;
+      max-width: 210px;
       object-fit: contain;
       opacity: 0;
-      transform: translate3d(0, 12px, 0) scale(0.96);
+      transform: translate3d(0, 8px, 0) scale(0.97);
       will-change: transform, opacity;
-      animation: logoArrive 2.8s ease-out forwards;
+      animation: minimalLogoIn 2.2s cubic-bezier(0.22, 1, 0.36, 1) forwards;
     }
 
-    @keyframes logoArrive {
-      0%, 70% { opacity: 0; transform: translate3d(0, 14px, 0) scale(0.96); }
-      88% { opacity: 0.85; transform: translate3d(0, 2px, 0) scale(0.99); }
-      100% { opacity: 1; transform: translate3d(0, 0, 0) scale(1); }
+    @keyframes minimalLogoIn {
+      0%, 35% {
+        opacity: 0;
+        transform: translate3d(0, 10px, 0) scale(0.97);
+      }
+      85%, 100% {
+        opacity: 1;
+        transform: translate3d(0, 0, 0) scale(1);
+      }
     }
 
     .tma-shell {
@@ -339,7 +316,6 @@
       display: block;
     }
 
-    /* Общая плашка РЕГИСТРАЦИЯ над двумя шагами */
     .registration-group-box {
       background: var(--surface-1);
       border: 1px solid var(--border-purple);
@@ -546,7 +522,6 @@
       box-shadow: var(--glow-cyan);
     }
 
-    /* Компактная вёрстка для экрана Партнёрство, чтобы всё входило на экран */
     .detail-screen-card.partner-compact {
       padding: 11px 12px;
       font-size: 12px;
@@ -806,7 +781,6 @@
       gap: 7px;
     }
 
-    /* Компактные карточки внутри категорий без лишнего текста в списке */
     .kb-item-card {
       background: var(--surface-1);
       border: 1px solid var(--border-subtle);
@@ -981,13 +955,10 @@
   </style>
 </head>
 <body>
-  <!-- Заставка -->
+  <!-- Минималистичная заставка -->
   <div id="splashOverlay" class="splash-overlay" aria-hidden="true">
     <div class="horizon-scene">
-      <div class="horizon-planet-wrap">
-        <div class="horizon-globe"></div>
-        <div class="horizon-rim"></div>
-      </div>
+      <div class="horizon-arc"></div>
       <img
         class="splash-logo-final"
         src="magnet-logo.png"
@@ -1245,7 +1216,7 @@
       splashOverlay.classList.add("hidden");
     }
     splashOverlay.addEventListener("click", hideSplash);
-    setTimeout(hideSplash, 2850);
+    setTimeout(hideSplash, 2250);
 
     function haptic(style = "light") {
       try {
