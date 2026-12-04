@@ -33,7 +33,7 @@
       --fuchsia: #F0ABFC;
       --purple-soft: rgba(168, 85, 247, 0.18);
       --nav-bg: rgba(10, 12, 20, 0.95);
-      --logo-filter: drop-shadow(0 0 16px rgba(34, 211, 238, 0.30)) drop-shadow(0 0 22px rgba(168, 85, 247, 0.30));
+      --logo-filter: drop-shadow(0 0 16px rgba(34, 211, 238, 0.34)) drop-shadow(0 0 22px rgba(168, 85, 247, 0.24));
     }
 
     :root[data-theme="light"] {
@@ -63,7 +63,7 @@
       --fuchsia: #A21CAF;
       --purple-soft: rgba(124, 58, 237, 0.12);
       --nav-bg: rgba(255, 255, 255, 0.96);
-      --logo-filter: drop-shadow(0 3px 12px rgba(124, 58, 237, 0.16));
+      --logo-filter: drop-shadow(0 3px 12px rgba(2, 132, 199, 0.20));
     }
 
     :root {
@@ -91,11 +91,81 @@
       transition: background-color 0.22s ease, color 0.22s ease;
     }
 
+    /* Короткая световая заставка при входе */
+    .splash-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 100;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      background:
+        radial-gradient(ellipse 80% 45% at 50% 96%, rgba(34, 211, 238, 0.26) 0%, rgba(168, 85, 247, 0.14) 45%, transparent 75%),
+        linear-gradient(180deg, #06070C 0%, #0A0C16 100%);
+      transition: opacity 0.42s ease, visibility 0.42s ease;
+      cursor: pointer;
+    }
+
+    .splash-overlay.hidden {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+    }
+
+    .splash-arc {
+      position: absolute;
+      bottom: -140px;
+      width: 140%;
+      height: 260px;
+      border-radius: 50%;
+      border-top: 2px solid rgba(103, 232, 249, 0.65);
+      box-shadow: 0 -8px 36px rgba(34, 211, 238, 0.42), 0 -18px 64px rgba(168, 85, 247, 0.22);
+      animation: arcRise 1.25s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    @keyframes arcRise {
+      0% { transform: translateY(36px) scale(0.94); opacity: 0.25; }
+      100% { transform: translateY(0) scale(1); opacity: 1; }
+    }
+
+    .splash-logo-wrap {
+      position: relative;
+      z-index: 2;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+      animation: logoReveal 1.2s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    @keyframes logoReveal {
+      0% { transform: translateY(14px) scale(0.92); opacity: 0; }
+      45% { opacity: 1; }
+      100% { transform: translateY(0) scale(1); opacity: 1; }
+    }
+
+    .splash-logo-img {
+      width: 104px;
+      height: 104px;
+      object-fit: contain;
+      border-radius: 50%;
+      filter: drop-shadow(0 0 24px rgba(34, 211, 238, 0.48));
+    }
+
+    .splash-brand {
+      font-size: 16px;
+      font-weight: 800;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: #E0F7FF;
+    }
+
     .tma-shell {
       width: 100%;
       max-width: 540px;
       margin: 0 auto;
-      padding: calc(10px + var(--safe-top)) 12px calc(var(--nav-height) + 14px + var(--safe-bottom));
+      padding: calc(10px + var(--safe-top)) 12px calc(var(--nav-height) + 16px + var(--safe-bottom));
     }
 
     .app-topbar {
@@ -103,7 +173,7 @@
       align-items: center;
       justify-content: space-between;
       gap: 8px;
-      margin-bottom: 8px;
+      margin-bottom: 14px;
       min-height: 32px;
     }
 
@@ -147,9 +217,11 @@
       white-space: nowrap;
     }
 
+    /* Логотип опущен ниже верхнего края с комфортным отступом */
     .hero-box {
       text-align: center;
-      margin-bottom: 10px;
+      margin-top: 8px;
+      margin-bottom: 18px;
     }
 
     .hero-logo-link {
@@ -157,14 +229,14 @@
       align-items: center;
       justify-content: center;
       text-decoration: none;
-      min-height: 34px;
+      min-height: 56px;
     }
 
     .hero-logo-img {
-      height: 34px;
-      width: auto;
-      max-width: 190px;
+      height: 56px;
+      width: 56px;
       object-fit: contain;
+      border-radius: 50%;
       display: block;
       filter: var(--logo-filter);
     }
@@ -173,10 +245,10 @@
       display: inline-flex;
       align-items: center;
       gap: 6px;
-      font-size: 19px;
+      font-size: 20px;
       font-weight: 900;
       letter-spacing: 0.05em;
-      background: linear-gradient(90deg, #67E8F9 0%, #C084FC 100%);
+      background: linear-gradient(90deg, #67E8F9 0%, #38BDF8 100%);
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
     }
@@ -195,11 +267,11 @@
       to { opacity: 1; transform: translateY(0); }
     }
 
-    /* Компактные плашки главного экрана */
+    /* Плашки главного экрана */
     .main-cards-stack {
       display: flex;
       flex-direction: column;
-      gap: 10px;
+      gap: 11px;
     }
 
     .start-card {
@@ -210,7 +282,6 @@
       padding: 13px 14px;
       border: 1px solid var(--border-subtle);
       overflow: hidden;
-      transition: transform 0.16s ease, box-shadow 0.22s ease;
     }
 
     .start-card.cyan-card {
@@ -424,7 +495,7 @@
 
     .detail-points {
       padding-left: 16px;
-      font-size: 12.5px;
+      font-size: 13.5px;
       color: var(--text-muted);
     }
 
@@ -440,9 +511,9 @@
       background: var(--surface-chip);
       border: 1px dashed var(--border-subtle);
       border-radius: 11px;
-      padding: 9px 11px;
+      padding: 10px 12px;
       margin-bottom: 12px;
-      font-size: 11.5px;
+      font-size: 13px;
       color: var(--text-dim);
       word-break: break-word;
     }
@@ -489,7 +560,7 @@
       background: var(--surface-2);
       border: 1px solid var(--border-subtle);
       color: var(--text-main);
-      font-size: 12.5px;
+      font-size: 13px;
       outline: none;
     }
 
@@ -564,7 +635,7 @@
     }
 
     .kb-item-title {
-      font-size: 13px;
+      font-size: 13.5px;
       font-weight: 750;
     }
 
@@ -586,7 +657,7 @@
     }
 
     .kb-item-short {
-      font-size: 12px;
+      font-size: 12.5px;
       color: var(--text-muted);
       margin-bottom: 8px;
     }
@@ -633,7 +704,7 @@
     }
 
     .detail-block-text {
-      font-size: 12.5px;
+      font-size: 13px;
       color: var(--text-main);
     }
 
@@ -651,7 +722,7 @@
       padding: 10px 12px;
       border-radius: 11px;
       text-decoration: none;
-      font-size: 12px;
+      font-size: 12.5px;
       font-weight: 700;
       background: linear-gradient(90deg, rgba(34, 211, 238, 0.20) 0%, rgba(168, 85, 247, 0.22) 100%);
       border: 1px solid var(--border-cyan);
@@ -665,6 +736,33 @@
       pointer-events: none;
     }
 
+    .contact-links-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin-top: 8px;
+    }
+
+    .contact-link-card {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 11px 12px;
+      border-radius: 12px;
+      background: var(--surface-2);
+      border: 1px solid var(--border-subtle);
+      color: var(--text-main);
+      text-decoration: none;
+      font-size: 13px;
+      font-weight: 700;
+    }
+
+    .contact-link-card span.sub {
+      font-size: 11px;
+      color: var(--text-dim);
+      font-weight: 600;
+    }
+
     .empty-box {
       text-align: center;
       padding: 20px 12px;
@@ -675,7 +773,7 @@
       font-size: 12.5px;
     }
 
-    /* Нижняя навигация */
+    /* Нижняя навигация на 4 кнопки */
     .bottom-nav {
       position: fixed;
       left: 0;
@@ -686,15 +784,15 @@
       backdrop-filter: blur(18px);
       -webkit-backdrop-filter: blur(18px);
       border-top: 1px solid var(--border-subtle);
-      padding: 5px 8px calc(5px + var(--safe-bottom));
+      padding: 5px 6px calc(5px + var(--safe-bottom));
     }
 
     .bottom-nav-inner {
       max-width: 540px;
       margin: 0 auto;
       display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 6px;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 4px;
     }
 
     .nav-btn {
@@ -703,14 +801,22 @@
       align-items: center;
       justify-content: center;
       gap: 2px;
-      padding: 6px 4px;
+      padding: 6px 2px;
       border-radius: 11px;
       background: transparent;
       border: 1px solid transparent;
       color: var(--text-dim);
-      font-size: 11px;
+      font-size: 10.5px;
       font-weight: 700;
       cursor: pointer;
+      min-width: 0;
+    }
+
+    .nav-btn span:last-child {
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+      max-width: 100%;
     }
 
     .nav-btn.active {
@@ -721,6 +827,20 @@
   </style>
 </head>
 <body>
+  <!-- Заставка при входе в приложение -->
+  <div id="splashOverlay" class="splash-overlay" aria-hidden="true">
+    <div class="splash-arc"></div>
+    <div class="splash-logo-wrap">
+      <img
+        class="splash-logo-img"
+        src="голубой.png"
+        alt="MAGNET"
+        onerror="this.style.display='none';"
+      />
+      <div class="splash-brand">MAGNET</div>
+    </div>
+  </div>
+
   <div id="top" class="tma-shell">
     <div class="app-topbar">
       <button id="backBtn" class="back-app-btn" type="button" data-i18n="back">← Назад</button>
@@ -734,11 +854,11 @@
     </div>
 
     <header class="hero-box">
-      <a class="hero-logo-link" href="#top" aria-label="MAGNET Decentralized Blockchain Platform">
+      <a class="hero-logo-link" href="#top" aria-label="MAGNET">
         <img
           class="hero-logo-img"
-          src="magnet-logo.png"
-          alt="MAGNET - Decentralized Blockchain Platform"
+          src="голубой.png"
+          alt="MAGNET"
           onerror="this.style.display='none'; document.getElementById('heroLogoFallback').style.display='inline-flex';"
         />
         <span id="heroLogoFallback" class="hero-logo-fallback" style="display:none;">∞ MAGNET</span>
@@ -800,13 +920,13 @@
           </ul>
         </div>
         <div class="anchor-box" id="instruction-crypto-magnet">
-          <strong data-i18n="instrLabel">Инструкция:</strong> <span data-i18n="cmInstrText">запустите бота по кнопке ниже, выполните стартовые действия и закрепите инструкцию (#instruction-crypto-magnet).</span>
+          <strong data-i18n="shortInstrLabel">Краткая инструкция:</strong> <span data-i18n="cmShortInstr">запустите бота по кнопке ниже, подтвердите вашего пригласителя и ознакомьтесь с подробной инструкцией в разделе «Инструкции».</span>
         </div>
         <div class="detail-actions-col">
           <a class="btn-cyan" href="https://t.me/Magnet_Crypto_bot/start?startapp=66dc834497ac04a0545eceed" data-i18n="openBot">
             Открыть бота ->
           </a>
-          <button class="btn-more back-from-sub" type="button" data-i18n="backHome">Вернуться на главную</button>
+          <button class="btn-more help-from-detail" type="button" data-i18n="helpBtn">Помощь</button>
         </div>
       </div>
     </section>
@@ -819,20 +939,20 @@
         <div class="detail-list-box">
           <ul class="detail-points">
             <li data-i18n="pm1">Регистрация в качестве партнёра на сайте</li>
-            <li data-i18n="pm2">Покупка статусного NFT от $10 (доступ к доходу и системе)</li>
-            <li data-i18n="pm3">Доступ к экосистеме продуктов 57+ и накоплению токенов</li>
+            <li data-i18n="pm2">Покупка статусного NFT от $10</li>
+            <li data-i18n="pm3">Доступ к экосистеме продуктов 57+, партнёрским программам и накоплению токенов</li>
             <li data-i18n="pm4">Две партнёрские программы (100% в сеть)</li>
             <li data-i18n="pm5">Активный и пассивный / инвестиционный доход</li>
           </ul>
         </div>
         <div class="anchor-box" id="instruction-magnet">
-          <strong data-i18n="instrLabel">Инструкция:</strong> <span data-i18n="pmInstrText">перейдите на сайт партнёрства, подключите кошелёк и следуйте шагам подключения (#instruction-magnet).</span>
+          <strong data-i18n="shortInstrLabel">Краткая инструкция:</strong> <span data-i18n="pmShortInstr">перейдите на сайт по кнопке ниже, подключите кошелёк и оплатите выбранный уровень NFT с учётом комиссии сети. Если нужна подготовка с кошельком или пополнением — посмотрите раздел «Инструкции» или нажмите «Помощь».</span>
         </div>
         <div class="detail-actions-col">
           <a class="btn-purple" href="https://magnet-finance.space/?refUid=DTDELKW" data-i18n="becomePartner">
             Стать партнёром ->
           </a>
-          <button class="btn-more back-from-sub" type="button" data-i18n="backHome">Вернуться на главную</button>
+          <button class="btn-more help-from-detail" type="button" data-i18n="helpBtn">Помощь</button>
         </div>
       </div>
     </section>
@@ -862,14 +982,39 @@
         <h2 class="detail-title" data-i18n="instrPageTitle">Как подключиться и стартовать</h2>
         <div class="detail-list-box">
           <ul class="detail-points">
-            <li data-i18n="ins1">1. Запустите бота Crypto Magnet и выполните стартовые шаги без вложений.</li>
-            <li data-i18n="ins2">2. Подключите криптокошелёк по инструкции в разделе «Инструкции, как подключить кошелёк».</li>
-            <li data-i18n="ins3">3. При переходе в партнёрство зарегистрируйтесь на сайте и выберите нужный уровень участия.</li>
+            <li data-i18n="ins1">1. Crypto Magnet: откройте бота, подтвердите пригласителя и выполняйте игровые задания.</li>
+            <li data-i18n="ins2">2. Кошелёк: подготовьте криптокошелёк, пополните его в POLS (часть оставьте на газ), при необходимости обменяйте на DAI.</li>
+            <li data-i18n="ins3">3. Партнёрство на сайте: войдите через кошелёк, выберите уровень статусного NFT от $10 и подтвердите оплату.</li>
           </ul>
         </div>
         <div class="detail-actions-col">
-          <button id="goWalletGuideBtn" class="btn-purple" type="button" data-i18n="openWalletGuide">Открыть инструкцию по кошельку</button>
-          <button class="btn-more back-from-sub" type="button" data-i18n="backHome">Вернуться на главную</button>
+          <button id="goWalletGuideBtn" class="btn-purple" type="button" data-i18n="openWalletGuide">Открыть разбор по кошельку</button>
+          <button class="btn-more help-from-detail" type="button" data-i18n="helpBtn">Помощь</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ЭКРАН КОНТАКТЫ -->
+    <section id="screenContacts" class="screen" aria-label="Контакты">
+      <div class="detail-screen-card">
+        <div class="detail-kicker" data-i18n="navContacts">Контакты</div>
+        <h2 class="detail-title" data-i18n="contactsTitle">Каналы, чаты и помощь</h2>
+        <div class="detail-block">
+          <div class="detail-block-text" data-i18n="contactsDesc">Здесь собраны ссылки на каналы и чаты по Magnet, а также связь для помощи по вопросам старта и регистрации.</div>
+        </div>
+        <div class="contact-links-list">
+          <a class="contact-link-card" href="https://t.me/magnet_k" data-ext="https://t.me/magnet_k">
+            <span>Канал Magnet</span>
+            <span class="sub">Telegram -></span>
+          </a>
+          <a class="contact-link-card" href="https://t.me/Magnet_Crypto_bot/start?startapp=66dc834497ac04a0545eceed" data-ext="https://t.me/Magnet_Crypto_bot/start?startapp=66dc834497ac04a0545eceed">
+            <span>Crypto Magnet Bot</span>
+            <span class="sub">Mini App -></span>
+          </a>
+          <a class="contact-link-card" href="https://magnet-finance.space/?refUid=DTDELKW" data-ext="https://magnet-finance.space/?refUid=DTDELKW">
+            <span>Сайт партнёрства Magnet</span>
+            <span class="sub">Web -></span>
+          </a>
         </div>
       </div>
     </section>
@@ -894,6 +1039,10 @@
         <span>✦</span>
         <span data-i18n="navInstructions">Инструкции</span>
       </button>
+      <button id="navContacts" class="nav-btn" type="button">
+        <span>✉</span>
+        <span data-i18n="navContacts">Контакты</span>
+      </button>
     </div>
   </nav>
 
@@ -907,6 +1056,14 @@
         if (typeof tg.setBackgroundColor === "function") tg.setBackgroundColor("#07080D");
       } catch (e) {}
     }
+
+    // Короткая заставка при входе
+    const splashOverlay = document.getElementById("splashOverlay");
+    function hideSplash() {
+      splashOverlay.classList.add("hidden");
+    }
+    splashOverlay.addEventListener("click", hideSplash);
+    setTimeout(hideSplash, 1350);
 
     function haptic(style = "light") {
       try {
@@ -927,7 +1084,6 @@
       }
     }
 
-    // Языки: автоопределение из Telegram + готовые переводы RU и EN
     const DICT = {
       ru: {
         back: "← Назад",
@@ -946,25 +1102,28 @@
         cm3: "Разовый доход после листинга токена MGT на биржах",
         cm4: "Партнёрская программа",
         pm1: "Регистрация в качестве партнёра на сайте",
-        pm2: "Покупка статусного NFT от $10 (доступ к доходу и системе)",
-        pm3: "Доступ к экосистеме продуктов 57+ и накоплению токенов",
+        pm2: "Покупка статусного NFT от $10",
+        pm3: "Доступ к экосистеме продуктов 57+, партнёрским программам и накоплению токенов",
         pm4: "Две партнёрские программы (100% в сеть)",
         pm5: "Активный и пассивный / инвестиционный доход",
-        instrLabel: "Инструкция:",
-        cmInstrText: "запустите бота по кнопке ниже, выполните стартовые действия и закрепите инструкцию (#instruction-crypto-magnet).",
-        pmInstrText: "перейдите на сайт партнёрства, подключите кошелёк и следуйте шагам подключения (#instruction-magnet).",
-        backHome: "Вернуться на главную",
+        shortInstrLabel: "Краткая инструкция:",
+        cmShortInstr: "запустите бота по кнопке ниже, подтвердите вашего пригласителя и ознакомьтесь с подробной инструкцией в разделе «Инструкции».",
+        pmShortInstr: "перейдите на сайт по кнопке ниже, подключите кошелёк и оплатите выбранный уровень NFT с учётом комиссии сети. Если нужна подготовка с кошельком или пополнением — посмотрите раздел «Инструкции» или нажмите «Помощь».",
+        helpBtn: "Помощь",
         navHome: "Главная",
         navKb: "База знаний",
         navInstructions: "Инструкции",
+        navContacts: "Контакты",
         searchPh: "Поиск по базе знаний...",
         selectTopic: "Выберите тему",
         allTopics: "Все темы",
         instrPageTitle: "Как подключиться и стартовать",
-        ins1: "1. Запустите бота Crypto Magnet и выполните стартовые шаги без вложений.",
-        ins2: "2. Подключите криптокошелёк по инструкции в разделе «Инструкции, как подключить кошелёк».",
-        ins3: "3. При переходе в партнёрство зарегистрируйтесь на сайте и выберите нужный уровень участия.",
-        openWalletGuide: "Открыть инструкцию по кошельку",
+        ins1: "1. Crypto Magnet: откройте бота, подтвердите пригласителя и выполняйте игровые задания.",
+        ins2: "2. Кошелёк: подготовьте криптокошелёк, пополните его в POLS (часть оставьте на газ), при необходимости обменяйте на DAI.",
+        ins3: "3. Партнёрство на сайте: войдите через кошелёк, выберите уровень статусного NFT от $10 и подтвердите оплату.",
+        openWalletGuide: "Открыть разбор по кошельку",
+        contactsTitle: "Каналы, чаты и помощь",
+        contactsDesc: "Здесь собраны ссылки на каналы и чаты по Magnet, а также связь для помощи по вопросам старта и регистрации.",
         themeLight: "Светлая",
         themeDark: "Тёмная"
       },
@@ -985,25 +1144,28 @@
         cm3: "One-time income after MGT token exchange listing",
         cm4: "Referral / partner program",
         pm1: "Partner registration on the website",
-        pm2: "Status NFT starting from $10 (access to income and system)",
-        pm3: "Access to 57+ ecosystem products and token accumulation",
+        pm2: "Status NFT starting from $10",
+        pm3: "Access to 57+ ecosystem products, partner programs, and token accumulation",
         pm4: "Two partner programs (100% to network)",
         pm5: "Active and passive / investment income",
-        instrLabel: "Guide:",
-        cmInstrText: "launch the bot below, complete starter actions, and save the guide (#instruction-crypto-magnet).",
-        pmInstrText: "open the partnership website, connect your wallet, and follow the setup steps (#instruction-magnet).",
-        backHome: "Back to Home",
+        shortInstrLabel: "Quick guide:",
+        cmShortInstr: "launch the bot below, confirm your inviter, and check the full guide in the Guides tab.",
+        pmShortInstr: "open the site below, connect your wallet, and pay for the selected NFT tier including network gas. If you need help with a wallet or funding, open Guides or tap Help.",
+        helpBtn: "Help",
         navHome: "Home",
-        navKb: "Knowledge Base",
+        navKb: "Knowledge",
         navInstructions: "Guides",
+        navContacts: "Contacts",
         searchPh: "Search knowledge base...",
         selectTopic: "Select topic",
         allTopics: "All topics",
         instrPageTitle: "How to connect and start",
-        ins1: "1. Launch the Crypto Magnet bot and complete starter actions with no investment.",
-        ins2: "2. Connect your crypto wallet using the wallet connection guide.",
-        ins3: "3. For partnership, register on the website and select your participation tier.",
-        openWalletGuide: "Open wallet connection guide",
+        ins1: "1. Crypto Magnet: launch the bot, confirm your inviter, and complete game tasks.",
+        ins2: "2. Wallet: set up a crypto wallet, fund it with POLS (keep some for gas), and swap to DAI if needed.",
+        ins3: "3. Website partnership: connect your wallet, pick a status NFT tier from $10, and confirm payment.",
+        openWalletGuide: "Open wallet guide",
+        contactsTitle: "Channels, chats and help",
+        contactsDesc: "Links to Magnet channels, chats, and help for onboarding and registration.",
         themeLight: "Light",
         themeDark: "Dark"
       }
@@ -1032,7 +1194,6 @@
     function applyLanguage(lang) {
       currentLang = DICT[lang] ? lang : "ru";
       document.documentElement.lang = currentLang;
-      // Показываем язык, на который можно переключиться
       langBtn.textContent = currentLang === "ru" ? "🌐 EN" : "🌐 RU";
       document.querySelectorAll("[data-i18n]").forEach(el => {
         const key = el.getAttribute("data-i18n");
@@ -1557,12 +1718,14 @@
       detailPartner: document.getElementById("screenDetailPartner"),
       kb: document.getElementById("screenKb"),
       instructions: document.getElementById("screenInstructions"),
+      contacts: document.getElementById("screenContacts"),
       kbDetail: document.getElementById("screenKbDetail")
     };
 
     const navHome = document.getElementById("navHome");
     const navKb = document.getElementById("navKb");
     const navInstructions = document.getElementById("navInstructions");
+    const navContacts = document.getElementById("navContacts");
     const backBtn = document.getElementById("backBtn");
 
     let activeScreen = "home";
@@ -1589,6 +1752,7 @@
       navHome.classList.toggle("active", name === "home" || name === "detailCrypto" || name === "detailPartner");
       navKb.classList.toggle("active", name === "kb" || name === "kbDetail");
       navInstructions.classList.toggle("active", name === "instructions");
+      navContacts.classList.toggle("active", name === "contacts");
 
       activeScreen = name;
       window.scrollTo({ top: 0, behavior: "smooth" });
@@ -1604,10 +1768,6 @@
     }
 
     backBtn.addEventListener("click", handleBack);
-    document.querySelectorAll(".back-from-sub").forEach(b => b.addEventListener("click", () => {
-      haptic("light");
-      showScreen("home");
-    }));
     try {
       if (tg && tg.BackButton && typeof tg.BackButton.onClick === "function") {
         tg.BackButton.onClick(handleBack);
@@ -1626,6 +1786,13 @@
       showScreen("detailPartner");
     });
 
+    document.querySelectorAll(".help-from-detail").forEach(btn => {
+      btn.addEventListener("click", () => {
+        haptic("light");
+        showScreen("contacts");
+      });
+    });
+
     navHome.addEventListener("click", () => {
       haptic("light");
       showScreen("home");
@@ -1642,6 +1809,11 @@
       showScreen("instructions");
     });
 
+    navContacts.addEventListener("click", () => {
+      haptic("light");
+      showScreen("contacts");
+    });
+
     document.getElementById("goWalletGuideBtn").addEventListener("click", () => {
       haptic("light");
       selectedTopic = "Инструкции, как подключить кошелёк";
@@ -1650,7 +1822,7 @@
       showScreen("kb");
     });
 
-    document.querySelectorAll("a.btn-cyan, a.btn-purple").forEach(a => {
+    document.querySelectorAll("a.btn-cyan, a.btn-purple, a.contact-link-card").forEach(a => {
       a.addEventListener("click", (e) => {
         e.preventDefault();
         openExternal(a.getAttribute("href"));
