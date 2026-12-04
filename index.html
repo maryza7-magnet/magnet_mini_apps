@@ -4,8 +4,12 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
   <title>Magnet - База знаний</title>
+  <!-- Подключаем официальный SDK Telegram Mini Apps -->
   <script src="https://telegram.org/js/telegram-web-app.js"></script>
   <style>
+    /* ==========================================================================
+       Цветовые токены для тёмной и светлой тем приложения
+       ========================================================================== */
     :root[data-theme="dark"] {
       --bg-base: #07080D;
       --bg-grad:
@@ -13,9 +17,10 @@
         radial-gradient(circle at 82% 18%, rgba(34, 211, 238, 0.16) 0%, transparent 48%),
         radial-gradient(circle at 50% 85%, rgba(168, 85, 247, 0.14) 0%, transparent 55%),
         linear-gradient(180deg, #07080D 0%, #0A0C14 100%);
-      --card-bg: rgba(13, 15, 24, 0.82);
+      --card-bg: rgba(13, 15, 24, 0.84);
       --card-grad: linear-gradient(165deg, rgba(24, 21, 41, 0.92) 0%, rgba(13, 15, 24, 0.90) 60%, rgba(11, 13, 21, 0.94) 100%);
-      --sub-box-bg: rgba(255, 255, 255, 0.025);
+      --nav-bg: rgba(10, 12, 20, 0.88);
+      --sub-box-bg: rgba(255, 255, 255, 0.03);
       --sub-box-border: rgba(255, 255, 255, 0.08);
       --border-neutral: rgba(255, 255, 255, 0.10);
       --border-cyan: rgba(34, 211, 238, 0.45);
@@ -39,8 +44,9 @@
         radial-gradient(circle at 18% 12%, rgba(139, 92, 246, 0.10) 0%, transparent 45%),
         radial-gradient(circle at 82% 18%, rgba(14, 165, 233, 0.10) 0%, transparent 48%),
         linear-gradient(180deg, #F4F5FA 0%, #ECEEF7 100%);
-      --card-bg: rgba(255, 255, 255, 0.90);
+      --card-bg: rgba(255, 255, 255, 0.92);
       --card-grad: linear-gradient(165deg, rgba(255, 255, 255, 0.96) 0%, rgba(248, 247, 255, 0.92) 100%);
+      --nav-bg: rgba(255, 255, 255, 0.90);
       --sub-box-bg: rgba(15, 23, 42, 0.03);
       --sub-box-border: rgba(15, 23, 42, 0.09);
       --border-neutral: rgba(15, 23, 42, 0.10);
@@ -64,11 +70,20 @@
       --safe-bottom: env(safe-area-inset-bottom, 0px);
     }
 
+    /* ==========================================================================
+       Базовые стили и поведение приложения внутри Telegram WebView
+       ========================================================================== */
     * {
       box-sizing: border-box;
       margin: 0;
       padding: 0;
       -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      width: 100%;
+      min-height: 100vh;
+      overflow-x: hidden;
     }
 
     body {
@@ -78,22 +93,43 @@
       background-attachment: fixed;
       color: var(--text-main);
       line-height: 1.5;
-      min-height: 100vh;
-      overflow-x: hidden;
       transition: background-color 0.25s ease, color 0.25s ease;
     }
 
-    .app-container {
+    .app-shell {
       max-width: 960px;
       margin: 0 auto;
-      padding: calc(18px + var(--safe-top)) 16px calc(52px + var(--safe-bottom));
+      padding: calc(14px + var(--safe-top)) 14px calc(92px + var(--safe-bottom));
     }
 
-    /* Верхняя панель с переключателем темы */
-    .top-bar {
+    /* Верхняя системная полоса приложения (тема + статус приложения) */
+    .app-topbar {
       display: flex;
-      justify-content: flex-end;
-      margin-bottom: 6px;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+
+    .app-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: var(--card-bg);
+      border: 1px solid var(--border-neutral);
+      font-size: 11.5px;
+      font-weight: 650;
+      color: var(--text-muted);
+    }
+
+    .app-chip-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--cyan);
+      box-shadow: 0 0 8px var(--cyan);
     }
 
     .theme-switch {
@@ -106,7 +142,7 @@
       border: 1px solid var(--border-neutral);
       color: var(--text-muted);
       font-size: 12px;
-      font-weight: 600;
+      font-weight: 650;
       cursor: pointer;
       transition: border-color 0.2s ease, color 0.2s ease;
     }
@@ -116,11 +152,28 @@
       color: var(--text-main);
     }
 
-    /* Герой-блок как на референсе */
+    /* Экраны приложения (Главная / Разделы / Поиск) */
+    .screen {
+      display: none;
+      animation: screenFade 0.18s ease;
+    }
+
+    .screen.active {
+      display: block;
+    }
+
+    @keyframes screenFade {
+      from { opacity: 0; transform: translateY(4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* ==========================================================================
+       Герой-шапка и две главные карточки в стиле референса
+       ========================================================================== */
     .hero-header {
       text-align: center;
       max-width: 660px;
-      margin: 0 auto 26px;
+      margin: 0 auto 22px;
     }
 
     .hero-logo-link {
@@ -128,7 +181,7 @@
       align-items: center;
       justify-content: center;
       text-decoration: none;
-      margin-bottom: 14px;
+      margin-bottom: 12px;
       min-height: 44px;
     }
 
@@ -155,7 +208,7 @@
     }
 
     .hero-title {
-      font-size: clamp(28px, 5vw, 44px);
+      font-size: clamp(28px, 5vw, 42px);
       font-weight: 800;
       line-height: 1.12;
       letter-spacing: -0.025em;
@@ -169,16 +222,15 @@
     }
 
     .hero-subtitle {
-      font-size: 14px;
+      font-size: 13.5px;
       color: var(--text-muted);
       line-height: 1.55;
     }
 
-    /* Две главные карточки как на референсе */
     .featured-grid {
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 16px;
+      gap: 14px;
       margin-bottom: 14px;
     }
 
@@ -192,7 +244,7 @@
       background: var(--card-grad);
       border: 1px solid var(--border-neutral);
       border-radius: 22px;
-      padding: 20px;
+      padding: 18px;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
@@ -215,7 +267,7 @@
       align-items: center;
       justify-content: space-between;
       gap: 10px;
-      margin-bottom: 16px;
+      margin-bottom: 14px;
     }
 
     .card-mini-logo {
@@ -281,10 +333,10 @@
     }
 
     .featured-title {
-      font-size: 24px;
+      font-size: 23px;
       font-weight: 800;
       letter-spacing: -0.02em;
-      margin-bottom: 8px;
+      margin-bottom: 7px;
       line-height: 1.18;
     }
 
@@ -297,34 +349,34 @@
     }
 
     .featured-desc {
-      font-size: 13.5px;
+      font-size: 13px;
       color: var(--text-muted);
-      margin-bottom: 18px;
-      line-height: 1.52;
+      margin-bottom: 16px;
+      line-height: 1.5;
     }
 
     .mini-boxes {
       display: grid;
       grid-template-columns: 1fr 1fr;
       gap: 10px;
-      margin-bottom: 18px;
+      margin-bottom: 16px;
     }
 
     .mini-box {
       background: var(--sub-box-bg);
       border: 1px solid var(--sub-box-border);
       border-radius: 13px;
-      padding: 11px 12px;
+      padding: 10px 12px;
     }
 
     .mini-box-label {
       font-size: 11px;
       color: var(--text-dim);
-      margin-bottom: 3px;
+      margin-bottom: 2px;
     }
 
     .mini-box-val {
-      font-size: 13px;
+      font-size: 12.5px;
       font-weight: 700;
       color: var(--text-main);
     }
@@ -340,7 +392,7 @@
     .featured-actions {
       display: grid;
       grid-template-columns: 1fr auto;
-      gap: 10px;
+      gap: 9px;
       align-items: stretch;
     }
 
@@ -349,14 +401,14 @@
       align-items: center;
       justify-content: center;
       gap: 6px;
-      padding: 12px 16px;
+      padding: 11px 14px;
       border-radius: 13px;
       text-decoration: none;
-      font-size: 13.5px;
+      font-size: 13px;
       font-weight: 700;
       cursor: pointer;
       border: none;
-      transition: transform 0.14s ease, filter 0.18s ease;
+      transition: transform 0.14s ease;
     }
 
     .cta-btn:active {
@@ -379,12 +431,12 @@
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      padding: 12px 16px;
+      padding: 11px 14px;
       border-radius: 13px;
       background: rgba(255, 255, 255, 0.03);
       border: 1px solid var(--border-neutral);
       color: var(--text-main);
-      font-size: 13px;
+      font-size: 12.5px;
       font-weight: 650;
       cursor: pointer;
       transition: border-color 0.18s ease, background-color 0.18s ease;
@@ -395,18 +447,17 @@
       background: var(--purple-soft);
     }
 
-    /* Нижняя строка состояния как на референсе */
     .status-strip {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 12px;
-      padding: 12px 16px;
+      gap: 10px;
+      padding: 11px 15px;
       border-radius: 14px;
       background: var(--card-bg);
       border: 1px solid var(--border-neutral);
-      margin-bottom: 22px;
-      font-size: 12.5px;
+      margin-bottom: 16px;
+      font-size: 12px;
       color: var(--text-muted);
     }
 
@@ -430,64 +481,135 @@
       border-radius: 8px;
       background: var(--sub-box-bg);
       border: 1px solid var(--sub-box-border);
-      font-size: 11.5px;
-      font-weight: 650;
+      font-size: 11px;
+      font-weight: 700;
       color: var(--text-main);
       white-space: nowrap;
     }
 
-    /* Блок всей базы знаний */
-    .kb-section-wrap {
+    /* Быстрый доступ к разделам с главного экрана */
+    .quick-topics-box {
       background: var(--card-bg);
       border: 1px solid var(--border-neutral);
-      border-radius: 22px;
-      padding: 18px;
+      border-radius: 20px;
+      padding: 16px;
+    }
+
+    .quick-topics-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .quick-topics-title {
+      font-size: 15px;
+      font-weight: 750;
+    }
+
+    .link-plain-btn {
+      background: none;
+      border: none;
+      color: var(--cyan);
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .quick-tiles {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 9px;
+    }
+
+    @media (max-width: 560px) {
+      .quick-tiles {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .quick-tile {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 11px 13px;
+      border-radius: 13px;
+      background: var(--sub-box-bg);
+      border: 1px solid var(--sub-box-border);
+      color: var(--text-main);
+      font-size: 12.5px;
+      font-weight: 650;
+      cursor: pointer;
+      text-align: left;
+      transition: border-color 0.18s ease;
+    }
+
+    .quick-tile:hover {
+      border-color: var(--border-cyan);
+    }
+
+    .quick-tile span.count {
+      font-size: 11px;
+      color: var(--text-dim);
+      font-weight: 600;
+      white-space: nowrap;
+    }
+
+    /* ==========================================================================
+       Экран «Разделы» и «Поиск» + карточки базы знаний
+       ========================================================================== */
+    .panel-card {
+      background: var(--card-bg);
+      border: 1px solid var(--border-neutral);
+      border-radius: 20px;
+      padding: 16px;
+      margin-bottom: 12px;
       box-shadow: var(--glow-purple);
     }
 
-    .kb-header-row {
+    .panel-top-row {
       display: flex;
       align-items: center;
       justify-content: space-between;
       flex-wrap: wrap;
-      gap: 10px;
+      gap: 8px;
       margin-bottom: 12px;
     }
 
-    .kb-heading {
+    .panel-title {
       font-size: 18px;
       font-weight: 800;
-      letter-spacing: -0.015em;
     }
 
-    .kb-controls {
+    .controls-group {
       display: flex;
-      align-items: center;
       gap: 6px;
     }
 
-    .mini-action-btn {
+    .mini-btn {
       padding: 6px 11px;
       border-radius: 9px;
       background: var(--sub-box-bg);
       border: 1px solid var(--sub-box-border);
       color: var(--text-muted);
       font-size: 11.5px;
-      font-weight: 600;
+      font-weight: 650;
       cursor: pointer;
     }
 
-    .mini-action-btn:hover {
+    .mini-btn:hover {
       border-color: var(--cyan);
       color: var(--text-main);
     }
 
-    .search-input-box {
+    .search-box {
       position: relative;
       margin-bottom: 12px;
     }
 
-    .search-input-box svg {
+    .search-box svg {
       position: absolute;
       left: 13px;
       top: 50%;
@@ -517,7 +639,7 @@
       border-color: var(--cyan);
     }
 
-    .tabs-list {
+    .tabs-bar {
       display: flex;
       gap: 7px;
       overflow-x: auto;
@@ -526,11 +648,11 @@
       scrollbar-width: none;
     }
 
-    .tabs-list::-webkit-scrollbar {
+    .tabs-bar::-webkit-scrollbar {
       display: none;
     }
 
-    .topic-tab {
+    .tab-pill {
       flex: 0 0 auto;
       padding: 7px 13px;
       border-radius: 999px;
@@ -538,12 +660,12 @@
       border: 1px solid var(--sub-box-border);
       color: var(--text-muted);
       font-size: 12px;
-      font-weight: 600;
+      font-weight: 650;
       cursor: pointer;
       transition: all 0.18s ease;
     }
 
-    .topic-tab.active {
+    .tab-pill.active {
       background: var(--cyan-soft);
       border-color: var(--border-cyan);
       color: var(--text-main);
@@ -588,9 +710,9 @@
     }
 
     .group-title {
-      font-size: 13px;
+      font-size: 12.5px;
       font-weight: 750;
-      letter-spacing: 0.02em;
+      letter-spacing: 0.03em;
       text-transform: uppercase;
       color: var(--text-main);
     }
@@ -779,158 +901,254 @@
       font-size: 13.5px;
     }
 
-    .footer-caption {
-      text-align: center;
-      margin-top: 20px;
-      font-size: 11.5px;
+    /* ==========================================================================
+       Нижняя навигационная панель в стиле Telegram Mini App
+       ========================================================================== */
+    .bottom-nav {
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      z-index: 40;
+      background: var(--nav-bg);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border-top: 1px solid var(--border-neutral);
+      padding: 8px 14px calc(8px + var(--safe-bottom));
+    }
+
+    .bottom-nav-inner {
+      max-width: 640px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+    }
+
+    .nav-item-btn {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 3px;
+      padding: 7px 10px;
+      border-radius: 12px;
+      background: transparent;
+      border: 1px solid transparent;
       color: var(--text-dim);
+      font-size: 11.5px;
+      font-weight: 650;
+      cursor: pointer;
+      transition: all 0.16s ease;
+    }
+
+    .nav-item-btn.active {
+      background: var(--purple-soft);
+      border-color: var(--border-purple);
+      color: var(--text-main);
+    }
+
+    .nav-icon {
+      font-size: 15px;
+      line-height: 1;
     }
   </style>
 </head>
 <body>
-  <div id="top" class="app-container">
-    <div class="top-bar">
+  <div id="top" class="app-shell">
+    <!-- Верхняя панель Mini App -->
+    <div class="app-topbar">
+      <div class="app-chip">
+        <span class="app-chip-dot"></span>
+        <span id="appModeLabel">Telegram Mini App</span>
+      </div>
       <button id="themeToggle" class="theme-switch" type="button" aria-label="Переключить тему">
         <span id="themeIcon">☀️</span>
         <span id="themeText">Светлая</span>
       </button>
     </div>
 
-    <header class="hero-header">
-      <a class="hero-logo-link" href="#top" aria-label="MAGNET Decentralized Blockchain Platform">
-        <img
-          class="hero-logo-img"
-          src="magnet-logo.png"
-          alt="MAGNET - Decentralized Blockchain Platform"
-          onerror="this.style.display='none'; document.getElementById('heroLogoFallback').style.display='inline-flex';"
-        />
-        <span id="heroLogoFallback" class="hero-logo-fallback" style="display:none;">∞ MAGNET</span>
-      </a>
-      <h1 class="hero-title">
-        База знаний <span class="hero-title-accent">Magnet</span>
-      </h1>
-      <p class="hero-subtitle">
-        Выберите направление для старта в Telegram Mini App — быстрый вход в Crypto Magnet или переход к базе знаний и партнёрским программам с механикой начислений.
-      </p>
-    </header>
+    <!-- ЭКРАН 1: ГЛАВНАЯ -->
+    <section id="screenHome" class="screen active" aria-label="Главная">
+      <header class="hero-header">
+        <a class="hero-logo-link" href="#top" aria-label="MAGNET Decentralized Blockchain Platform">
+          <img
+            class="hero-logo-img"
+            src="magnet-logo.png"
+            alt="MAGNET - Decentralized Blockchain Platform"
+            onerror="this.style.display='none'; document.getElementById('heroLogoFallback').style.display='inline-flex';"
+          />
+          <span id="heroLogoFallback" class="hero-logo-fallback" style="display:none;">∞ MAGNET</span>
+        </a>
+        <h1 class="hero-title">
+          База знаний <span class="hero-title-accent">Magnet</span>
+        </h1>
+        <p class="hero-subtitle">
+          Выберите направление для старта в Telegram Mini App — быстрый вход в Crypto Magnet или развитие в партнёрской программе с прозрачной механикой начислений.
+        </p>
+      </header>
 
-    <section class="featured-grid" aria-label="Ключевые направления">
-      <!-- Левая карточка: Crypto Magnet -->
-      <article id="cardCryptoMagnet" class="featured-card" data-theme-card="cyan">
-        <div>
-          <div class="featured-top">
-            <div class="card-mini-logo">
-              <img
-                src="magnet-logo.png"
-                alt="MAGNET"
-                onerror="this.style.display='none'; this.nextElementSibling.style.display='inline';"
-              />
-              <span class="card-mini-logo-fallback" style="display:none;">∞ MAGNET</span>
+      <div class="featured-grid">
+        <!-- Левая карточка: Crypto Magnet -->
+        <article id="cardCryptoMagnet" class="featured-card" data-theme-card="cyan">
+          <div>
+            <div class="featured-top">
+              <div class="card-mini-logo">
+                <img
+                  src="magnet-logo.png"
+                  alt="MAGNET"
+                  onerror="this.style.display='none'; this.nextElementSibling.style.display='inline';"
+                />
+                <span class="card-mini-logo-fallback" style="display:none;">∞ MAGNET</span>
+              </div>
+              <span class="pill-badge cyan"><span class="pill-dot"></span> МИНИ-ПРИЛОЖЕНИЕ И АИРДРОП</span>
             </div>
-            <span class="pill-badge cyan"><span class="pill-dot"></span> МИНИ-ПРИЛОЖЕНИЕ И АИРДРОП</span>
-          </div>
 
-          <h2 class="featured-title">Crypto <span class="hl-cyan">Magnet</span></h2>
-          <p class="featured-desc">
-            Инструмент в Telegram для накопления наград Аирдропа, выполнения регулярных активностей и формирования первой команды участников.
-          </p>
+            <h2 class="featured-title">Crypto <span class="hl-cyan">Magnet</span></h2>
+            <p class="featured-desc">
+              Инструмент в Telegram для накопления наград Аирдропа, выполнения регулярных активностей и формирования первой команды участников.
+            </p>
 
-          <div class="mini-boxes">
-            <div class="mini-box">
-              <div class="mini-box-label">Формат входа</div>
-              <div class="mini-box-val">Telegram Mini App</div>
-            </div>
-            <div class="mini-box">
-              <div class="mini-box-label">Основной фокус</div>
-              <div class="mini-box-val cyan">Аирдроп и команда</div>
-            </div>
-          </div>
-        </div>
-
-        <div class="featured-actions">
-          <a
-            class="cta-btn cyan-solid"
-            href="https://t.me/Magnet_Crypto_bot/start?startapp=66dc834497ac04a0545eceed"
-          >
-            Запустить Crypto Magnet →
-          </a>
-          <button id="moreCryptoBtn" class="secondary-btn" type="button">Подробнее</button>
-        </div>
-      </article>
-
-      <!-- Правая карточка: Партнёрство и сайт Magnet -->
-      <article id="cardPartnership" class="featured-card active-glow" data-theme-card="purple">
-        <div>
-          <div class="featured-top">
-            <span class="pill-badge purple"><span class="pill-dot"></span> ПАРТНЁРСКАЯ СЕТЬ</span>
-            <span class="featured-meta-note">3 направления</span>
-          </div>
-
-          <h2 class="featured-title">Партнёр<span class="hl-purple">ство</span></h2>
-          <p class="featured-desc">
-            Многоуровневое развитие структуры через направления 100% дохода, Apex Era и SandBox с начислением Unit Coin для крафтинга инструментов.
-          </p>
-
-          <div class="mini-boxes">
-            <div class="mini-box">
-              <div class="mini-box-label">Ключевые модули</div>
-              <div class="mini-box-val">Apex Era и SandBox</div>
-            </div>
-            <div class="mini-box">
-              <div class="mini-box-label">Усиление активов</div>
-              <div class="mini-box-val purple">Unit Coin и крафтинг</div>
+            <div class="mini-boxes">
+              <div class="mini-box">
+                <div class="mini-box-label">Формат входа</div>
+                <div class="mini-box-val">Telegram Mini App</div>
+              </div>
+              <div class="mini-box">
+                <div class="mini-box-label">Основной фокус</div>
+                <div class="mini-box-val cyan">Аирдроп и команда</div>
+              </div>
             </div>
           </div>
-        </div>
 
-        <div class="featured-actions">
-          <a
-            class="cta-btn purple-solid"
-            href="https://magnet-finance.space/?refUid=DTDELKW"
-          >
-            Открыть партнёрство →
-          </a>
-          <button id="morePartnerBtn" class="secondary-btn" type="button">Подробнее</button>
+          <div class="featured-actions">
+            <a
+              class="cta-btn cyan-solid"
+              href="https://t.me/Magnet_Crypto_bot/start?startapp=66dc834497ac04a0545eceed"
+            >
+              Запустить Crypto Magnet →
+            </a>
+            <button id="moreCryptoBtn" class="secondary-btn" type="button">Подробнее</button>
+          </div>
+        </article>
+
+        <!-- Правая карточка: Партнёрство -->
+        <article id="cardPartnership" class="featured-card active-glow" data-theme-card="purple">
+          <div>
+            <div class="featured-top">
+              <span class="pill-badge purple"><span class="pill-dot"></span> ПАРТНЁРСКАЯ СЕТЬ</span>
+              <span class="featured-meta-note">3 направления</span>
+            </div>
+
+            <h2 class="featured-title">Партнёр<span class="hl-purple">ство</span></h2>
+            <p class="featured-desc">
+              Многоуровневое развитие структуры через направления 100% дохода, Apex Era и SandBox с начислением Unit Coin для крафтинга инструментов.
+            </p>
+
+            <div class="mini-boxes">
+              <div class="mini-box">
+                <div class="mini-box-label">Ключевые модули</div>
+                <div class="mini-box-val">Apex Era и SandBox</div>
+              </div>
+              <div class="mini-box">
+                <div class="mini-box-label">Усиление активов</div>
+                <div class="mini-box-val purple">Unit Coin и крафтинг</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="featured-actions">
+            <a
+              class="cta-btn purple-solid"
+              href="https://magnet-finance.space/?refUid=DTDELKW"
+            >
+              Открыть партнёрство →
+            </a>
+            <button id="morePartnerBtn" class="secondary-btn" type="button">Подробнее</button>
+          </div>
+        </article>
+      </div>
+
+      <div class="status-strip">
+        <div class="status-left">
+          <span class="status-dot"></span>
+          <span id="statusText">Активная карточка «Партнёрство» — мягкое свечение и подсветка контура.</span>
         </div>
-      </article>
+        <span id="statusTag" class="status-tag">Партнёрство</span>
+      </div>
+
+      <!-- Быстрый переход к разделам базы знаний -->
+      <div class="quick-topics-box">
+        <div class="quick-topics-head">
+          <h3 class="quick-topics-title">Разделы базы знаний</h3>
+          <button id="openAllSectionsBtn" class="link-plain-btn" type="button">Все разделы →</button>
+        </div>
+        <div id="quickTiles" class="quick-tiles"></div>
+      </div>
     </section>
 
-    <div class="status-strip">
-      <div class="status-left">
-        <span class="status-dot"></span>
-        <span id="statusText">Активная карточка «Партнёрство» — мягкое свечение и подсветка контура.</span>
-      </div>
-      <span id="statusTag" class="status-tag">Партнёрство</span>
-    </div>
-
-    <section id="knowledgeBaseSection" class="kb-section-wrap" aria-label="База знаний по экосистеме Magnet">
-      <div class="kb-header-row">
-        <h2 class="kb-heading">Все разделы базы знаний</h2>
-        <div class="kb-controls">
-          <button id="expandAllBtn" class="mini-action-btn" type="button">Раскрыть все</button>
-          <button id="collapseAllBtn" class="mini-action-btn" type="button">Свернуть все</button>
+    <!-- ЭКРАН 2: РАЗДЕЛЫ БАЗЫ ЗНАНИЙ -->
+    <section id="screenTopics" class="screen" aria-label="Разделы базы знаний">
+      <div class="panel-card">
+        <div class="panel-top-row">
+          <h2 class="panel-title">База знаний Magnet</h2>
+          <div class="controls-group">
+            <button id="expandAllBtn" class="mini-btn" type="button">Раскрыть все</button>
+            <button id="collapseAllBtn" class="mini-btn" type="button">Свернуть все</button>
+          </div>
         </div>
-      </div>
 
-      <div class="search-input-box">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-          <circle cx="11" cy="11" r="7"></circle>
-          <line x1="20" y1="20" x2="16.2" y2="16.2"></line>
-        </svg>
-        <input id="searchInput" class="search-input" type="text" placeholder="Поиск по разделам и инструментам (Стейкинг, Pulse, Apex Era)..." />
+        <div id="tabsBar" class="tabs-bar"></div>
+        <div id="topicsContent"></div>
       </div>
-
-      <div id="tabsContainer" class="tabs-list"></div>
-      <div id="kbContent"></div>
     </section>
 
-    <footer class="footer-caption">
-      База знаний Magnet.
-    </footer>
+    <!-- ЭКРАН 3: ПОИСК -->
+    <section id="screenSearch" class="screen" aria-label="Поиск по базе знаний">
+      <div class="panel-card">
+        <div class="panel-top-row">
+          <h2 class="panel-title">Поиск по экосистеме</h2>
+          <span id="searchCountLabel" class="group-count"></span>
+        </div>
+
+        <div class="search-box">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="11" cy="11" r="7"></circle>
+            <line x1="20" y1="20" x2="16.2" y2="16.2"></line>
+          </svg>
+          <input id="searchInput" class="search-input" type="text" placeholder="Введите слово: Стейкинг, Pulse, Apex Era, NFT..." />
+        </div>
+
+        <div id="searchResultsContent"></div>
+      </div>
+    </section>
   </div>
 
+  <!-- Нижняя панель навигации в стиле приложения -->
+  <nav class="bottom-nav" aria-label="Навигация приложения">
+    <div class="bottom-nav-inner">
+      <button class="nav-item-btn active" data-screen="home" type="button">
+        <span class="nav-icon">◈</span>
+        <span>Главная</span>
+      </button>
+      <button class="nav-item-btn" data-screen="topics" type="button">
+        <span class="nav-icon">❖</span>
+        <span>Разделы</span>
+      </button>
+      <button class="nav-item-btn" data-screen="search" type="button">
+        <span class="nav-icon">⌕</span>
+        <span>Поиск</span>
+      </button>
+    </div>
+  </nav>
+
   <script>
+    // ========================================================================
+    // Инициализация Telegram WebApp SDK и нативных элементов управления
+    // ========================================================================
     const tg = window.Telegram && window.Telegram.WebApp;
+    let currentScreen = "home";
+
     if (tg) {
       tg.ready();
       tg.expand();
@@ -940,7 +1158,7 @@
       } catch (e) {}
     }
 
-    function triggerHaptic(style = "light") {
+    function haptic(style = "light") {
       try {
         if (tg && tg.HapticFeedback && typeof tg.HapticFeedback.impactOccurred === "function") {
           tg.HapticFeedback.impactOccurred(style);
@@ -948,8 +1166,8 @@
       } catch (e) {}
     }
 
-    function openUrl(url) {
-      triggerHaptic("medium");
+    function openExternalUrl(url) {
+      haptic("medium");
       if (tg && url.startsWith("https://t.me/")) {
         tg.openTelegramLink(url);
       } else if (tg) {
@@ -959,13 +1177,33 @@
       }
     }
 
-    // Переключение темы
+    function syncTelegramBackButton() {
+      try {
+        if (!tg || !tg.BackButton) return;
+        if (currentScreen !== "home") {
+          tg.BackButton.show();
+        } else {
+          tg.BackButton.hide();
+        }
+      } catch (e) {}
+    }
+
+    if (tg && tg.BackButton) {
+      tg.BackButton.onClick(() => {
+        haptic("light");
+        switchScreen("home");
+      });
+    }
+
+    // ========================================================================
+    // Переключение тёмной и светлой темы
+    // ========================================================================
     const htmlRoot = document.documentElement;
     const themeToggle = document.getElementById("themeToggle");
     const themeIcon = document.getElementById("themeIcon");
     const themeText = document.getElementById("themeText");
 
-    function setTheme(theme) {
+    function applyTheme(theme) {
       htmlRoot.setAttribute("data-theme", theme);
       if (theme === "light") {
         themeIcon.textContent = "🌙";
@@ -974,39 +1212,22 @@
         themeIcon.textContent = "☀️";
         themeText.textContent = "Светлая";
       }
-      try { localStorage.setItem("magnet_kb_theme", theme); } catch (e) {}
+      try { localStorage.setItem("magnet_tma_theme", theme); } catch (e) {}
     }
 
-    const initialTheme = (() => {
-      try { return localStorage.getItem("magnet_kb_theme"); } catch (e) { return null; }
+    const savedTheme = (() => {
+      try { return localStorage.getItem("magnet_tma_theme"); } catch (e) { return null; }
     })();
-    setTheme(initialTheme === "light" ? "light" : "dark");
+    applyTheme(savedTheme === "light" ? "light" : "dark");
 
     themeToggle.addEventListener("click", () => {
-      triggerHaptic("light");
-      setTheme(htmlRoot.getAttribute("data-theme") === "dark" ? "light" : "dark");
+      haptic("light");
+      applyTheme(htmlRoot.getAttribute("data-theme") === "dark" ? "light" : "dark");
     });
 
-    // Подсветка активной карточки и переход к нужному разделу базы знаний
-    const cardCryptoMagnet = document.getElementById("cardCryptoMagnet");
-    const cardPartnership = document.getElementById("cardPartnership");
-    const statusText = document.getElementById("statusText");
-    const statusTag = document.getElementById("statusTag");
-
-    function setActiveCard(which) {
-      if (which === "crypto") {
-        cardCryptoMagnet.classList.add("active-glow");
-        cardPartnership.classList.remove("active-glow");
-        statusText.textContent = "Активная карточка «Crypto Magnet» — вход в Telegram Mini App и раздел Аирдропа.";
-        statusTag.textContent = "Crypto Magnet";
-      } else {
-        cardPartnership.classList.add("active-glow");
-        cardCryptoMagnet.classList.remove("active-glow");
-        statusText.textContent = "Активная карточка «Партнёрство» — мягкое свечение и подсветка контура.";
-        statusTag.textContent = "Партнёрство";
-      }
-    }
-
+    // ========================================================================
+    // Данные базы знаний (8 разделов и все карточки из index-v4.html)
+    // ========================================================================
     const TOPIC_ORDER = [
       "Презентация Magnet в PDF",
       "Общая информация",
@@ -1389,7 +1610,7 @@
         category: "Экосистема Magnet",
         title: "Фарминг и стейкинг",
         short: "Блокировка токенов Magnet или NFT для регулярных наград и участие в пулах фарминга.",
-        whatIs: "В стейкинге вы блокируете токены Magnet или NFT и регулярно получаете награды в крипте; в фарминге - «замораживаете» токены в пулах ликвидности и получаете токены других криптопроектов (новых игр или стартапов).",
+        whatIs: "В стейкинге вы блокируете токены Magnet или NFT и регулярно получады наград в крипте; в фарминге - «замораживаете» токены в пулах ликвидности и получаете токены других криптопроектов (новых игр или стартапов).",
         howItWorks: [
           "Стейкинг: удерживаете MGT или NFT на платформе -> получаете регулярные начисления.",
           "Фарминг: предоставляете ликвидность -> автоматически зарабатываете токены партнерских криптопроектов."
@@ -1505,86 +1726,141 @@
       }
     ];
 
-    const tabsContainer = document.getElementById("tabsContainer");
-    const kbContent = document.getElementById("kbContent");
-    const searchInput = document.getElementById("searchInput");
-    const expandAllBtn = document.getElementById("expandAllBtn");
-    const collapseAllBtn = document.getElementById("collapseAllBtn");
+    // ========================================================================
+    // Навигация по экранам приложения (Главная / Разделы / Поиск)
+    // ========================================================================
+    const screens = {
+      home: document.getElementById("screenHome"),
+      topics: document.getElementById("screenTopics"),
+      search: document.getElementById("screenSearch")
+    };
+    const navButtons = document.querySelectorAll(".nav-item-btn");
 
-    let activeTopic = "Все разделы";
-    let searchText = "";
+    function switchScreen(screenName) {
+      if (!screens[screenName]) return;
+      currentScreen = screenName;
+      Object.keys(screens).forEach(key => {
+        screens[key].classList.toggle("active", key === screenName);
+      });
+      navButtons.forEach(btn => {
+        btn.classList.toggle("active", btn.getAttribute("data-screen") === screenName);
+      });
+      syncTelegramBackButton();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+      if (screenName === "search") {
+        setTimeout(() => {
+          try { document.getElementById("searchInput").focus(); } catch (e) {}
+        }, 120);
+      }
+    }
+
+    navButtons.forEach(btn => {
+      btn.addEventListener("click", () => {
+        haptic("light");
+        switchScreen(btn.getAttribute("data-screen"));
+      });
+    });
+
+    // ========================================================================
+    // Логика главных карточек и быстрых плиток разделов
+    // ========================================================================
+    const cardCryptoMagnet = document.getElementById("cardCryptoMagnet");
+    const cardPartnership = document.getElementById("cardPartnership");
+    const statusText = document.getElementById("statusText");
+    const statusTag = document.getElementById("statusTag");
+    const quickTiles = document.getElementById("quickTiles");
+
+    let activeTopicTab = "Все разделы";
     const collapsedGroups = new Set(TOPIC_ORDER);
-    const openCards = new Set();
+    const openCardIds = new Set();
 
-    function jumpToTopic(topicName, cardWhich) {
-      triggerHaptic("light");
-      setActiveCard(cardWhich);
-      activeTopic = topicName;
-      collapsedGroups.delete(topicName);
+    function setActiveFeaturedCard(which) {
+      if (which === "crypto") {
+        cardCryptoMagnet.classList.add("active-glow");
+        cardPartnership.classList.remove("active-glow");
+        statusText.textContent = "Активная карточка «Crypto Magnet» — вход в Telegram Mini App и раздел Аирдропа.";
+        statusTag.textContent = "Crypto Magnet";
+      } else {
+        cardPartnership.classList.add("active-glow");
+        cardCryptoMagnet.classList.remove("active-glow");
+        statusText.textContent = "Активная карточка «Партнёрство» — мягкое свечение и подсветка контура.";
+        statusTag.textContent = "Партнёрство";
+      }
+    }
+
+    function openTopicScreen(topicName, cardFocus) {
+      haptic("light");
+      if (cardFocus) setActiveFeaturedCard(cardFocus);
+      activeTopicTab = topicName || "Все разделы";
+      if (activeTopicTab !== "Все разделы") {
+        collapsedGroups.delete(activeTopicTab);
+      }
       renderTabs();
-      renderKnowledgeBase();
-      document.getElementById("knowledgeBaseSection").scrollIntoView({ behavior: "smooth", block: "start" });
+      renderTopicsScreen();
+      switchScreen("topics");
     }
 
     document.getElementById("moreCryptoBtn").addEventListener("click", () => {
-      jumpToTopic("Аирдроп", "crypto");
+      openTopicScreen("Аирдроп", "crypto");
     });
 
     document.getElementById("morePartnerBtn").addEventListener("click", () => {
-      jumpToTopic("Партнёрские программы", "partner");
+      openTopicScreen("Партнёрские программы", "partner");
+    });
+
+    document.getElementById("openAllSectionsBtn").addEventListener("click", () => {
+      openTopicScreen("Все разделы");
     });
 
     cardCryptoMagnet.addEventListener("click", (e) => {
       if (e.target.closest("a, button")) return;
-      triggerHaptic("light");
-      setActiveCard("crypto");
+      haptic("light");
+      setActiveFeaturedCard("crypto");
     });
 
     cardPartnership.addEventListener("click", (e) => {
       if (e.target.closest("a, button")) return;
-      triggerHaptic("light");
-      setActiveCard("partner");
+      haptic("light");
+      setActiveFeaturedCard("partner");
     });
 
     document.querySelectorAll(".featured-actions .cta-btn").forEach(a => {
       a.addEventListener("click", (e) => {
         e.preventDefault();
-        openUrl(a.getAttribute("href"));
+        openExternalUrl(a.getAttribute("href"));
       });
     });
 
-    function renderTabs() {
-      const allTabs = ["Все разделы", ...TOPIC_ORDER];
-      tabsContainer.innerHTML = "";
-      allTabs.forEach(tabName => {
+    function renderQuickTiles() {
+      quickTiles.innerHTML = "";
+      TOPIC_ORDER.forEach(topic => {
+        const count = ITEMS.filter(i => i.category === topic).length;
         const btn = document.createElement("button");
         btn.type = "button";
-        btn.className = "topic-tab" + (tabName === activeTopic ? " active" : "");
-        btn.textContent = tabName;
-        btn.addEventListener("click", () => {
-          triggerHaptic("light");
-          activeTopic = tabName;
-          if (tabName !== "Все разделы") {
-            collapsedGroups.delete(tabName);
-          }
-          renderTabs();
-          renderKnowledgeBase();
-        });
-        tabsContainer.appendChild(btn);
+        btn.className = "quick-tile";
+        btn.innerHTML = `
+          <span>${topic}</span>
+          <span class="count">${count}</span>
+        `;
+        btn.addEventListener("click", () => openTopicScreen(topic));
+        quickTiles.appendChild(btn);
       });
     }
 
-    function createKbCard(item, cardId) {
-      const isOpen = openCards.has(cardId);
+    // ========================================================================
+    // Рендер карточек базы знаний (используется на экранах «Разделы» и «Поиск»)
+    // ========================================================================
+    function createCardNode(item, cardId) {
+      const isOpen = openCardIds.has(cardId);
       const card = document.createElement("div");
       card.className = "kb-card" + (isOpen ? " open" : "");
 
       const hasLinks = item.links && item.links.length > 0;
-      const postMeta = hasLinks
+      const metaText = hasLinks
         ? (item.links.length > 1 ? `В базе + ${item.links.length} поста` : "В базе + пост в канале")
         : "В базе знаний";
 
-      const stepsHtml = (item.howItWorks || []).map(s => `<li>${s}</li>`).join("");
+      const stepsHtml = (item.howItWorks || []).map(step => `<li>${step}</li>`).join("");
       const linksHtml = hasLinks
         ? item.links.map(l => `<a class="ext-link-btn" href="${l.url}" data-url="${l.url}">${l.label} →</a>`).join("")
         : `<div class="ext-link-btn disabled">Подробный пост в канале готовится</div>`;
@@ -1600,7 +1876,7 @@
         <div>
           <div class="kb-card-footer">
             <button class="kb-more-btn" type="button">${isOpen ? "Скрыть ▲" : "Подробнее ▼"}</button>
-            <span class="kb-post-meta">${postMeta}</span>
+            <span class="kb-post-meta">${metaText}</span>
           </div>
           <div class="kb-card-details">
             <div class="detail-panel">
@@ -1618,62 +1894,76 @@
         </div>
       `;
 
-      const toggleFn = () => {
-        triggerHaptic("light");
-        if (openCards.has(cardId)) {
-          openCards.delete(cardId);
+      const toggleCard = () => {
+        haptic("light");
+        if (openCardIds.has(cardId)) {
+          openCardIds.delete(cardId);
         } else {
-          openCards.add(cardId);
+          openCardIds.add(cardId);
         }
-        renderKnowledgeBase();
+        renderTopicsScreen();
+        renderSearchScreen();
       };
 
       card.querySelector(".kb-more-btn").addEventListener("click", (e) => {
         e.stopPropagation();
-        toggleFn();
+        toggleCard();
       });
 
       card.addEventListener("click", (e) => {
         if (e.target.closest("a, button, .kb-card-details")) return;
-        toggleFn();
+        toggleCard();
       });
 
       card.querySelectorAll("a.ext-link-btn").forEach(a => {
         a.addEventListener("click", (e) => {
           e.preventDefault();
           e.stopPropagation();
-          openUrl(a.getAttribute("data-url"));
+          openExternalUrl(a.getAttribute("data-url"));
         });
       });
 
       return card;
     }
 
-    function renderKnowledgeBase() {
-      const q = searchText.trim().toLowerCase();
-      const filtered = ITEMS.filter(item => {
-        const matchTopic = activeTopic === "Все разделы" || item.category === activeTopic;
-        const matchQuery = !q ||
-          item.title.toLowerCase().includes(q) ||
-          item.short.toLowerCase().includes(q) ||
-          item.whatIs.toLowerCase().includes(q) ||
-          item.category.toLowerCase().includes(q);
-        return matchTopic && matchQuery;
+    // ========================================================================
+    // Экран «Разделы»
+    // ========================================================================
+    const tabsBar = document.getElementById("tabsBar");
+    const topicsContent = document.getElementById("topicsContent");
+    const expandAllBtn = document.getElementById("expandAllBtn");
+    const collapseAllBtn = document.getElementById("collapseAllBtn");
+
+    function renderTabs() {
+      const tabs = ["Все разделы", ...TOPIC_ORDER];
+      tabsBar.innerHTML = "";
+      tabs.forEach(tabName => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "tab-pill" + (tabName === activeTopicTab ? " active" : "");
+        btn.textContent = tabName;
+        btn.addEventListener("click", () => {
+          haptic("light");
+          activeTopicTab = tabName;
+          if (tabName !== "Все разделы") {
+            collapsedGroups.delete(tabName);
+          }
+          renderTabs();
+          renderTopicsScreen();
+        });
+        tabsBar.appendChild(btn);
       });
+    }
 
-      if (filtered.length === 0) {
-        kbContent.innerHTML = `<div class="empty-msg">По запросу «${searchText}» ничего не найдено. Попробуйте другое слово или выберите «Все разделы».</div>`;
-        return;
-      }
+    function renderTopicsScreen() {
+      topicsContent.innerHTML = "";
+      const listToRender = activeTopicTab === "Все разделы" ? TOPIC_ORDER : [activeTopicTab];
 
-      kbContent.innerHTML = "";
-      const topicsToShow = activeTopic === "Все разделы" ? TOPIC_ORDER : [activeTopic];
+      listToRender.forEach(topicName => {
+        const topicItems = ITEMS.filter(item => item.category === topicName);
+        if (topicItems.length === 0) return;
 
-      topicsToShow.forEach(topicName => {
-        const groupItems = filtered.filter(i => i.category === topicName);
-        if (groupItems.length === 0) return;
-
-        const isCollapsed = q ? false : collapsedGroups.has(topicName);
+        const isCollapsed = collapsedGroups.has(topicName);
         const groupEl = document.createElement("div");
         groupEl.className = "group-block" + (isCollapsed ? " collapsed" : "");
 
@@ -1685,61 +1975,95 @@
             <span class="group-arrow">▼</span>
             <span class="group-title">${topicName}</span>
           </div>
-          <span class="group-count">${groupItems.length} ${groupItems.length === 1 ? "пункт" : (groupItems.length < 5 ? "пункта" : "пунктов")}</span>
+          <span class="group-count">${topicItems.length} ${topicItems.length === 1 ? "пункт" : (topicItems.length < 5 ? "пункта" : "пунктов")}</span>
         `;
 
         headerBtn.addEventListener("click", () => {
-          triggerHaptic("light");
+          haptic("light");
           if (collapsedGroups.has(topicName)) {
             collapsedGroups.delete(topicName);
           } else {
             collapsedGroups.add(topicName);
           }
-          renderKnowledgeBase();
+          renderTopicsScreen();
         });
 
         const bodyEl = document.createElement("div");
         bodyEl.className = "group-body";
 
-        groupItems.forEach((item, idx) => {
-          const cardId = `${topicName}__${item.title}__${idx}`;
-          bodyEl.appendChild(createKbCard(item, cardId));
+        topicItems.forEach((item, idx) => {
+          const cardId = `topics__${topicName}__${item.title}__${idx}`;
+          bodyEl.appendChild(createCardNode(item, cardId));
         });
 
         groupEl.appendChild(headerBtn);
         groupEl.appendChild(bodyEl);
-        kbContent.appendChild(groupEl);
+        topicsContent.appendChild(groupEl);
       });
     }
 
     expandAllBtn.addEventListener("click", () => {
-      triggerHaptic("light");
+      haptic("light");
       TOPIC_ORDER.forEach(t => collapsedGroups.delete(t));
-      renderKnowledgeBase();
+      renderTopicsScreen();
     });
 
     collapseAllBtn.addEventListener("click", () => {
-      triggerHaptic("light");
+      haptic("light");
       TOPIC_ORDER.forEach(t => collapsedGroups.add(t));
-      openCards.clear();
-      renderKnowledgeBase();
+      openCardIds.clear();
+      renderTopicsScreen();
     });
 
-    searchInput.addEventListener("input", (e) => {
-      searchText = e.target.value;
-      renderKnowledgeBase();
+    // ========================================================================
+    // Экран «Поиск»
+    // ========================================================================
+    const searchInput = document.getElementById("searchInput");
+    const searchResultsContent = document.getElementById("searchResultsContent");
+    const searchCountLabel = document.getElementById("searchCountLabel");
+
+    function renderSearchScreen() {
+      const q = searchInput.value.trim().toLowerCase();
+      const matches = ITEMS.filter(item => {
+        if (!q) return true;
+        return (
+          item.title.toLowerCase().includes(q) ||
+          item.short.toLowerCase().includes(q) ||
+          item.whatIs.toLowerCase().includes(q) ||
+          item.category.toLowerCase().includes(q)
+        );
+      });
+
+      searchCountLabel.textContent = `Найдено: ${matches.length}`;
+      searchResultsContent.innerHTML = "";
+
+      if (matches.length === 0) {
+        searchResultsContent.innerHTML = `<div class="empty-msg">По запросу «${searchInput.value}» ничего не найдено. Попробуйте другое слово.</div>`;
+        return;
+      }
+
+      const gridEl = document.createElement("div");
+      gridEl.className = "group-body";
+      gridEl.style.padding = "4px 0 0";
+
+      matches.forEach((item, idx) => {
+        const cardId = `search__${item.category}__${item.title}__${idx}`;
+        gridEl.appendChild(createCardNode(item, cardId));
+      });
+
+      searchResultsContent.appendChild(gridEl);
+    }
+
+    searchInput.addEventListener("input", () => {
+      renderSearchScreen();
     });
 
+    // Первичный запуск приложения
+    renderQuickTiles();
     renderTabs();
-    renderKnowledgeBase();
+    renderTopicsScreen();
+    renderSearchScreen();
+    syncTelegramBackButton();
   </script>
 </body>
 </html>
-```[cite: 3, 4]
-
-### Что здесь сделано
-* **Главный экран:** повторяет композицию со скриншота — глубокий тёмный фон с мягкими переливами, центрированный логотип `magnet-logo.png`, заголовок **«База знаний Magnet»** (без слова «навигатор»), две карточки («Crypto Magnet» и «Партнёрство») с мини-плашками внутри, кнопками запуска и «Подробнее», а под ними — строка состояния с подсветкой активной карточки[cite: 3, 4].
-* **База знаний ниже:** под строкой состояния собраны все 8 разделов и все карточки из вашего старого файла с поиском, вкладками, кнопками раскрытия и ссылками на посты в канале[cite: 3].
-* **Тема и Telegram:** переключение тёмной и светлой темы сохранено, ссылки открываются через `Telegram.WebApp`, а тактильный отклик работает в Telegram без ошибок.
-
-Вставьте этот код в `index.html` в репозитории на GitHub и посмотрите, как выглядит вживую. Если нужно подправить какие-то детали в верхних карточках или в разделах ниже — напишите, что именно поменять.
