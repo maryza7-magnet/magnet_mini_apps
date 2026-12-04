@@ -91,19 +91,17 @@
       transition: background-color 0.22s ease, color 0.22s ease;
     }
 
-    /* Короткая световая заставка при входе */
+    /* Сюжетная заставка: контур планеты поднимается к центру, загорается звезда, затем проявляется логотип */
     .splash-overlay {
       position: fixed;
       inset: 0;
       z-index: 100;
       display: flex;
-      flex-direction: column;
       align-items: center;
       justify-content: center;
-      background:
-        radial-gradient(ellipse 80% 45% at 50% 96%, rgba(34, 211, 238, 0.26) 0%, rgba(168, 85, 247, 0.14) 45%, transparent 75%),
-        linear-gradient(180deg, #06070C 0%, #0A0C16 100%);
-      transition: opacity 0.42s ease, visibility 0.42s ease;
+      background: #05060B;
+      overflow: hidden;
+      transition: opacity 0.45s ease, visibility 0.45s ease;
       cursor: pointer;
     }
 
@@ -113,52 +111,136 @@
       pointer-events: none;
     }
 
-    .splash-arc {
-      position: absolute;
-      bottom: -140px;
-      width: 140%;
-      height: 260px;
-      border-radius: 50%;
-      border-top: 2px solid rgba(103, 232, 249, 0.65);
-      box-shadow: 0 -8px 36px rgba(34, 211, 238, 0.42), 0 -18px 64px rgba(168, 85, 247, 0.22);
-      animation: arcRise 1.25s cubic-bezier(0.22, 1, 0.36, 1) forwards;
-    }
-
-    @keyframes arcRise {
-      0% { transform: translateY(36px) scale(0.94); opacity: 0.25; }
-      100% { transform: translateY(0) scale(1); opacity: 1; }
-    }
-
-    .splash-logo-wrap {
+    .planet-stage {
       position: relative;
-      z-index: 2;
+      width: 260px;
+      height: 260px;
       display: flex;
-      flex-direction: column;
       align-items: center;
-      gap: 10px;
-      animation: logoReveal 1.2s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+      justify-content: center;
+      animation: planetAscend 2.7s cubic-bezier(0.22, 1, 0.36, 1) forwards;
     }
 
-    @keyframes logoReveal {
-      0% { transform: translateY(14px) scale(0.92); opacity: 0; }
-      45% { opacity: 1; }
-      100% { transform: translateY(0) scale(1); opacity: 1; }
+    @keyframes planetAscend {
+      0% { transform: translateY(34vh) scale(0.76); }
+      55% { transform: translateY(2vh) scale(0.96); }
+      100% { transform: translateY(0) scale(1); }
     }
 
-    .splash-logo-img {
-      height: 54px;
+    .planet-sphere {
+      position: absolute;
+      width: 210px;
+      height: 210px;
+      border-radius: 50%;
+      border: 1.5px solid rgba(103, 232, 249, 0.14);
+      background: radial-gradient(circle at 50% 62%, rgba(34, 211, 238, 0.0) 0%, rgba(15, 23, 42, 0.08) 70%, rgba(5, 6, 11, 0.85) 100%);
+      animation: planetLit 2.7s ease-in-out forwards;
+    }
+
+    @keyframes planetLit {
+      0% {
+        border-color: rgba(103, 232, 249, 0.08);
+        box-shadow: 0 0 0 rgba(34, 211, 238, 0);
+        background: radial-gradient(circle at 50% 62%, rgba(34, 211, 238, 0.0) 0%, rgba(5, 6, 11, 0.9) 100%);
+      }
+      45% {
+        border-color: rgba(103, 232, 249, 0.42);
+        box-shadow: 0 0 18px rgba(34, 211, 238, 0.16);
+        background: radial-gradient(circle at 50% 62%, rgba(34, 211, 238, 0.05) 0%, rgba(10, 14, 28, 0.78) 100%);
+      }
+      80% {
+        border-color: rgba(165, 243, 252, 0.92);
+        box-shadow: 0 0 38px rgba(34, 211, 238, 0.45), inset 0 0 28px rgba(34, 211, 238, 0.22);
+        background: radial-gradient(circle at 50% 58%, rgba(103, 232, 249, 0.24) 0%, rgba(24, 34, 66, 0.55) 68%, rgba(9, 12, 24, 0.86) 100%);
+      }
+      100% {
+        border-color: rgba(165, 243, 252, 0.95);
+        box-shadow: 0 0 46px rgba(34, 211, 238, 0.55), inset 0 0 34px rgba(168, 85, 247, 0.24);
+        background: radial-gradient(circle at 50% 56%, rgba(165, 243, 252, 0.30) 0%, rgba(30, 41, 82, 0.50) 70%, rgba(10, 14, 28, 0.85) 100%);
+      }
+    }
+
+    .planet-contour-arc {
+      position: absolute;
+      width: 210px;
+      height: 210px;
+      border-radius: 50%;
+      border: 2.5px solid transparent;
+      border-top-color: #A5F3FC;
+      border-right-color: rgba(103, 232, 249, 0.65);
+      transform: rotate(-35deg);
+      opacity: 0;
+      animation: contourDraw 2.7s ease-out forwards;
+    }
+
+    @keyframes contourDraw {
+      0% { opacity: 0.05; transform: rotate(-110deg) scale(0.85); }
+      35% { opacity: 0.65; transform: rotate(-55deg) scale(0.96); }
+      75% { opacity: 1; transform: rotate(15deg) scale(1); }
+      100% { opacity: 0.95; transform: rotate(45deg) scale(1); }
+    }
+
+    .star-flare {
+      position: absolute;
+      width: 14px;
+      height: 14px;
+      border-radius: 50%;
+      background: #FFFFFF;
+      opacity: 0;
+      transform: scale(0.2);
+      box-shadow:
+        0 0 18px 6px rgba(165, 243, 252, 0.9),
+        0 0 48px 18px rgba(34, 211, 238, 0.55),
+        0 0 84px 28px rgba(168, 85, 247, 0.32);
+      animation: starRiseGrow 2.7s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+
+    .star-flare::before,
+    .star-flare::after {
+      content: "";
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      transform: translate(-50%, -50%);
+      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.95), transparent);
+      border-radius: 999px;
+    }
+
+    .star-flare::before {
+      width: 120px;
+      height: 2px;
+    }
+
+    .star-flare::after {
+      width: 2px;
+      height: 120px;
+      background: linear-gradient(180deg, transparent, rgba(255, 255, 255, 0.95), transparent);
+    }
+
+    @keyframes starRiseGrow {
+      0%, 42% { opacity: 0; transform: translateY(26px) scale(0.15); }
+      55% { opacity: 0.85; transform: translateY(8px) scale(0.65); }
+      82% { opacity: 1; transform: translateY(-4px) scale(1.35); }
+      100% { opacity: 0.92; transform: translateY(-6px) scale(1.55); }
+    }
+
+    .splash-logo-final {
+      position: relative;
+      z-index: 5;
+      height: 52px;
       width: auto;
-      max-width: 240px;
+      max-width: 220px;
       object-fit: contain;
-      filter: drop-shadow(0 0 24px rgba(34, 211, 238, 0.48));
+      opacity: 0;
+      transform: scale(0.92);
+      filter: drop-shadow(0 0 24px rgba(165, 243, 252, 0.75));
+      animation: finalLogoShow 2.7s ease-out forwards;
     }
 
-    .splash-brand {
-      font-size: 15px;
-      font-weight: 800;
-      letter-spacing: 0.14em;
-      text-transform: uppercase;
-      color: #E0F7FF;
+    @keyframes finalLogoShow {
+      0%, 72% { opacity: 0; transform: scale(0.90); }
+      88% { opacity: 0.85; transform: scale(1.02); }
+      100% { opacity: 1; transform: scale(1); }
     }
 
     .tma-shell {
@@ -219,8 +301,8 @@
 
     .hero-box {
       text-align: center;
-      margin-top: 4px;
-      margin-bottom: 12px;
+      margin-top: 6px;
+      margin-bottom: 14px;
     }
 
     .hero-logo-link {
@@ -228,12 +310,12 @@
       align-items: center;
       justify-content: center;
       text-decoration: none;
-      min-height: 38px;
+      min-height: 40px;
       margin-bottom: 8px;
     }
 
     .hero-logo-img {
-      height: 38px;
+      height: 40px;
       width: auto;
       max-width: 220px;
       object-fit: contain;
@@ -282,7 +364,6 @@
       to { opacity: 1; transform: translateY(0); }
     }
 
-    /* Плашки главного экрана */
     .main-cards-stack {
       display: flex;
       flex-direction: column;
@@ -465,7 +546,6 @@
       border-color: var(--border-purple);
     }
 
-    /* Экраны Подробнее внутри приложения */
     .detail-screen-card {
       backdrop-filter: blur(18px);
       -webkit-backdrop-filter: blur(18px);
@@ -543,7 +623,6 @@
       gap: 8px;
     }
 
-    /* Понятная навигация по Базе знаний */
     .kb-controls-card {
       background: var(--surface-1);
       border: 1px solid var(--border-subtle);
@@ -788,7 +867,6 @@
       font-size: 12.5px;
     }
 
-    /* Нижняя навигация на 4 кнопки */
     .bottom-nav {
       position: fixed;
       left: 0;
@@ -844,15 +922,16 @@
 <body>
   <!-- Заставка при входе в приложение -->
   <div id="splashOverlay" class="splash-overlay" aria-hidden="true">
-    <div class="splash-arc"></div>
-    <div class="splash-logo-wrap">
+    <div class="planet-stage">
+      <div class="planet-sphere"></div>
+      <div class="planet-contour-arc"></div>
+      <div class="star-flare"></div>
       <img
-        class="splash-logo-img"
+        class="splash-logo-final"
         src="magnet-logo.png"
         alt="MAGNET"
         onerror="this.style.display='none';"
       />
-      <div class="splash-brand">MAGNET</div>
     </div>
   </div>
 
@@ -963,7 +1042,7 @@
           </ul>
         </div>
         <div class="anchor-box" id="instruction-magnet">
-          <strong data-i18n="shortInstrLabel">Краткая инструкция:</strong> <span data-i18n="pmShortInstr">перейдите на сайт по кнопке ниже, подключите кошелёк и оплатите выбранный уровень NFT с учётом комиссии сети. Если нужна подготовка с кошельком или пополнением — посмотрите раздел «Инструкции» или нажмите «Помощь».</span>
+          <strong data-i18n="shortInstrLabel">Краткая инструкция:</strong> <span data-i18n="pmShortInstr">перейдите на сайт по кнопке ниже, подключите кошелёк и оплатите выбранный уровень NFT с учётом комиссии сети. Если нужна подготовка с кошельком или пополнением - посмотрите раздел «Инструкции» или нажмите «Помощь».</span>
         </div>
         <div class="detail-actions-col">
           <a class="btn-purple" href="https://magnet-finance.space/?refUid=DTDELKW" data-i18n="becomePartner">
@@ -1079,7 +1158,7 @@
       splashOverlay.classList.add("hidden");
     }
     splashOverlay.addEventListener("click", hideSplash);
-    setTimeout(hideSplash, 1350);
+    setTimeout(hideSplash, 2750);
 
     function haptic(style = "light") {
       try {
@@ -1126,7 +1205,7 @@
         pm5: "Активный и пассивный / инвестиционный доход",
         shortInstrLabel: "Краткая инструкция:",
         cmShortInstr: "запустите бота по кнопке ниже, подтвердите вашего пригласителя и ознакомьтесь с подробной инструкцией в разделе «Инструкции».",
-        pmShortInstr: "перейдите на сайт по кнопке ниже, подключите кошелёк и оплатите выбранный уровень NFT с учётом комиссии сети. Если нужна подготовка с кошельком или пополнением — посмотрите раздел «Инструкции» или нажмите «Помощь».",
+        pmShortInstr: "перейдите на сайт по кнопке ниже, подключите кошелёк и оплатите выбранный уровень NFT с учётом комиссии сети. Если нужна подготовка с кошельком или пополнением - посмотрите раздел «Инструкции» или нажмите «Помощь».",
         helpBtn: "Помощь",
         navHome: "Главная",
         navKb: "База знаний",
