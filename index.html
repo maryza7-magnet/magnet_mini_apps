@@ -4,86 +4,73 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
   <title>Magnet - База знаний</title>
-  <!-- Подключаем официальный SDK Telegram Mini Apps -->
   <script src="https://telegram.org/js/telegram-web-app.js"></script>
   <style>
-    /* ==========================================================================
-       Цветовые токены для тёмной и светлой тем приложения
-       ========================================================================== */
     :root[data-theme="dark"] {
       --bg-base: #07080D;
       --bg-grad:
-        radial-gradient(circle at 18% 12%, rgba(139, 92, 246, 0.24) 0%, transparent 45%),
-        radial-gradient(circle at 82% 18%, rgba(34, 211, 238, 0.16) 0%, transparent 48%),
-        radial-gradient(circle at 50% 85%, rgba(168, 85, 247, 0.14) 0%, transparent 55%),
-        linear-gradient(180deg, #07080D 0%, #0A0C14 100%);
-      --card-bg: rgba(13, 15, 24, 0.84);
-      --card-grad: linear-gradient(165deg, rgba(24, 21, 41, 0.92) 0%, rgba(13, 15, 24, 0.90) 60%, rgba(11, 13, 21, 0.94) 100%);
-      --nav-bg: rgba(10, 12, 20, 0.88);
-      --sub-box-bg: rgba(255, 255, 255, 0.03);
-      --sub-box-border: rgba(255, 255, 255, 0.08);
-      --border-neutral: rgba(255, 255, 255, 0.10);
+        radial-gradient(circle at 20% 8%, rgba(139, 92, 246, 0.24) 0%, transparent 45%),
+        radial-gradient(circle at 82% 16%, rgba(34, 211, 238, 0.16) 0%, transparent 48%),
+        linear-gradient(180deg, #07080D 0%, #0B0D15 100%);
+      --surface-1: rgba(16, 18, 29, 0.90);
+      --surface-2: rgba(23, 25, 40, 0.94);
+      --surface-chip: rgba(255, 255, 255, 0.04);
+      --border-subtle: rgba(255, 255, 255, 0.09);
       --border-cyan: rgba(34, 211, 238, 0.45);
-      --border-purple: rgba(167, 139, 250, 0.48);
-      --glow-cyan: 0 0 28px rgba(34, 211, 238, 0.14), inset 0 1px 0 rgba(255, 255, 255, 0.06);
-      --glow-purple: 0 0 32px rgba(167, 139, 250, 0.18), inset 0 1px 0 rgba(255, 255, 255, 0.07);
+      --border-purple: rgba(168, 85, 247, 0.48);
+      --glow-cyan: 0 0 26px rgba(34, 211, 238, 0.14);
+      --glow-purple: 0 0 28px rgba(168, 85, 247, 0.18);
       --text-main: #FFFFFF;
       --text-muted: rgba(255, 255, 255, 0.72);
-      --text-dim: rgba(255, 255, 255, 0.48);
+      --text-dim: rgba(255, 255, 255, 0.50);
       --cyan: #22D3EE;
-      --cyan-soft: rgba(34, 211, 238, 0.13);
+      --cyan-ink: #061018;
+      --cyan-soft: rgba(34, 211, 238, 0.14);
       --purple: #C084FC;
       --purple-vivid: #A855F7;
       --purple-soft: rgba(168, 85, 247, 0.16);
-      --logo-filter: drop-shadow(0 0 18px rgba(34, 211, 238, 0.35)) drop-shadow(0 0 28px rgba(168, 85, 247, 0.35));
+      --nav-bg: rgba(11, 13, 22, 0.94);
+      --logo-filter: drop-shadow(0 0 16px rgba(34, 211, 238, 0.32)) drop-shadow(0 0 24px rgba(168, 85, 247, 0.32));
     }
 
     :root[data-theme="light"] {
       --bg-base: #F4F5FA;
       --bg-grad:
-        radial-gradient(circle at 18% 12%, rgba(139, 92, 246, 0.10) 0%, transparent 45%),
-        radial-gradient(circle at 82% 18%, rgba(14, 165, 233, 0.10) 0%, transparent 48%),
+        radial-gradient(circle at 20% 8%, rgba(124, 58, 237, 0.10) 0%, transparent 45%),
+        radial-gradient(circle at 82% 16%, rgba(2, 132, 199, 0.10) 0%, transparent 48%),
         linear-gradient(180deg, #F4F5FA 0%, #ECEEF7 100%);
-      --card-bg: rgba(255, 255, 255, 0.92);
-      --card-grad: linear-gradient(165deg, rgba(255, 255, 255, 0.96) 0%, rgba(248, 247, 255, 0.92) 100%);
-      --nav-bg: rgba(255, 255, 255, 0.90);
-      --sub-box-bg: rgba(15, 23, 42, 0.03);
-      --sub-box-border: rgba(15, 23, 42, 0.09);
-      --border-neutral: rgba(15, 23, 42, 0.10);
-      --border-cyan: rgba(2, 132, 199, 0.42);
-      --border-purple: rgba(124, 58, 237, 0.42);
-      --glow-cyan: 0 8px 24px -8px rgba(2, 132, 199, 0.16);
-      --glow-purple: 0 8px 24px -8px rgba(124, 58, 237, 0.18);
+      --surface-1: #FFFFFF;
+      --surface-2: #F8F7FF;
+      --surface-chip: rgba(15, 23, 42, 0.035);
+      --border-subtle: rgba(15, 23, 42, 0.10);
+      --border-cyan: rgba(2, 132, 199, 0.38);
+      --border-purple: rgba(124, 58, 237, 0.38);
+      --glow-cyan: 0 8px 22px -8px rgba(2, 132, 199, 0.15);
+      --glow-purple: 0 8px 22px -8px rgba(124, 58, 237, 0.16);
       --text-main: #0F172A;
       --text-muted: rgba(15, 23, 42, 0.74);
-      --text-dim: rgba(15, 23, 42, 0.50);
+      --text-dim: rgba(15, 23, 42, 0.52);
       --cyan: #0284C7;
+      --cyan-ink: #FFFFFF;
       --cyan-soft: rgba(2, 132, 199, 0.10);
       --purple: #7C3AED;
       --purple-vivid: #7C3AED;
       --purple-soft: rgba(124, 58, 237, 0.10);
-      --logo-filter: drop-shadow(0 4px 14px rgba(124, 58, 237, 0.18));
+      --nav-bg: rgba(255, 255, 255, 0.95);
+      --logo-filter: drop-shadow(0 3px 12px rgba(124, 58, 237, 0.16));
     }
 
     :root {
       --safe-top: env(safe-area-inset-top, 0px);
       --safe-bottom: env(safe-area-inset-bottom, 0px);
+      --nav-height: 68px;
     }
 
-    /* ==========================================================================
-       Базовые стили и поведение приложения внутри Telegram WebView
-       ========================================================================== */
     * {
       box-sizing: border-box;
       margin: 0;
       padding: 0;
       -webkit-tap-highlight-color: transparent;
-    }
-
-    html, body {
-      width: 100%;
-      min-height: 100vh;
-      overflow-x: hidden;
     }
 
     body {
@@ -92,88 +79,88 @@
       background-image: var(--bg-grad);
       background-attachment: fixed;
       color: var(--text-main);
-      line-height: 1.5;
-      transition: background-color 0.25s ease, color 0.25s ease;
+      line-height: 1.48;
+      min-height: 100dvh;
+      overflow-x: hidden;
+      transition: background-color 0.22s ease, color 0.22s ease;
     }
 
-    .app-shell {
-      max-width: 960px;
+    .tma-shell {
+      width: 100%;
+      max-width: 540px;
       margin: 0 auto;
-      padding: calc(14px + var(--safe-top)) 14px calc(92px + var(--safe-bottom));
+      padding: calc(12px + var(--safe-top)) 12px calc(var(--nav-height) + 18px + var(--safe-bottom));
     }
 
-    /* Верхняя системная полоса приложения (тема + статус приложения) */
+    /* Верхняя компактная панель приложения */
     .app-topbar {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 10px;
-      margin-bottom: 10px;
+      gap: 8px;
+      margin-bottom: 12px;
+      min-height: 34px;
     }
 
-    .app-chip {
+    .tma-pill {
       display: inline-flex;
       align-items: center;
-      gap: 7px;
-      padding: 6px 12px;
+      gap: 6px;
+      padding: 6px 11px;
       border-radius: 999px;
-      background: var(--card-bg);
-      border: 1px solid var(--border-neutral);
+      background: var(--surface-1);
+      border: 1px solid var(--border-subtle);
       font-size: 11.5px;
-      font-weight: 650;
-      color: var(--text-muted);
+      font-weight: 700;
+      color: var(--text-main);
+      white-space: nowrap;
     }
 
-    .app-chip-dot {
-      width: 7px;
-      height: 7px;
+    .tma-pill-dot {
+      width: 6px;
+      height: 6px;
       border-radius: 50%;
       background: var(--cyan);
       box-shadow: 0 0 8px var(--cyan);
     }
 
-    .theme-switch {
+    .back-app-btn {
+      display: none;
+      align-items: center;
+      gap: 5px;
+      padding: 6px 11px;
+      border-radius: 999px;
+      background: var(--purple-soft);
+      border: 1px solid var(--border-purple);
+      color: var(--text-main);
+      font-size: 11.5px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .back-app-btn.visible {
+      display: inline-flex;
+    }
+
+    .theme-btn {
       display: inline-flex;
       align-items: center;
       gap: 6px;
-      padding: 6px 12px;
+      padding: 6px 11px;
       border-radius: 999px;
-      background: var(--card-bg);
-      border: 1px solid var(--border-neutral);
-      color: var(--text-muted);
-      font-size: 12px;
-      font-weight: 650;
-      cursor: pointer;
-      transition: border-color 0.2s ease, color 0.2s ease;
-    }
-
-    .theme-switch:hover {
-      border-color: var(--purple);
+      background: var(--surface-1);
+      border: 1px solid var(--border-subtle);
       color: var(--text-main);
+      font-size: 11.5px;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
     }
 
-    /* Экраны приложения (Главная / Разделы / Поиск) */
-    .screen {
-      display: none;
-      animation: screenFade 0.18s ease;
-    }
-
-    .screen.active {
-      display: block;
-    }
-
-    @keyframes screenFade {
-      from { opacity: 0; transform: translateY(4px); }
-      to { opacity: 1; transform: translateY(0); }
-    }
-
-    /* ==========================================================================
-       Герой-шапка и две главные карточки в стиле референса
-       ========================================================================== */
-    .hero-header {
+    /* Шапка экрана */
+    .hero-box {
       text-align: center;
-      max-width: 660px;
-      margin: 0 auto 22px;
+      margin-bottom: 14px;
     }
 
     .hero-logo-link {
@@ -181,14 +168,14 @@
       align-items: center;
       justify-content: center;
       text-decoration: none;
-      margin-bottom: 12px;
-      min-height: 44px;
+      margin-bottom: 10px;
+      min-height: 38px;
     }
 
     .hero-logo-img {
-      height: 44px;
+      height: 38px;
       width: auto;
-      max-width: 240px;
+      max-width: 210px;
       object-fit: contain;
       display: block;
       filter: var(--logo-filter);
@@ -197,379 +184,79 @@
     .hero-logo-fallback {
       display: inline-flex;
       align-items: center;
-      gap: 8px;
-      font-size: 22px;
+      gap: 6px;
+      font-size: 20px;
       font-weight: 900;
-      letter-spacing: 0.06em;
+      letter-spacing: 0.05em;
       background: linear-gradient(90deg, #67E8F9 0%, #C084FC 100%);
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
-      filter: var(--logo-filter);
     }
 
     .hero-title {
-      font-size: clamp(28px, 5vw, 42px);
+      font-size: clamp(24px, 6.5vw, 34px);
       font-weight: 800;
-      line-height: 1.12;
-      letter-spacing: -0.025em;
-      margin-bottom: 10px;
+      line-height: 1.14;
+      letter-spacing: -0.02em;
+      margin-bottom: 6px;
     }
 
-    .hero-title-accent {
-      background: linear-gradient(90deg, #67E8F9 0%, #C084FC 55%, #F0ABFC 100%);
+    .hero-title-grad {
+      background: linear-gradient(90deg, #67E8F9 0%, #C084FC 60%, #F0ABFC 100%);
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
     }
 
-    .hero-subtitle {
-      font-size: 13.5px;
+    .hero-sub {
+      font-size: 12.5px;
       color: var(--text-muted);
-      line-height: 1.55;
+      max-width: 440px;
+      margin: 0 auto;
     }
 
-    .featured-grid {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 14px;
-      margin-bottom: 14px;
+    /* Экраны приложения */
+    .screen {
+      display: none;
     }
 
-    @media (max-width: 720px) {
-      .featured-grid {
-        grid-template-columns: 1fr;
-      }
+    .screen.active {
+      display: block;
+      animation: screenIn 0.18s ease;
     }
 
-    .featured-card {
-      background: var(--card-grad);
-      border: 1px solid var(--border-neutral);
-      border-radius: 22px;
-      padding: 18px;
+    @keyframes screenIn {
+      from { opacity: 0; transform: translateY(4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Главные карточки: всегда адаптивные и без обрезки в узких окнах */
+    .main-cards-stack {
       display: flex;
       flex-direction: column;
-      justify-content: space-between;
-      transition: border-color 0.2s ease, box-shadow 0.2s ease, transform 0.15s ease;
+      gap: 12px;
+      margin-bottom: 12px;
     }
 
-    .featured-card[data-theme-card="cyan"] {
+    .feature-card {
+      background: var(--surface-1);
+      border: 1px solid var(--border-subtle);
+      border-radius: 20px;
+      padding: 16px;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .feature-card[data-accent="cyan"] {
       border-color: var(--border-cyan);
       box-shadow: var(--glow-cyan);
     }
 
-    .featured-card[data-theme-card="purple"].active-glow,
-    .featured-card[data-theme-card="purple"]:hover {
+    .feature-card[data-accent="purple"].selected,
+    .feature-card[data-accent="purple"]:hover {
       border-color: var(--border-purple);
       box-shadow: var(--glow-purple);
     }
 
-    .featured-top {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      margin-bottom: 14px;
-    }
-
-    .card-mini-logo {
-      display: inline-flex;
-      align-items: center;
-      padding: 5px 10px;
-      border-radius: 10px;
-      background: rgba(255, 255, 255, 0.03);
-      border: 1px solid var(--border-neutral);
-    }
-
-    .card-mini-logo img {
-      height: 20px;
-      width: auto;
-      object-fit: contain;
-      display: block;
-      filter: var(--logo-filter);
-    }
-
-    .card-mini-logo-fallback {
-      font-size: 11px;
-      font-weight: 800;
-      letter-spacing: 0.05em;
-      color: var(--text-main);
-    }
-
-    .pill-badge {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      padding: 5px 11px;
-      border-radius: 999px;
-      font-size: 10.5px;
-      font-weight: 700;
-      letter-spacing: 0.05em;
-      text-transform: uppercase;
-      white-space: nowrap;
-    }
-
-    .pill-badge.cyan {
-      background: var(--cyan-soft);
-      border: 1px solid var(--border-cyan);
-      color: var(--cyan);
-    }
-
-    .pill-badge.purple {
-      background: var(--purple-soft);
-      border: 1px solid var(--border-purple);
-      color: var(--purple);
-    }
-
-    .pill-dot {
-      width: 6px;
-      height: 6px;
-      border-radius: 50%;
-      background: currentColor;
-    }
-
-    .featured-meta-note {
-      font-size: 11.5px;
-      color: var(--text-dim);
-      font-weight: 500;
-    }
-
-    .featured-title {
-      font-size: 23px;
-      font-weight: 800;
-      letter-spacing: -0.02em;
-      margin-bottom: 7px;
-      line-height: 1.18;
-    }
-
-    .featured-title .hl-cyan {
-      color: var(--cyan);
-    }
-
-    .featured-title .hl-purple {
-      color: var(--purple);
-    }
-
-    .featured-desc {
-      font-size: 13px;
-      color: var(--text-muted);
-      margin-bottom: 16px;
-      line-height: 1.5;
-    }
-
-    .mini-boxes {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 10px;
-      margin-bottom: 16px;
-    }
-
-    .mini-box {
-      background: var(--sub-box-bg);
-      border: 1px solid var(--sub-box-border);
-      border-radius: 13px;
-      padding: 10px 12px;
-    }
-
-    .mini-box-label {
-      font-size: 11px;
-      color: var(--text-dim);
-      margin-bottom: 2px;
-    }
-
-    .mini-box-val {
-      font-size: 12.5px;
-      font-weight: 700;
-      color: var(--text-main);
-    }
-
-    .mini-box-val.cyan {
-      color: var(--cyan);
-    }
-
-    .mini-box-val.purple {
-      color: var(--purple);
-    }
-
-    .featured-actions {
-      display: grid;
-      grid-template-columns: 1fr auto;
-      gap: 9px;
-      align-items: stretch;
-    }
-
-    .cta-btn {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 6px;
-      padding: 11px 14px;
-      border-radius: 13px;
-      text-decoration: none;
-      font-size: 13px;
-      font-weight: 700;
-      cursor: pointer;
-      border: none;
-      transition: transform 0.14s ease;
-    }
-
-    .cta-btn:active {
-      transform: scale(0.98);
-    }
-
-    .cta-btn.cyan-solid {
-      background: linear-gradient(90deg, #22D3EE 0%, #38BDF8 100%);
-      color: #061018;
-      box-shadow: 0 6px 20px rgba(34, 211, 238, 0.25);
-    }
-
-    .cta-btn.purple-solid {
-      background: linear-gradient(90deg, #A855F7 0%, #C084FC 100%);
-      color: #FFFFFF;
-      box-shadow: 0 6px 20px rgba(168, 85, 247, 0.28);
-    }
-
-    .secondary-btn {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      padding: 11px 14px;
-      border-radius: 13px;
-      background: rgba(255, 255, 255, 0.03);
-      border: 1px solid var(--border-neutral);
-      color: var(--text-main);
-      font-size: 12.5px;
-      font-weight: 650;
-      cursor: pointer;
-      transition: border-color 0.18s ease, background-color 0.18s ease;
-    }
-
-    .secondary-btn:hover {
-      border-color: var(--purple);
-      background: var(--purple-soft);
-    }
-
-    .status-strip {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      padding: 11px 15px;
-      border-radius: 14px;
-      background: var(--card-bg);
-      border: 1px solid var(--border-neutral);
-      margin-bottom: 16px;
-      font-size: 12px;
-      color: var(--text-muted);
-    }
-
-    .status-left {
-      display: flex;
-      align-items: center;
-      gap: 9px;
-    }
-
-    .status-dot {
-      width: 7px;
-      height: 7px;
-      border-radius: 50%;
-      background: var(--purple);
-      box-shadow: 0 0 8px var(--purple);
-      flex: 0 0 auto;
-    }
-
-    .status-tag {
-      padding: 4px 10px;
-      border-radius: 8px;
-      background: var(--sub-box-bg);
-      border: 1px solid var(--sub-box-border);
-      font-size: 11px;
-      font-weight: 700;
-      color: var(--text-main);
-      white-space: nowrap;
-    }
-
-    /* Быстрый доступ к разделам с главного экрана */
-    .quick-topics-box {
-      background: var(--card-bg);
-      border: 1px solid var(--border-neutral);
-      border-radius: 20px;
-      padding: 16px;
-    }
-
-    .quick-topics-head {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      margin-bottom: 12px;
-    }
-
-    .quick-topics-title {
-      font-size: 15px;
-      font-weight: 750;
-    }
-
-    .link-plain-btn {
-      background: none;
-      border: none;
-      color: var(--cyan);
-      font-size: 12px;
-      font-weight: 700;
-      cursor: pointer;
-    }
-
-    .quick-tiles {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 9px;
-    }
-
-    @media (max-width: 560px) {
-      .quick-tiles {
-        grid-template-columns: 1fr;
-      }
-    }
-
-    .quick-tile {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      padding: 11px 13px;
-      border-radius: 13px;
-      background: var(--sub-box-bg);
-      border: 1px solid var(--sub-box-border);
-      color: var(--text-main);
-      font-size: 12.5px;
-      font-weight: 650;
-      cursor: pointer;
-      text-align: left;
-      transition: border-color 0.18s ease;
-    }
-
-    .quick-tile:hover {
-      border-color: var(--border-cyan);
-    }
-
-    .quick-tile span.count {
-      font-size: 11px;
-      color: var(--text-dim);
-      font-weight: 600;
-      white-space: nowrap;
-    }
-
-    /* ==========================================================================
-       Экран «Разделы» и «Поиск» + карточки базы знаний
-       ========================================================================== */
-    .panel-card {
-      background: var(--card-bg);
-      border: 1px solid var(--border-neutral);
-      border-radius: 20px;
-      padding: 16px;
-      margin-bottom: 12px;
-      box-shadow: var(--glow-purple);
-    }
-
-    .panel-top-row {
+    .feature-head {
       display: flex;
       align-items: center;
       justify-content: space-between;
@@ -578,113 +265,221 @@
       margin-bottom: 12px;
     }
 
-    .panel-title {
-      font-size: 18px;
-      font-weight: 800;
-    }
-
-    .controls-group {
-      display: flex;
+    .badge-chip {
+      display: inline-flex;
+      align-items: center;
       gap: 6px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
     }
 
-    .mini-btn {
-      padding: 6px 11px;
-      border-radius: 9px;
-      background: var(--sub-box-bg);
-      border: 1px solid var(--sub-box-border);
+    .badge-chip.cyan {
+      background: var(--cyan-soft);
+      border: 1px solid var(--border-cyan);
+      color: var(--cyan);
+    }
+
+    .badge-chip.purple {
+      background: var(--purple-soft);
+      border: 1px solid var(--border-purple);
+      color: var(--purple);
+    }
+
+    .badge-dot {
+      width: 5px;
+      height: 5px;
+      border-radius: 50%;
+      background: currentColor;
+    }
+
+    .feature-note {
+      font-size: 11px;
+      color: var(--text-dim);
+      font-weight: 600;
+    }
+
+    .feature-title {
+      font-size: 20px;
+      font-weight: 800;
+      margin-bottom: 6px;
+      line-height: 1.2;
+    }
+
+    .feature-title .c-cyan { color: var(--cyan); }
+    .feature-title .c-purple { color: var(--purple); }
+
+    .feature-desc {
+      font-size: 12.5px;
       color: var(--text-muted);
-      font-size: 11.5px;
-      font-weight: 650;
-      cursor: pointer;
-    }
-
-    .mini-btn:hover {
-      border-color: var(--cyan);
-      color: var(--text-main);
-    }
-
-    .search-box {
-      position: relative;
       margin-bottom: 12px;
     }
 
-    .search-box svg {
-      position: absolute;
-      left: 13px;
-      top: 50%;
-      transform: translateY(-50%);
-      width: 15px;
-      height: 15px;
-      color: var(--text-dim);
-      pointer-events: none;
+    .meta-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-bottom: 14px;
     }
 
-    .search-input {
-      width: 100%;
-      padding: 11px 14px 11px 38px;
-      border-radius: 13px;
-      background: var(--sub-box-bg);
-      border: 1px solid var(--sub-box-border);
+    @media (max-width: 380px) {
+      .meta-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .meta-cell {
+      background: var(--surface-chip);
+      border: 1px solid var(--border-subtle);
+      border-radius: 12px;
+      padding: 9px 10px;
+      min-width: 0;
+    }
+
+    .meta-label {
+      font-size: 10.5px;
+      color: var(--text-dim);
+      margin-bottom: 2px;
+    }
+
+    .meta-value {
+      font-size: 12px;
+      font-weight: 700;
       color: var(--text-main);
-      font-size: 13.5px;
-      outline: none;
+      word-break: break-word;
     }
 
-    .search-input::placeholder {
-      color: var(--text-dim);
-    }
+    .meta-value.cyan { color: var(--cyan); }
+    .meta-value.purple { color: var(--purple); }
 
-    .search-input:focus {
-      border-color: var(--cyan);
-    }
-
-    .tabs-bar {
+    .card-btns {
       display: flex;
-      gap: 7px;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .btn-primary-cyan {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 100%;
+      padding: 11px 14px;
+      border-radius: 12px;
+      text-decoration: none;
+      font-size: 13px;
+      font-weight: 700;
+      background: linear-gradient(90deg, #22D3EE 0%, #38BDF8 100%);
+      color: var(--cyan-ink);
+      cursor: pointer;
+      border: none;
+    }
+
+    .btn-primary-purple {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 100%;
+      padding: 11px 14px;
+      border-radius: 12px;
+      text-decoration: none;
+      font-size: 13px;
+      font-weight: 700;
+      background: linear-gradient(90deg, #A855F7 0%, #C084FC 100%);
+      color: #FFFFFF;
+      cursor: pointer;
+      border: none;
+    }
+
+    .btn-outline {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 100%;
+      padding: 10px 14px;
+      border-radius: 12px;
+      background: var(--surface-chip);
+      border: 1px solid var(--border-subtle);
+      color: var(--text-main);
+      font-size: 12.5px;
+      font-weight: 650;
+      cursor: pointer;
+    }
+
+    .btn-outline:hover {
+      border-color: var(--purple);
+    }
+
+    .state-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 10px 12px;
+      border-radius: 14px;
+      background: var(--surface-1);
+      border: 1px solid var(--border-subtle);
+      font-size: 11.5px;
+      color: var(--text-muted);
+    }
+
+    .state-pill {
+      padding: 3px 8px;
+      border-radius: 7px;
+      background: var(--surface-chip);
+      border: 1px solid var(--border-subtle);
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--text-main);
+      white-space: nowrap;
+    }
+
+    /* Экран Разделов и карточек */
+    .filter-pills {
+      display: flex;
+      gap: 6px;
       overflow-x: auto;
       padding-bottom: 6px;
-      margin-bottom: 14px;
+      margin-bottom: 10px;
       scrollbar-width: none;
     }
 
-    .tabs-bar::-webkit-scrollbar {
-      display: none;
-    }
+    .filter-pills::-webkit-scrollbar { display: none; }
 
-    .tab-pill {
+    .filter-pill {
       flex: 0 0 auto;
-      padding: 7px 13px;
+      padding: 6px 11px;
       border-radius: 999px;
-      background: var(--sub-box-bg);
-      border: 1px solid var(--sub-box-border);
+      background: var(--surface-1);
+      border: 1px solid var(--border-subtle);
       color: var(--text-muted);
-      font-size: 12px;
-      font-weight: 650;
+      font-size: 11.5px;
+      font-weight: 600;
       cursor: pointer;
-      transition: all 0.18s ease;
     }
 
-    .tab-pill.active {
+    .filter-pill.active {
       background: var(--cyan-soft);
       border-color: var(--border-cyan);
       color: var(--text-main);
     }
 
-    .group-block {
-      margin-bottom: 12px;
+    .topic-accordion {
+      margin-bottom: 10px;
       border-radius: 16px;
-      background: var(--sub-box-bg);
-      border: 1px solid var(--sub-box-border);
+      background: var(--surface-1);
+      border: 1px solid var(--border-subtle);
       overflow: hidden;
     }
 
-    .group-header-btn {
+    .topic-trigger {
       width: 100%;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 10px;
+      gap: 8px;
       padding: 12px 14px;
       background: transparent;
       border: none;
@@ -693,217 +488,226 @@
       text-align: left;
     }
 
-    .group-header-left {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-    }
-
-    .group-arrow {
-      font-size: 10px;
-      color: var(--cyan);
-      transition: transform 0.2s ease;
-    }
-
-    .group-block.collapsed .group-arrow {
-      transform: rotate(-90deg);
-    }
-
-    .group-title {
+    .topic-trigger-title {
       font-size: 12.5px;
       font-weight: 750;
-      letter-spacing: 0.03em;
       text-transform: uppercase;
-      color: var(--text-main);
+      letter-spacing: 0.03em;
     }
 
-    .group-count {
-      font-size: 11.5px;
+    .topic-trigger-count {
+      font-size: 11px;
       color: var(--text-dim);
-      font-weight: 600;
+      font-weight: 700;
+      white-space: nowrap;
     }
 
-    .group-body {
-      padding: 0 12px 12px;
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 10px;
+    .topic-items {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      padding: 0 10px 10px;
     }
 
-    @media (max-width: 680px) {
-      .group-body {
-        grid-template-columns: 1fr;
-      }
-    }
-
-    .group-block.collapsed .group-body {
+    .topic-accordion.collapsed .topic-items {
       display: none;
     }
 
-    .kb-card {
-      background: var(--card-grad);
-      border: 1px solid var(--border-neutral);
-      border-radius: 16px;
-      padding: 14px;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    .kb-item-card {
+      background: var(--surface-2);
+      border: 1px solid var(--border-subtle);
+      border-radius: 14px;
+      padding: 12px;
     }
 
-    .kb-card.open {
-      grid-column: 1 / -1;
-      border-color: var(--border-purple);
-      box-shadow: var(--glow-purple);
-    }
-
-    .kb-card-top {
+    .kb-item-top {
       display: flex;
       align-items: flex-start;
       justify-content: space-between;
       gap: 8px;
-      margin-bottom: 6px;
+      margin-bottom: 4px;
     }
 
-    .kb-card-title {
-      font-size: 14.5px;
+    .kb-item-title {
+      font-size: 13.5px;
       font-weight: 750;
       color: var(--text-main);
     }
 
-    .kb-card-badge {
+    .kb-item-tag {
       flex: 0 0 auto;
-      font-size: 10.5px;
+      font-size: 10px;
       font-weight: 700;
-      padding: 2px 8px;
+      padding: 2px 7px;
       border-radius: 999px;
       background: var(--purple-soft);
       border: 1px solid var(--border-purple);
       color: var(--purple);
     }
 
-    .kb-card-badge.soon {
-      background: var(--sub-box-bg);
-      border-color: var(--sub-box-border);
+    .kb-item-tag.soon {
+      background: var(--surface-chip);
+      border-color: var(--border-subtle);
       color: var(--text-dim);
     }
 
-    .kb-card-short {
-      font-size: 12.5px;
+    .kb-item-short {
+      font-size: 12px;
       color: var(--text-muted);
-      margin-bottom: 12px;
+      margin-bottom: 10px;
     }
 
-    .kb-card-footer {
+    .kb-item-foot {
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 8px;
-      padding-top: 9px;
-      border-top: 1px solid var(--sub-box-border);
+      padding-top: 8px;
+      border-top: 1px solid var(--border-subtle);
     }
 
-    .kb-more-btn {
+    .kb-open-btn {
       padding: 6px 11px;
       border-radius: 9px;
-      background: var(--sub-box-bg);
-      border: 1px solid var(--border-neutral);
-      color: var(--cyan);
-      font-size: 12px;
+      background: var(--cyan-soft);
+      border: 1px solid var(--border-cyan);
+      color: var(--text-main);
+      font-size: 11.5px;
       font-weight: 700;
       cursor: pointer;
     }
 
-    .kb-more-btn:hover {
-      border-color: var(--border-cyan);
-    }
-
-    .kb-post-meta {
+    .kb-item-meta {
       font-size: 11px;
       color: var(--text-dim);
     }
 
-    .kb-card-details {
-      display: none;
-      margin-top: 12px;
-      padding-top: 12px;
-      border-top: 1px solid var(--sub-box-border);
+    /* Экран подробного разбора карточки */
+    .detail-card {
+      background: var(--surface-1);
+      border: 1px solid var(--border-purple);
+      border-radius: 18px;
+      padding: 16px;
+      box-shadow: var(--glow-purple);
     }
 
-    .kb-card.open .kb-card-details {
-      display: block;
+    .detail-cat {
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--cyan);
+      margin-bottom: 4px;
     }
 
-    .detail-panel {
-      background: var(--sub-box-bg);
-      border: 1px solid var(--sub-box-border);
+    .detail-h2 {
+      font-size: 19px;
+      font-weight: 800;
+      margin-bottom: 10px;
+    }
+
+    .detail-block {
+      background: var(--surface-chip);
+      border: 1px solid var(--border-subtle);
       border-radius: 12px;
       padding: 11px 12px;
-      margin-bottom: 9px;
+      margin-bottom: 10px;
     }
 
-    .detail-panel-title {
+    .detail-block-label {
       font-size: 10.5px;
       font-weight: 750;
       text-transform: uppercase;
-      letter-spacing: 0.05em;
       color: var(--purple);
       margin-bottom: 4px;
     }
 
-    .detail-panel-text {
+    .detail-block-text {
       font-size: 13px;
       color: var(--text-main);
     }
 
-    .detail-panel-list {
+    .detail-block-list {
       padding-left: 16px;
       font-size: 12.5px;
       color: var(--text-muted);
     }
 
-    .detail-panel-list li {
+    .detail-block-list li {
       margin-bottom: 4px;
     }
 
-    .detail-links {
+    .detail-links-col {
       display: flex;
-      flex-wrap: wrap;
+      flex-direction: column;
       gap: 8px;
-      margin-top: 10px;
+      margin-top: 12px;
     }
 
-    .ext-link-btn {
-      display: inline-flex;
+    .channel-link-btn {
+      display: flex;
       align-items: center;
       justify-content: center;
-      padding: 9px 14px;
-      border-radius: 11px;
+      padding: 11px 14px;
+      border-radius: 12px;
       text-decoration: none;
       font-size: 12.5px;
       font-weight: 700;
-      background: linear-gradient(90deg, rgba(34, 211, 238, 0.20) 0%, rgba(168, 85, 247, 0.22) 100%);
+      background: linear-gradient(90deg, rgba(34, 211, 238, 0.22) 0%, rgba(168, 85, 247, 0.24) 100%);
       border: 1px solid var(--border-cyan);
       color: var(--text-main);
     }
 
-    .ext-link-btn.disabled {
-      background: var(--sub-box-bg);
-      border: 1px dashed var(--sub-box-border);
+    .channel-link-btn.disabled {
+      background: var(--surface-chip);
+      border: 1px dashed var(--border-subtle);
       color: var(--text-dim);
       pointer-events: none;
     }
 
-    .empty-msg {
-      text-align: center;
-      padding: 24px 14px;
-      color: var(--text-muted);
-      font-size: 13.5px;
+    /* Поиск */
+    .search-box {
+      position: relative;
+      margin-bottom: 12px;
     }
 
-    /* ==========================================================================
-       Нижняя навигационная панель в стиле Telegram Mini App
-       ========================================================================== */
+    .search-box svg {
+      position: absolute;
+      left: 12px;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 15px;
+      height: 15px;
+      color: var(--text-dim);
+      pointer-events: none;
+    }
+
+    .search-field {
+      width: 100%;
+      padding: 11px 12px 11px 36px;
+      border-radius: 13px;
+      background: var(--surface-1);
+      border: 1px solid var(--border-subtle);
+      color: var(--text-main);
+      font-size: 13.5px;
+      outline: none;
+    }
+
+    .search-field:focus {
+      border-color: var(--cyan);
+    }
+
+    .empty-box {
+      text-align: center;
+      padding: 24px 14px;
+      border-radius: 14px;
+      background: var(--surface-1);
+      border: 1px solid var(--border-subtle);
+      color: var(--text-muted);
+      font-size: 13px;
+    }
+
+    /* Нижняя навигация мини-приложения */
     .bottom-nav {
       position: fixed;
       left: 0;
@@ -911,244 +715,174 @@
       bottom: 0;
       z-index: 40;
       background: var(--nav-bg);
-      backdrop-filter: blur(20px);
-      -webkit-backdrop-filter: blur(20px);
-      border-top: 1px solid var(--border-neutral);
-      padding: 8px 14px calc(8px + var(--safe-bottom));
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border-top: 1px solid var(--border-subtle);
+      padding: 6px 10px calc(6px + var(--safe-bottom));
     }
 
     .bottom-nav-inner {
-      max-width: 640px;
+      max-width: 540px;
       margin: 0 auto;
       display: grid;
       grid-template-columns: repeat(3, 1fr);
-      gap: 8px;
+      gap: 6px;
     }
 
-    .nav-item-btn {
+    .nav-btn {
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: center;
       gap: 3px;
-      padding: 7px 10px;
+      padding: 7px 4px;
       border-radius: 12px;
       background: transparent;
       border: 1px solid transparent;
       color: var(--text-dim);
-      font-size: 11.5px;
-      font-weight: 650;
+      font-size: 11px;
+      font-weight: 700;
       cursor: pointer;
-      transition: all 0.16s ease;
     }
 
-    .nav-item-btn.active {
+    .nav-btn.active {
       background: var(--purple-soft);
       border-color: var(--border-purple);
       color: var(--text-main);
     }
-
-    .nav-icon {
-      font-size: 15px;
-      line-height: 1;
-    }
   </style>
 </head>
 <body>
-  <div id="top" class="app-shell">
-    <!-- Верхняя панель Mini App -->
+  <div id="top" class="tma-shell">
     <div class="app-topbar">
-      <div class="app-chip">
-        <span class="app-chip-dot"></span>
-        <span id="appModeLabel">Telegram Mini App</span>
-      </div>
-      <button id="themeToggle" class="theme-switch" type="button" aria-label="Переключить тему">
+      <button id="backAppBtn" class="back-app-btn" type="button">← Назад</button>
+      <div class="tma-pill"><span class="tma-pill-dot"></span> Telegram Mini App</div>
+      <button id="themeBtn" class="theme-btn" type="button" aria-label="Переключить тему">
         <span id="themeIcon">☀️</span>
         <span id="themeText">Светлая</span>
       </button>
     </div>
 
+    <header class="hero-box">
+      <a class="hero-logo-link" href="#top" aria-label="MAGNET Decentralized Blockchain Platform">
+        <img
+          class="hero-logo-img"
+          src="magnet-logo.png"
+          alt="MAGNET - Decentralized Blockchain Platform"
+          onerror="this.style.display='none'; document.getElementById('heroLogoFallback').style.display='inline-flex';"
+        />
+        <span id="heroLogoFallback" class="hero-logo-fallback" style="display:none;">∞ MAGNET</span>
+      </a>
+      <h1 class="hero-title">База знаний <span class="hero-title-grad">Magnet</span></h1>
+      <p class="hero-sub">Выберите направление для старта в Telegram Mini App или откройте нужный раздел базы знаний.</p>
+    </header>
+
     <!-- ЭКРАН 1: ГЛАВНАЯ -->
     <section id="screenHome" class="screen active" aria-label="Главная">
-      <header class="hero-header">
-        <a class="hero-logo-link" href="#top" aria-label="MAGNET Decentralized Blockchain Platform">
-          <img
-            class="hero-logo-img"
-            src="magnet-logo.png"
-            alt="MAGNET - Decentralized Blockchain Platform"
-            onerror="this.style.display='none'; document.getElementById('heroLogoFallback').style.display='inline-flex';"
-          />
-          <span id="heroLogoFallback" class="hero-logo-fallback" style="display:none;">∞ MAGNET</span>
-        </a>
-        <h1 class="hero-title">
-          База знаний <span class="hero-title-accent">Magnet</span>
-        </h1>
-        <p class="hero-subtitle">
-          Выберите направление для старта в Telegram Mini App — быстрый вход в Crypto Magnet или развитие в партнёрской программе с прозрачной механикой начислений.
-        </p>
-      </header>
-
-      <div class="featured-grid">
-        <!-- Левая карточка: Crypto Magnet -->
-        <article id="cardCryptoMagnet" class="featured-card" data-theme-card="cyan">
-          <div>
-            <div class="featured-top">
-              <div class="card-mini-logo">
-                <img
-                  src="magnet-logo.png"
-                  alt="MAGNET"
-                  onerror="this.style.display='none'; this.nextElementSibling.style.display='inline';"
-                />
-                <span class="card-mini-logo-fallback" style="display:none;">∞ MAGNET</span>
-              </div>
-              <span class="pill-badge cyan"><span class="pill-dot"></span> МИНИ-ПРИЛОЖЕНИЕ И АИРДРОП</span>
+      <div class="main-cards-stack">
+        <article id="homeCardCrypto" class="feature-card" data-accent="cyan">
+          <div class="feature-head">
+            <span class="badge-chip cyan"><span class="badge-dot"></span> МИНИ-ПРИЛОЖЕНИЕ И АИРДРОП</span>
+          </div>
+          <h2 class="feature-title">Crypto <span class="c-cyan">Magnet</span></h2>
+          <p class="feature-desc">
+            Инструмент в Telegram для накопления наград Аирдропа, выполнения регулярных активностей и формирования первой команды участников.
+          </p>
+          <div class="meta-grid">
+            <div class="meta-cell">
+              <div class="meta-label">Формат входа</div>
+              <div class="meta-value">Telegram Mini App</div>
             </div>
-
-            <h2 class="featured-title">Crypto <span class="hl-cyan">Magnet</span></h2>
-            <p class="featured-desc">
-              Инструмент в Telegram для накопления наград Аирдропа, выполнения регулярных активностей и формирования первой команды участников.
-            </p>
-
-            <div class="mini-boxes">
-              <div class="mini-box">
-                <div class="mini-box-label">Формат входа</div>
-                <div class="mini-box-val">Telegram Mini App</div>
-              </div>
-              <div class="mini-box">
-                <div class="mini-box-label">Основной фокус</div>
-                <div class="mini-box-val cyan">Аирдроп и команда</div>
-              </div>
+            <div class="meta-cell">
+              <div class="meta-label">Основной фокус</div>
+              <div class="meta-value cyan">Аирдроп и команда</div>
             </div>
           </div>
-
-          <div class="featured-actions">
-            <a
-              class="cta-btn cyan-solid"
-              href="https://t.me/Magnet_Crypto_bot/start?startapp=66dc834497ac04a0545eceed"
-            >
-              Запустить Crypto Magnet →
+          <div class="card-btns">
+            <a class="btn-primary-cyan" href="https://t.me/Magnet_Crypto_bot/start?startapp=66dc834497ac04a0545eceed">
+              Запустить Crypto Magnet ->
             </a>
-            <button id="moreCryptoBtn" class="secondary-btn" type="button">Подробнее</button>
+            <button id="homeMoreCrypto" class="btn-outline" type="button">Подробнее об Аирдропе и старте</button>
           </div>
         </article>
 
-        <!-- Правая карточка: Партнёрство -->
-        <article id="cardPartnership" class="featured-card active-glow" data-theme-card="purple">
-          <div>
-            <div class="featured-top">
-              <span class="pill-badge purple"><span class="pill-dot"></span> ПАРТНЁРСКАЯ СЕТЬ</span>
-              <span class="featured-meta-note">3 направления</span>
+        <article id="homeCardPartner" class="feature-card selected" data-accent="purple">
+          <div class="feature-head">
+            <span class="badge-chip purple"><span class="badge-dot"></span> ПАРТНЁРСКАЯ СЕТЬ</span>
+            <span class="feature-note">3 направления</span>
+          </div>
+          <h2 class="feature-title">Партнёр<span class="c-purple">ство</span></h2>
+          <p class="feature-desc">
+            Многоуровневое развитие структуры через направления 100% дохода, Apex Era и SandBox с начислением Unit Coin для крафтинга инструментов.
+          </p>
+          <div class="meta-grid">
+            <div class="meta-cell">
+              <div class="meta-label">Ключевые модули</div>
+              <div class="meta-value">Apex Era и SandBox</div>
             </div>
-
-            <h2 class="featured-title">Партнёр<span class="hl-purple">ство</span></h2>
-            <p class="featured-desc">
-              Многоуровневое развитие структуры через направления 100% дохода, Apex Era и SandBox с начислением Unit Coin для крафтинга инструментов.
-            </p>
-
-            <div class="mini-boxes">
-              <div class="mini-box">
-                <div class="mini-box-label">Ключевые модули</div>
-                <div class="mini-box-val">Apex Era и SandBox</div>
-              </div>
-              <div class="mini-box">
-                <div class="mini-box-label">Усиление активов</div>
-                <div class="mini-box-val purple">Unit Coin и крафтинг</div>
-              </div>
+            <div class="meta-cell">
+              <div class="meta-label">Усиление активов</div>
+              <div class="meta-value purple">Unit Coin и крафтинг</div>
             </div>
           </div>
-
-          <div class="featured-actions">
-            <a
-              class="cta-btn purple-solid"
-              href="https://magnet-finance.space/?refUid=DTDELKW"
-            >
-              Открыть партнёрство →
+          <div class="card-btns">
+            <a class="btn-primary-purple" href="https://magnet-finance.space/?refUid=DTDELKW">
+              Открыть партнёрство ->
             </a>
-            <button id="morePartnerBtn" class="secondary-btn" type="button">Подробнее</button>
+            <button id="homeMorePartner" class="btn-outline" type="button">Подробнее о программах и крафтинге</button>
           </div>
         </article>
       </div>
 
-      <div class="status-strip">
-        <div class="status-left">
-          <span class="status-dot"></span>
-          <span id="statusText">Активная карточка «Партнёрство» — мягкое свечение и подсветка контура.</span>
-        </div>
-        <span id="statusTag" class="status-tag">Партнёрство</span>
-      </div>
-
-      <!-- Быстрый переход к разделам базы знаний -->
-      <div class="quick-topics-box">
-        <div class="quick-topics-head">
-          <h3 class="quick-topics-title">Разделы базы знаний</h3>
-          <button id="openAllSectionsBtn" class="link-plain-btn" type="button">Все разделы →</button>
-        </div>
-        <div id="quickTiles" class="quick-tiles"></div>
+      <div class="state-bar">
+        <span id="stateLabel">Активна карточка «Партнёрство»</span>
+        <span id="stateBadge" class="state-pill">Партнёрство</span>
       </div>
     </section>
 
-    <!-- ЭКРАН 2: РАЗДЕЛЫ БАЗЫ ЗНАНИЙ -->
+    <!-- ЭКРАН 2: РАЗДЕЛЫ -->
     <section id="screenTopics" class="screen" aria-label="Разделы базы знаний">
-      <div class="panel-card">
-        <div class="panel-top-row">
-          <h2 class="panel-title">База знаний Magnet</h2>
-          <div class="controls-group">
-            <button id="expandAllBtn" class="mini-btn" type="button">Раскрыть все</button>
-            <button id="collapseAllBtn" class="mini-btn" type="button">Свернуть все</button>
-          </div>
-        </div>
-
-        <div id="tabsBar" class="tabs-bar"></div>
-        <div id="topicsContent"></div>
-      </div>
+      <div id="filterPills" class="filter-pills"></div>
+      <div id="topicsList"></div>
     </section>
 
     <!-- ЭКРАН 3: ПОИСК -->
     <section id="screenSearch" class="screen" aria-label="Поиск по базе знаний">
-      <div class="panel-card">
-        <div class="panel-top-row">
-          <h2 class="panel-title">Поиск по экосистеме</h2>
-          <span id="searchCountLabel" class="group-count"></span>
-        </div>
-
-        <div class="search-box">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-            <circle cx="11" cy="11" r="7"></circle>
-            <line x1="20" y1="20" x2="16.2" y2="16.2"></line>
-          </svg>
-          <input id="searchInput" class="search-input" type="text" placeholder="Введите слово: Стейкинг, Pulse, Apex Era, NFT..." />
-        </div>
-
-        <div id="searchResultsContent"></div>
+      <div class="search-box">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <circle cx="11" cy="11" r="7"></circle>
+          <line x1="20" y1="20" x2="16.2" y2="16.2"></line>
+        </svg>
+        <input id="searchInput" class="search-field" type="text" placeholder="Поиск: стейкинг, Pulse, Apex Era, кошелёк..." />
       </div>
+      <div id="searchResults"></div>
+    </section>
+
+    <!-- ЭКРАН 4: ПОДРОБНЫЙ РАЗБОР КАРТОЧКИ -->
+    <section id="screenDetail" class="screen" aria-label="Разбор инструмента">
+      <div id="detailContainer"></div>
     </section>
   </div>
 
-  <!-- Нижняя панель навигации в стиле приложения -->
   <nav class="bottom-nav" aria-label="Навигация приложения">
     <div class="bottom-nav-inner">
-      <button class="nav-item-btn active" data-screen="home" type="button">
-        <span class="nav-icon">◈</span>
+      <button id="navHome" class="nav-btn active" type="button">
+        <span>◇</span>
         <span>Главная</span>
       </button>
-      <button class="nav-item-btn" data-screen="topics" type="button">
-        <span class="nav-icon">❖</span>
+      <button id="navTopics" class="nav-btn" type="button">
+        <span>❖</span>
         <span>Разделы</span>
       </button>
-      <button class="nav-item-btn" data-screen="search" type="button">
-        <span class="nav-icon">⌕</span>
+      <button id="navSearch" class="nav-btn" type="button">
+        <span>⌕</span>
         <span>Поиск</span>
       </button>
     </div>
   </nav>
 
   <script>
-    // ========================================================================
-    // Инициализация Telegram WebApp SDK и нативных элементов управления
-    // ========================================================================
     const tg = window.Telegram && window.Telegram.WebApp;
-    let currentScreen = "home";
-
     if (tg) {
       tg.ready();
       tg.expand();
@@ -1166,7 +900,7 @@
       } catch (e) {}
     }
 
-    function openExternalUrl(url) {
+    function openExternal(url) {
       haptic("medium");
       if (tg && url.startsWith("https://t.me/")) {
         tg.openTelegramLink(url);
@@ -1177,42 +911,22 @@
       }
     }
 
-    function syncTelegramBackButton() {
-      try {
-        if (!tg || !tg.BackButton) return;
-        if (currentScreen !== "home") {
-          tg.BackButton.show();
-        } else {
-          tg.BackButton.hide();
-        }
-      } catch (e) {}
-    }
-
-    if (tg && tg.BackButton) {
-      tg.BackButton.onClick(() => {
-        haptic("light");
-        switchScreen("home");
-      });
-    }
-
-    // ========================================================================
-    // Переключение тёмной и светлой темы
-    // ========================================================================
+    // Тема
     const htmlRoot = document.documentElement;
-    const themeToggle = document.getElementById("themeToggle");
+    const themeBtn = document.getElementById("themeBtn");
     const themeIcon = document.getElementById("themeIcon");
     const themeText = document.getElementById("themeText");
 
-    function applyTheme(theme) {
-      htmlRoot.setAttribute("data-theme", theme);
-      if (theme === "light") {
+    function applyTheme(t) {
+      htmlRoot.setAttribute("data-theme", t);
+      if (t === "light") {
         themeIcon.textContent = "🌙";
         themeText.textContent = "Тёмная";
       } else {
         themeIcon.textContent = "☀️";
         themeText.textContent = "Светлая";
       }
-      try { localStorage.setItem("magnet_tma_theme", theme); } catch (e) {}
+      try { localStorage.setItem("magnet_tma_theme", t); } catch (e) {}
     }
 
     const savedTheme = (() => {
@@ -1220,14 +934,11 @@
     })();
     applyTheme(savedTheme === "light" ? "light" : "dark");
 
-    themeToggle.addEventListener("click", () => {
+    themeBtn.addEventListener("click", () => {
       haptic("light");
       applyTheme(htmlRoot.getAttribute("data-theme") === "dark" ? "light" : "dark");
     });
 
-    // ========================================================================
-    // Данные базы знаний (8 разделов и все карточки из index-v4.html)
-    // ========================================================================
     const TOPIC_ORDER = [
       "Презентация Magnet в PDF",
       "Общая информация",
@@ -1240,7 +951,6 @@
     ];
 
     const ITEMS = [
-      // === ПРЕЗЕНТАЦИЯ MAGNET В PDF ===
       {
         category: "Презентация Magnet в PDF",
         title: "Презентация Magnet в PDF",
@@ -1252,8 +962,6 @@
         ],
         links: [{ label: "Открыть пост с PDF в канале", url: "https://t.me/magnet_k/705" }]
       },
-
-      // === ОБЩАЯ ИНФОРМАЦИЯ ===
       {
         category: "Общая информация",
         title: "О Magnet",
@@ -1298,8 +1006,6 @@
         ],
         links: [{ label: "Подробнее в канале", url: "https://t.me/magnet_k/895" }]
       },
-
-      // === ПАРТНЁРСКИЕ ПРОГРАММЫ ===
       {
         category: "Партнёрские программы",
         title: "100% дохода",
@@ -1354,15 +1060,13 @@
         ],
         links: [{ label: "Подробнее в канале", url: "https://t.me/magnet_k/821" }]
       },
-
-      // === АИРДРОП ===
       {
         category: "Аирдроп",
         title: "Регистрация в Crypto Magnet",
         short: "Быстрый старт в боте Crypto Magnet для участия в Аирдропе и формирования команды.",
         whatIs: "Точка входа в мини-приложение Crypto Magnet, где участники запускают активности, собирают награды Аирдропа и приглашают партнеров.",
         howItWorks: [
-          "Перейдите в бот по кнопке ниже или через верхнюю карточку «Crypto Magnet».",
+          "Перейдите в бот по кнопке ниже или через главную карточку Crypto Magnet.",
           "Начните накапливать баллы и награды без вложений."
         ],
         links: [{ label: "Открыть бота Crypto Magnet", url: "https://t.me/Magnet_Crypto_bot/start?startapp=66dc834497ac04a0545eceed" }]
@@ -1389,8 +1093,6 @@
         ],
         links: [{ label: "Подробнее в канале", url: "https://t.me/magnet_k/813" }]
       },
-
-      // === ТОКЕНЫ MAGNET, BOOST И NFT ===
       {
         category: "Токены Magnet, Boost и NFT",
         title: "Токен Magnet (MGT)",
@@ -1455,8 +1157,6 @@
         ],
         links: []
       },
-
-      // === ИНСТРУКЦИИ, КАК ПОДКЛЮЧИТЬ КОШЕЛЁК ===
       {
         category: "Инструкции, как подключить кошелёк",
         title: "Инструкции, как подключить кошелёк",
@@ -1468,8 +1168,6 @@
         ],
         links: [{ label: "Открыть инструкцию в канале", url: "https://t.me/magnet_k/819" }]
       },
-
-      // === ЭКОСИСТЕМА MAGNET ===
       {
         category: "Экосистема Magnet",
         title: "Экосистема Magnet (обзор продуктов)",
@@ -1610,7 +1308,7 @@
         category: "Экосистема Magnet",
         title: "Фарминг и стейкинг",
         short: "Блокировка токенов Magnet или NFT для регулярных наград и участие в пулах фарминга.",
-        whatIs: "В стейкинге вы блокируете токены Magnet или NFT и регулярно получады наград в крипте; в фарминге - «замораживаете» токены в пулах ликвидности и получаете токены других криптопроектов (новых игр или стартапов).",
+        whatIs: "В стейкинге вы блокируете токены Magnet или NFT и регулярно получаете награды в крипте; в фарминге - «замораживаете» токены в пулах ликвидности и получаете токены других криптопроектов (новых игр или стартапов).",
         howItWorks: [
           "Стейкинг: удерживаете MGT или NFT на платформе -> получаете регулярные начисления.",
           "Фарминг: предоставляете ликвидность -> автоматически зарабатываете токены партнерских криптопроектов."
@@ -1712,8 +1410,6 @@
           { label: "Подробнее в канале · пост 2", url: "https://t.me/magnet_k/934" }
         ]
       },
-
-      // === ОБУЧЕНИЕ ===
       {
         category: "Обучение",
         title: "Криптословарик",
@@ -1726,344 +1422,288 @@
       }
     ];
 
-    // ========================================================================
-    // Навигация по экранам приложения (Главная / Разделы / Поиск)
-    // ========================================================================
-    const screens = {
-      home: document.getElementById("screenHome"),
-      topics: document.getElementById("screenTopics"),
-      search: document.getElementById("screenSearch")
-    };
-    const navButtons = document.querySelectorAll(".nav-item-btn");
+    const screenHome = document.getElementById("screenHome");
+    const screenTopics = document.getElementById("screenTopics");
+    const screenSearch = document.getElementById("screenSearch");
+    const screenDetail = document.getElementById("screenDetail");
 
-    function switchScreen(screenName) {
-      if (!screens[screenName]) return;
-      currentScreen = screenName;
-      Object.keys(screens).forEach(key => {
-        screens[key].classList.toggle("active", key === screenName);
-      });
-      navButtons.forEach(btn => {
-        btn.classList.toggle("active", btn.getAttribute("data-screen") === screenName);
-      });
-      syncTelegramBackButton();
-      window.scrollTo({ top: 0, behavior: "smooth" });
-      if (screenName === "search") {
-        setTimeout(() => {
-          try { document.getElementById("searchInput").focus(); } catch (e) {}
-        }, 120);
-      }
+    const navHome = document.getElementById("navHome");
+    const navTopics = document.getElementById("navTopics");
+    const navSearch = document.getElementById("navSearch");
+    const backAppBtn = document.getElementById("backAppBtn");
+
+    let currentTab = "home";
+    let previousTab = "topics";
+    let selectedTopic = "Все разделы";
+    const collapsedTopics = new Set(TOPIC_ORDER);
+
+    function syncTelegramBackButton(showDetail) {
+      try {
+        if (tg && tg.BackButton) {
+          if (showDetail) {
+            tg.BackButton.show();
+          } else {
+            tg.BackButton.hide();
+          }
+        }
+      } catch (e) {}
     }
 
-    navButtons.forEach(btn => {
-      btn.addEventListener("click", () => {
-        haptic("light");
-        switchScreen(btn.getAttribute("data-screen"));
-      });
-    });
+    function showScreen(name) {
+      screenHome.classList.remove("active");
+      screenTopics.classList.remove("active");
+      screenSearch.classList.remove("active");
+      screenDetail.classList.remove("active");
 
-    // ========================================================================
-    // Логика главных карточек и быстрых плиток разделов
-    // ========================================================================
-    const cardCryptoMagnet = document.getElementById("cardCryptoMagnet");
-    const cardPartnership = document.getElementById("cardPartnership");
-    const statusText = document.getElementById("statusText");
-    const statusTag = document.getElementById("statusTag");
-    const quickTiles = document.getElementById("quickTiles");
+      navHome.classList.toggle("active", name === "home");
+      navTopics.classList.toggle("active", name === "topics");
+      navSearch.classList.toggle("active", name === "search");
 
-    let activeTopicTab = "Все разделы";
-    const collapsedGroups = new Set(TOPIC_ORDER);
-    const openCardIds = new Set();
-
-    function setActiveFeaturedCard(which) {
-      if (which === "crypto") {
-        cardCryptoMagnet.classList.add("active-glow");
-        cardPartnership.classList.remove("active-glow");
-        statusText.textContent = "Активная карточка «Crypto Magnet» — вход в Telegram Mini App и раздел Аирдропа.";
-        statusTag.textContent = "Crypto Magnet";
+      if (name === "detail") {
+        screenDetail.classList.add("active");
+        backAppBtn.classList.add("visible");
+        syncTelegramBackButton(true);
       } else {
-        cardPartnership.classList.add("active-glow");
-        cardCryptoMagnet.classList.remove("active-glow");
-        statusText.textContent = "Активная карточка «Партнёрство» — мягкое свечение и подсветка контура.";
-        statusTag.textContent = "Партнёрство";
+        currentTab = name;
+        backAppBtn.classList.remove("visible");
+        syncTelegramBackButton(false);
+        if (name === "home") screenHome.classList.add("active");
+        if (name === "topics") screenTopics.classList.add("active");
+        if (name === "search") screenSearch.classList.add("active");
+      }
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    navHome.addEventListener("click", () => { haptic("light"); showScreen("home"); });
+    navTopics.addEventListener("click", () => { haptic("light"); renderTopics(); showScreen("topics"); });
+    navSearch.addEventListener("click", () => { haptic("light"); renderSearch(); showScreen("search"); });
+
+    function goBackFromDetail() {
+      haptic("light");
+      showScreen(previousTab);
+    }
+
+    backAppBtn.addEventListener("click", goBackFromDetail);
+    try {
+      if (tg && tg.BackButton && typeof tg.BackButton.onClick === "function") {
+        tg.BackButton.onClick(goBackFromDetail);
+      }
+    } catch (e) {}
+
+    // Главные карточки
+    const homeCardCrypto = document.getElementById("homeCardCrypto");
+    const homeCardPartner = document.getElementById("homeCardPartner");
+    const stateLabel = document.getElementById("stateLabel");
+    const stateBadge = document.getElementById("stateBadge");
+
+    function setSelectedFeature(which) {
+      if (which === "crypto") {
+        homeCardCrypto.classList.add("selected");
+        homeCardPartner.classList.remove("selected");
+        stateLabel.textContent = "Активна карточка «Crypto Magnet»";
+        stateBadge.textContent = "Crypto Magnet";
+      } else {
+        homeCardPartner.classList.add("selected");
+        homeCardCrypto.classList.remove("selected");
+        stateLabel.textContent = "Активна карточка «Партнёрство»";
+        stateBadge.textContent = "Партнёрство";
       }
     }
 
-    function openTopicScreen(topicName, cardFocus) {
-      haptic("light");
-      if (cardFocus) setActiveFeaturedCard(cardFocus);
-      activeTopicTab = topicName || "Все разделы";
-      if (activeTopicTab !== "Все разделы") {
-        collapsedGroups.delete(activeTopicTab);
-      }
-      renderTabs();
-      renderTopicsScreen();
-      switchScreen("topics");
-    }
-
-    document.getElementById("moreCryptoBtn").addEventListener("click", () => {
-      openTopicScreen("Аирдроп", "crypto");
-    });
-
-    document.getElementById("morePartnerBtn").addEventListener("click", () => {
-      openTopicScreen("Партнёрские программы", "partner");
-    });
-
-    document.getElementById("openAllSectionsBtn").addEventListener("click", () => {
-      openTopicScreen("Все разделы");
-    });
-
-    cardCryptoMagnet.addEventListener("click", (e) => {
+    homeCardCrypto.addEventListener("click", (e) => {
       if (e.target.closest("a, button")) return;
       haptic("light");
-      setActiveFeaturedCard("crypto");
+      setSelectedFeature("crypto");
     });
 
-    cardPartnership.addEventListener("click", (e) => {
+    homeCardPartner.addEventListener("click", (e) => {
       if (e.target.closest("a, button")) return;
       haptic("light");
-      setActiveFeaturedCard("partner");
+      setSelectedFeature("partner");
     });
 
-    document.querySelectorAll(".featured-actions .cta-btn").forEach(a => {
+    document.getElementById("homeMoreCrypto").addEventListener("click", () => {
+      haptic("light");
+      setSelectedFeature("crypto");
+      selectedTopic = "Аирдроп";
+      collapsedTopics.delete("Аирдроп");
+      renderTopics();
+      showScreen("topics");
+    });
+
+    document.getElementById("homeMorePartner").addEventListener("click", () => {
+      haptic("light");
+      setSelectedFeature("partner");
+      selectedTopic = "Партнёрские программы";
+      collapsedTopics.delete("Партнёрские программы");
+      renderTopics();
+      showScreen("topics");
+    });
+
+    document.querySelectorAll("#screenHome a.btn-primary-cyan, #screenHome a.btn-primary-purple").forEach(a => {
       a.addEventListener("click", (e) => {
         e.preventDefault();
-        openExternalUrl(a.getAttribute("href"));
+        openExternal(a.getAttribute("href"));
       });
     });
 
-    function renderQuickTiles() {
-      quickTiles.innerHTML = "";
-      TOPIC_ORDER.forEach(topic => {
-        const count = ITEMS.filter(i => i.category === topic).length;
-        const btn = document.createElement("button");
-        btn.type = "button";
-        btn.className = "quick-tile";
-        btn.innerHTML = `
-          <span>${topic}</span>
-          <span class="count">${count}</span>
-        `;
-        btn.addEventListener("click", () => openTopicScreen(topic));
-        quickTiles.appendChild(btn);
-      });
-    }
+    function openDetail(item) {
+      haptic("light");
+      previousTab = currentTab === "detail" ? "topics" : currentTab;
+      const stepsHtml = (item.howItWorks || []).map(s => `<li>${s}</li>`).join("");
+      const linksHtml = (item.links && item.links.length > 0)
+        ? item.links.map(l => `<a class="channel-link-btn" href="${l.url}" data-url="${l.url}">${l.label} -></a>`).join("")
+        : `<div class="channel-link-btn disabled">Подробный пост в канале готовится</div>`;
 
-    // ========================================================================
-    // Рендер карточек базы знаний (используется на экранах «Разделы» и «Поиск»)
-    // ========================================================================
-    function createCardNode(item, cardId) {
-      const isOpen = openCardIds.has(cardId);
-      const card = document.createElement("div");
-      card.className = "kb-card" + (isOpen ? " open" : "");
-
-      const hasLinks = item.links && item.links.length > 0;
-      const metaText = hasLinks
-        ? (item.links.length > 1 ? `В базе + ${item.links.length} поста` : "В базе + пост в канале")
-        : "В базе знаний";
-
-      const stepsHtml = (item.howItWorks || []).map(step => `<li>${step}</li>`).join("");
-      const linksHtml = hasLinks
-        ? item.links.map(l => `<a class="ext-link-btn" href="${l.url}" data-url="${l.url}">${l.label} →</a>`).join("")
-        : `<div class="ext-link-btn disabled">Подробный пост в канале готовится</div>`;
-
-      card.innerHTML = `
-        <div>
-          <div class="kb-card-top">
-            <div class="kb-card-title">${item.title}</div>
-            <span class="kb-card-badge ${item.status ? "soon" : ""}">${item.status || "База знаний"}</span>
+      document.getElementById("detailContainer").innerHTML = `
+        <div class="detail-card">
+          <div class="detail-cat">${item.category}</div>
+          <h2 class="detail-h2">${item.title}</h2>
+          <div class="detail-block">
+            <div class="detail-block-label">Кратко</div>
+            <div class="detail-block-text">${item.short}</div>
           </div>
-          <div class="kb-card-short">${item.short}</div>
-        </div>
-        <div>
-          <div class="kb-card-footer">
-            <button class="kb-more-btn" type="button">${isOpen ? "Скрыть ▲" : "Подробнее ▼"}</button>
-            <span class="kb-post-meta">${metaText}</span>
+          <div class="detail-block">
+            <div class="detail-block-label">Что это простыми словами</div>
+            <div class="detail-block-text">${item.whatIs}</div>
           </div>
-          <div class="kb-card-details">
-            <div class="detail-panel">
-              <div class="detail-panel-title">Что это простыми словами</div>
-              <div class="detail-panel-text">${item.whatIs}</div>
-            </div>
-            ${stepsHtml ? `
-            <div class="detail-panel">
-              <div class="detail-panel-title">Как это работает и что даёт</div>
-              <ul class="detail-panel-list">${stepsHtml}</ul>
-            </div>
-            ` : ""}
-            <div class="detail-links">${linksHtml}</div>
+          ${stepsHtml ? `
+          <div class="detail-block">
+            <div class="detail-block-label">Как это работает и что даёт</div>
+            <ul class="detail-block-list">${stepsHtml}</ul>
           </div>
+          ` : ""}
+          <div class="detail-links-col">${linksHtml}</div>
         </div>
       `;
 
-      const toggleCard = () => {
-        haptic("light");
-        if (openCardIds.has(cardId)) {
-          openCardIds.delete(cardId);
-        } else {
-          openCardIds.add(cardId);
-        }
-        renderTopicsScreen();
-        renderSearchScreen();
-      };
-
-      card.querySelector(".kb-more-btn").addEventListener("click", (e) => {
-        e.stopPropagation();
-        toggleCard();
-      });
-
-      card.addEventListener("click", (e) => {
-        if (e.target.closest("a, button, .kb-card-details")) return;
-        toggleCard();
-      });
-
-      card.querySelectorAll("a.ext-link-btn").forEach(a => {
+      document.querySelectorAll("#detailContainer a.channel-link-btn").forEach(a => {
         a.addEventListener("click", (e) => {
           e.preventDefault();
-          e.stopPropagation();
-          openExternalUrl(a.getAttribute("data-url"));
+          openExternal(a.getAttribute("data-url"));
         });
       });
 
-      return card;
+      showScreen("detail");
     }
 
-    // ========================================================================
-    // Экран «Разделы»
-    // ========================================================================
-    const tabsBar = document.getElementById("tabsBar");
-    const topicsContent = document.getElementById("topicsContent");
-    const expandAllBtn = document.getElementById("expandAllBtn");
-    const collapseAllBtn = document.getElementById("collapseAllBtn");
+    function makeMiniItemCard(item) {
+      const div = document.createElement("div");
+      div.className = "kb-item-card";
+      const hasLinks = item.links && item.links.length > 0;
+      const meta = hasLinks
+        ? (item.links.length > 1 ? `В базе + ${item.links.length} поста` : "В базе + пост")
+        : "В базе знаний";
 
-    function renderTabs() {
+      div.innerHTML = `
+        <div class="kb-item-top">
+          <div class="kb-item-title">${item.title}</div>
+          <span class="kb-item-tag ${item.status ? "soon" : ""}">${item.status || "База знаний"}</span>
+        </div>
+        <div class="kb-item-short">${item.short}</div>
+        <div class="kb-item-foot">
+          <button class="kb-open-btn" type="button">Открыть разбор</button>
+          <span class="kb-item-meta">${meta}</span>
+        </div>
+      `;
+
+      div.querySelector(".kb-open-btn").addEventListener("click", () => openDetail(item));
+      return div;
+    }
+
+    function renderTopics() {
+      const filterPills = document.getElementById("filterPills");
+      const topicsList = document.getElementById("topicsList");
       const tabs = ["Все разделы", ...TOPIC_ORDER];
-      tabsBar.innerHTML = "";
-      tabs.forEach(tabName => {
-        const btn = document.createElement("button");
-        btn.type = "button";
-        btn.className = "tab-pill" + (tabName === activeTopicTab ? " active" : "");
-        btn.textContent = tabName;
-        btn.addEventListener("click", () => {
+
+      filterPills.innerHTML = "";
+      tabs.forEach(t => {
+        const b = document.createElement("button");
+        b.type = "button";
+        b.className = "filter-pill" + (t === selectedTopic ? " active" : "");
+        b.textContent = t;
+        b.addEventListener("click", () => {
           haptic("light");
-          activeTopicTab = tabName;
-          if (tabName !== "Все разделы") {
-            collapsedGroups.delete(tabName);
-          }
-          renderTabs();
-          renderTopicsScreen();
+          selectedTopic = t;
+          if (t !== "Все разделы") collapsedTopics.delete(t);
+          renderTopics();
         });
-        tabsBar.appendChild(btn);
+        filterPills.appendChild(b);
       });
-    }
 
-    function renderTopicsScreen() {
-      topicsContent.innerHTML = "";
-      const listToRender = activeTopicTab === "Все разделы" ? TOPIC_ORDER : [activeTopicTab];
+      topicsList.innerHTML = "";
+      const listToShow = selectedTopic === "Все разделы" ? TOPIC_ORDER : [selectedTopic];
 
-      listToRender.forEach(topicName => {
-        const topicItems = ITEMS.filter(item => item.category === topicName);
-        if (topicItems.length === 0) return;
+      listToShow.forEach(topicName => {
+        const items = ITEMS.filter(i => i.category === topicName);
+        if (!items.length) return;
 
-        const isCollapsed = collapsedGroups.has(topicName);
-        const groupEl = document.createElement("div");
-        groupEl.className = "group-block" + (isCollapsed ? " collapsed" : "");
+        const acc = document.createElement("div");
+        acc.className = "topic-accordion" + (collapsedTopics.has(topicName) ? " collapsed" : "");
 
-        const headerBtn = document.createElement("button");
-        headerBtn.type = "button";
-        headerBtn.className = "group-header-btn";
-        headerBtn.innerHTML = `
-          <div class="group-header-left">
-            <span class="group-arrow">▼</span>
-            <span class="group-title">${topicName}</span>
-          </div>
-          <span class="group-count">${topicItems.length} ${topicItems.length === 1 ? "пункт" : (topicItems.length < 5 ? "пункта" : "пунктов")}</span>
+        const trig = document.createElement("button");
+        trig.type = "button";
+        trig.className = "topic-trigger";
+        trig.innerHTML = `
+          <span class="topic-trigger-title">${topicName}</span>
+          <span class="topic-trigger-count">${items.length}</span>
         `;
-
-        headerBtn.addEventListener("click", () => {
+        trig.addEventListener("click", () => {
           haptic("light");
-          if (collapsedGroups.has(topicName)) {
-            collapsedGroups.delete(topicName);
-          } else {
-            collapsedGroups.add(topicName);
-          }
-          renderTopicsScreen();
+          if (collapsedTopics.has(topicName)) collapsedTopics.delete(topicName);
+          else collapsedTopics.add(topicName);
+          renderTopics();
         });
 
-        const bodyEl = document.createElement("div");
-        bodyEl.className = "group-body";
+        const wrap = document.createElement("div");
+        wrap.className = "topic-items";
+        items.forEach(it => wrap.appendChild(makeMiniItemCard(it)));
 
-        topicItems.forEach((item, idx) => {
-          const cardId = `topics__${topicName}__${item.title}__${idx}`;
-          bodyEl.appendChild(createCardNode(item, cardId));
-        });
-
-        groupEl.appendChild(headerBtn);
-        groupEl.appendChild(bodyEl);
-        topicsContent.appendChild(groupEl);
+        acc.appendChild(trig);
+        acc.appendChild(wrap);
+        topicsList.appendChild(acc);
       });
     }
 
-    expandAllBtn.addEventListener("click", () => {
-      haptic("light");
-      TOPIC_ORDER.forEach(t => collapsedGroups.delete(t));
-      renderTopicsScreen();
-    });
-
-    collapseAllBtn.addEventListener("click", () => {
-      haptic("light");
-      TOPIC_ORDER.forEach(t => collapsedGroups.add(t));
-      openCardIds.clear();
-      renderTopicsScreen();
-    });
-
-    // ========================================================================
-    // Экран «Поиск»
-    // ========================================================================
     const searchInput = document.getElementById("searchInput");
-    const searchResultsContent = document.getElementById("searchResultsContent");
-    const searchCountLabel = document.getElementById("searchCountLabel");
+    const searchResults = document.getElementById("searchResults");
 
-    function renderSearchScreen() {
+    function renderSearch() {
       const q = searchInput.value.trim().toLowerCase();
-      const matches = ITEMS.filter(item => {
-        if (!q) return true;
-        return (
-          item.title.toLowerCase().includes(q) ||
-          item.short.toLowerCase().includes(q) ||
-          item.whatIs.toLowerCase().includes(q) ||
-          item.category.toLowerCase().includes(q)
-        );
-      });
+      const matches = ITEMS.filter(it =>
+        !q ||
+        it.title.toLowerCase().includes(q) ||
+        it.short.toLowerCase().includes(q) ||
+        it.whatIs.toLowerCase().includes(q) ||
+        it.category.toLowerCase().includes(q)
+      );
 
-      searchCountLabel.textContent = `Найдено: ${matches.length}`;
-      searchResultsContent.innerHTML = "";
-
-      if (matches.length === 0) {
-        searchResultsContent.innerHTML = `<div class="empty-msg">По запросу «${searchInput.value}» ничего не найдено. Попробуйте другое слово.</div>`;
+      searchResults.innerHTML = "";
+      if (!matches.length) {
+        searchResults.innerHTML = `<div class="empty-box">Ничего не найдено по запросу «${searchInput.value}».</div>`;
         return;
       }
 
-      const gridEl = document.createElement("div");
-      gridEl.className = "group-body";
-      gridEl.style.padding = "4px 0 0";
-
-      matches.forEach((item, idx) => {
-        const cardId = `search__${item.category}__${item.title}__${idx}`;
-        gridEl.appendChild(createCardNode(item, cardId));
-      });
-
-      searchResultsContent.appendChild(gridEl);
+      const list = document.createElement("div");
+      list.style.display = "flex";
+      list.style.flexDirection = "column";
+      list.style.gap = "8px";
+      matches.forEach(it => list.appendChild(makeMiniItemCard(it)));
+      searchResults.appendChild(list);
     }
 
-    searchInput.addEventListener("input", () => {
-      renderSearchScreen();
-    });
+    searchInput.addEventListener("input", renderSearch);
 
-    // Первичный запуск приложения
-    renderQuickTiles();
-    renderTabs();
-    renderTopicsScreen();
-    renderSearchScreen();
-    syncTelegramBackButton();
+    renderTopics();
+    renderSearch();
   </script>
 </body>
 </html>
+```[cite: 1, 2, 3, 6]
+
+### Как обновить и проверить
+* Вставьте этот код в `index.html` в репозитории на GitHub и сохраните изменения через **Commit changes**.
+* Подождите 1-2 минуты, пока GitHub Pages обновит страницу, затем откройте вашу прямую ссылку в Telegram[cite: 5, 6].
+* Проверьте переключатель **Главная / Разделы / Поиск** внизу окна и нажатие **Подробнее** на карточках — теперь в узком окне Telegram всё перестраивается без обрезанных кнопок и не сваливается в одну длинную ленту[cite: 6].
+
+Если в узком окне Telegram ещё где-то захочется поправить отступы или расположение элементов — напишите, на каком именно экране.
